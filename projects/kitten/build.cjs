@@ -1,0 +1,5 @@
+const fs=require('fs'),read=f=>fs.readFileSync(f,'utf8')
+const icons=Object.fromEntries(fs.readdirSync('icons').filter(n=>n.endsWith('.svg')).map(n=>[n.slice(0,-4),read('icons/'+n).replace('<svg','<svg aria-hidden="true"')]))
+const art=['花园里的橘猫','吃猫粮','玩毛线球','在星光下睡觉'].map((alt,i)=>'<img draggable="false" alt="'+alt+'" src="data:image/webp;base64,'+fs.readFileSync('art/'+i+'.webp').toString('base64')+'">').join('')
+const html=read('shell.html').replace(/\[([a-z-]+)\]/g,(s,n)=>icons[n]||s).replace('<!--art-->',()=>art)
+fs.writeFileSync('Kitten.html',html.replace('/*script*/',()=> 'const icons='+JSON.stringify(icons)+';\n'+read('garden.js')+'\n'+read('app.js'))+'<!--'+read('icons/LICENSE')+'-->')
