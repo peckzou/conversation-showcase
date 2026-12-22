@@ -3,37 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>交互作品集</title>
+<title>Minest · 作品与插件中心</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='12' fill='%23146851'/%3E%3Cpath d='M7 24V13Q7 9 10 12L18 21L26 12Q29 9 29 13V24M12 24L18 29L24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f1eb;color:#24372e;font:16px/1.6 system-ui,sans-serif}
-main{max-width:1160px;margin:auto;padding:58px 24px 40px}
-header{margin-bottom:28px}
-h1{font:700 clamp(32px,5vw,52px)/1.2 system-ui;margin:0 0 10px}
-p{margin:0;color:#516058}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:19px}
-article{background:#fff;border:1px solid #d8dfd5;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 38%;display:block;background:#e6ebe4}
-.details{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
-h2{font-size:20px;margin:0 0 5px}
-.details p{margin-bottom:16px}
-.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
-a{color:#155943;text-underline-offset:4px}
-.links a{display:inline-flex;align-items:center;min-height:42px;padding:0 13px;border-radius:10px;background:#e6efe8;text-decoration:none;font-weight:600;font-size:14px}
-.links a:first-child{background:#245542;color:#fff}
-a:focus-visible{outline:3px solid #2f906c;outline-offset:3px}
-@media(max-width:540px){main{padding-top:30px}}
+body{margin:0;background:#090a0c;color:#f3f5f8;font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:10;background:#090a0cd6;backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar{max-width:1380px;margin:auto;height:56px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:-.02em}
+.brand svg{width:26px;height:26px}
+.cta{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:#fff;color:#0b0d10;text-decoration:none;font-size:13px;font-weight:650}
+.cta:hover{background:#e6eaef}
+main{max-width:1380px;margin:auto;padding:20px 20px 64px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}main{padding:14px 12px 48px}}
+article{background:#121418;border:1px solid rgba(255,255,255,.085);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+article:hover{border-color:rgba(255,255,255,.22);transform:translateY(-2px)}
+.thumb{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#16191f}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+article:hover .thumb img{transform:scale(1.03)}
+.badge{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:999px;background:#090b0ecc;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);font:600 11px/1.2 ui-monospace,monospace;color:#eef2f7}
+.foot{height:48px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.07)}
+h2{margin:0;font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.links a{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.08);color:#e5e9f0;text-decoration:none;font-size:12px;font-weight:600}
+.links a:hover{background:rgba(255,255,255,.16)}
+.links a.pri{background:#fff;color:#0b0d10}
+.links a.pri:hover{background:#e4e8ee}
 </style>
 </head>
-<body><main>
-<header><h1>交互作品集</h1><p>探索建筑、微缩森林和宠物养成原型。</p></header>
-<div class="grid">
-<article><img src="roselle/art0.jpg" alt="睡莲湖畔的蓝顶庄园与白桥"><div class="details"><h2>Roselle 睡莲庄园</h2><p>漫游湖畔与花庭，切换日光与暮色，走进书阁细看珠宝和香水。</p><div class="links"><a href="roselle/Roselle.html">进入 3D</a><a href="roselle/">图册与下载</a></div></div></article>
-<article><img src="mistpine/wheel.jpg" alt="雾松河谷的瀑布与水车"><div class="details"><h2>雾松河谷</h2><p>从河谷集市到冬日雪港，看六张小镇实景与三张细节特写。</p><div class="links"><a href="mistpine/">查看相册</a></div></div></article>
-<article><img src="saint-gall/cover.jpg" alt="小人站在图书馆二楼回廊"><div class="details"><h2>圣加仑修道院图书馆</h2><p>操控小人在两层图书馆里漫游，走楼梯上回廊，也可以近看壁画和地球仪。</p><div class="links"><a href="saint-gall/">进入图书馆</a></div></div></article>
-<article><img src="bamboo/cover.jpg" alt="竹屋公寓的斜俯视图"><div class="details"><h2>竹屋公寓</h2><p>转动竹屋模型，在露台和一楼抹茶店之间切换，试试手摇石磨。</p><div class="links"><a href="bamboo/">查看模型</a><a href="bamboo/Bamboo.glb" download>下载 GLB</a></div></div></article>
-<article><img src="autumn.jpg" alt="水彩森林里的火车穿过枫桥站"><div class="details"><h2>秋日森林</h2><p>沿溪跟随纸舟穿过叠瀑、枫桥站与镜湖。</p><div class="links"><a href="https://peckzou.github.io/autumn-atlas/">开始漫游</a><a href="https://peckzou.github.io/autumn-atlas/studio.html">取景台</a><a href="https://peckzou.github.io/autumn-atlas/plotter.html">标定台</a></div></div></article>
-<article><img src="minest-cards/cover.jpg" alt="展示湖景照片的图文动态卡片" loading="lazy"><div class="details"><h2>Minest 动态卡片</h2><p>包含 5 套标杆动态卡片、20 套标杆卡片样式与 3D 雪地 / 雨雾玻璃复刻模型，支持实时切换样式与全屏体验。</p><div class="links"><a href="minest-cards/">试用动态流</a></div></div></article>
-<article><img src="octo/cover.jpg" alt="珊瑚礁和小章鱼 Octo" loading="lazy"><div class="details"><h2>Octo 海底小屋</h2><p>给小章鱼喂食、抛球或摸摸头，在成长日记里回看陪伴记录。</p><div class="links"><a href="octo/">陪伴 Octo</a></div></div></article>
-<article><img src="kitten/cover.jpg" alt="坐在花园野餐垫上的橘猫" loading="lazy"><div class="details"><h2>猫咪小屋</h2><p>照顾橘猫、玩毛线球，并下载带昵称和日期的纪念照。</p><div class="links"><a href="kitten/">陪伴橘子</a></div></div></article>
-</div></main></body></html>
+<body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="12" fill="#146851"/><path d="M7 24V13Q7 9 10 12L18 21L26 12Q29 9 29 13V24M12 24L18 29L24 24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Minest · 作品与插件</div><a class="cta" href="minest-cards/">打开插件中心 →</a></div></header>
+<main><div class="grid">
+<article><a class="thumb" href="minest-cards/"><img src="minest-cards/cover.jpg" alt="Minest 动态卡片插件中心"><span class="badge">7 动态 · 20 样式</span></a><div class="foot"><h2>Minest 插件中心</h2><div class="links"><a class="pri" href="minest-cards/">进入</a></div></div></article>
+<article><a class="thumb" href="roselle/Roselle.html"><img src="roselle/art0.jpg" alt="Roselle 睡莲庄园"><span class="badge">3D</span></a><div class="foot"><h2>Roselle 睡莲庄园</h2><div class="links"><a class="pri" href="roselle/Roselle.html">3D</a><a href="roselle/">图册</a></div></div></article>
+<article><a class="thumb" href="saint-gall/"><img src="saint-gall/cover.jpg" alt="圣加仑修道院图书馆"><span class="badge">3D</span></a><div class="foot"><h2>圣加仑图书馆</h2><div class="links"><a class="pri" href="saint-gall/">进入</a></div></div></article>
+<article><a class="thumb" href="bamboo/"><img src="bamboo/cover.jpg" alt="竹屋公寓"><span class="badge">3D · GLB</span></a><div class="foot"><h2>竹屋公寓</h2><div class="links"><a class="pri" href="bamboo/">模型</a><a href="bamboo/Bamboo.glb" download>GLB</a></div></div></article>
+<article><a class="thumb" href="https://peckzou.github.io/autumn-atlas/"><img src="autumn.jpg" alt="秋日森林"><span class="badge">WebGL</span></a><div class="foot"><h2>秋日森林</h2><div class="links"><a class="pri" href="https://peckzou.github.io/autumn-atlas/">漫游</a></div></div></article>
+<article><a class="thumb" href="mistpine/"><img src="mistpine/wheel.jpg" alt="雾松河谷"><span class="badge">Gallery</span></a><div class="foot"><h2>雾松河谷</h2><div class="links"><a class="pri" href="mistpine/">相册</a></div></div></article>
+<article><a class="thumb" href="octo/"><img src="octo/cover.jpg" alt="Octo 海底小屋" loading="lazy"><span class="badge">Interactive</span></a><div class="foot"><h2>Octo 海底小屋</h2><div class="links"><a class="pri" href="octo/">进入</a></div></div></article>
+<article><a class="thumb" href="kitten/"><img src="kitten/cover.jpg" alt="猫咪小屋" loading="lazy"><span class="badge">Interactive</span></a><div class="foot"><h2>猫咪小屋</h2><div class="links"><a class="pri" href="kitten/">进入</a></div></div></article>
+</div></main>
+</body></html>

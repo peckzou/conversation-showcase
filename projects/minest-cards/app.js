@@ -1,69 +1,86 @@
 const CARD_STYLES=[
- {id:'minest-classic',num:'01',name:'原生留白',en:'Minest Classic',family:'editorial',desc:'温润白卡与植物绿主色，克制留白与柔和呼吸感',dark:false},
- {id:'swiss-grid',num:'02',name:'瑞士网格',en:'Swiss Editorial',family:'editorial',desc:'国际主义零圆角排版、精密分割线与高反差黑标',dark:false},
- {id:'kinfolk-paper',num:'03',name:'杂志纸本',en:'Kinfolk Print',family:'editorial',desc:'棉麻暖纸底色、宋体衬线标题与双线期刊分隔',dark:false},
- {id:'bento-split',num:'04',name:'画报分栏',en:'Editorial Split',family:'editorial',desc:'桌面端左右不对称画报双栏，移动端自动折行',dark:false},
- {id:'newspaper-broadsheet',num:'05',name:'铅字日报',en:'Broadsheet Press',family:'editorial',desc:'重墨报头横栏、新闻纸米白与 archival 印记',dark:false},
- {id:'frosted-glass',num:'06',name:'磨砂玻璃',en:'Frosted Glass',family:'tactile',desc:'多层通透毛玻璃与顶部高光倒角，轻盈悬浮质感',dark:false},
- {id:'polaroid-frame',num:'07',name:'宝丽来相纸',en:'Instant Photo Frame',family:'tactile',desc:'厚白相框内衬、斜体手记标题与虚线底栏',dark:false},
- {id:'ceramic-neumorph',num:'08',name:'釉面陶瓷',en:'Porcelain Tactile',family:'tactile',desc:'温润陶瓷双光源柔和浮雕与内凹触控输入框',dark:false},
- {id:'linen-notebook',num:'09',name:'手帐活页',en:'Field Notebook',family:'tactile',desc:'米白点阵手帐纸面与左侧红线装订边饰',dark:false},
- {id:'brushed-aluminum',num:'10',name:'阳极铝艺',en:'Anodized Metal',family:'tactile',desc:'博朗工业风喷砂银铝机身与经典橘红指示点',dark:false},
- {id:'obsidian-gallery',num:'11',name:'暗夜美术馆',en:'Obsidian Gallery',family:'dark',desc:'哑光黑曜石展墙与极细微光边框，聚焦内容本身',dark:true},
- {id:'cinema-letterbox',num:'12',name:'宽银幕胶片',en:'Cinema 35mm',family:'dark',desc:'35mm 柯达编号暗黑胶片框、上下黑遮幅与暖金字幕',dark:true},
- {id:'eink-monochrome',num:'13',name:'墨水屏阅读',en:'E-Ink Mono',family:'dark',desc:'零阴影纯黑白电子纸，低饱和静读悬停还原彩图',dark:false},
- {id:'midnight-blueprint',num:'14',name:'建筑蓝图',en:'Architectural Blueprint',family:'dark',desc:'普鲁士制图深蓝网格、工程比例尺与等宽标注',dark:true},
- {id:'vinyl-sleeve',num:'15',name:'黑胶封套',en:'Record Sleeve',family:'dark',desc:'哑光炭黑唱片封套与顶部焦糖色腰封（Obi）',dark:true},
- {id:'neo-brutal',num:'16',name:'新粗野主义',en:'Neo-Brutalism',family:'retro',desc:'粗黑描边、硬朗实色偏移阴影与奶油黄撞色标签',dark:false},
- {id:'classic-mac-os',num:'17',name:'复古系统窗',en:'Classic Mac OS',family:'retro',desc:'1990s 麦金塔横纹标题栏、双像素黑框与立体按钮',dark:false},
- {id:'full-bleed-poster',num:'18',name:'满幅海报',en:'Full-Bleed Poster',family:'retro',desc:'暗底无边距满幅视觉铺陈，沉浸式画报阅读体验',dark:true},
- {id:'terminal-log',num:'19',name:'终端日志',en:'CRT Dev Log',family:'retro',desc:'深邃荧光绿等宽命令行日志流与结构化状态行',dark:true},
- {id:'botanical-herbarium',num:'20',name:'植物标本笺',en:'Herbarium Specimen',family:'retro',desc:'博物馆植物标本内嵌双细框、图版编号与衬线题签',dark:false}
+ {id:'minest-classic',num:'01',name:'原生留白',family:'editorial',dark:false},
+ {id:'swiss-grid',num:'02',name:'瑞士网格',family:'editorial',dark:false},
+ {id:'kinfolk-paper',num:'03',name:'杂志纸本',family:'editorial',dark:false},
+ {id:'bento-split',num:'04',name:'画报分栏',family:'editorial',dark:false},
+ {id:'newspaper-broadsheet',num:'05',name:'铅字日报',family:'editorial',dark:false},
+ {id:'frosted-glass',num:'06',name:'磨砂玻璃',family:'tactile',dark:false},
+ {id:'polaroid-frame',num:'07',name:'宝丽来相纸',family:'tactile',dark:false},
+ {id:'ceramic-neumorph',num:'08',name:'釉面陶瓷',family:'tactile',dark:false},
+ {id:'linen-notebook',num:'09',name:'手帐活页',family:'tactile',dark:false},
+ {id:'brushed-aluminum',num:'10',name:'阳极铝艺',family:'tactile',dark:false},
+ {id:'obsidian-gallery',num:'11',name:'暗夜美术馆',family:'dark',dark:true},
+ {id:'cinema-letterbox',num:'12',name:'宽银幕胶片',family:'dark',dark:true},
+ {id:'eink-monochrome',num:'13',name:'墨水屏阅读',family:'dark',dark:false},
+ {id:'midnight-blueprint',num:'14',name:'建筑蓝图',family:'dark',dark:true},
+ {id:'vinyl-sleeve',num:'15',name:'黑胶封套',family:'dark',dark:true},
+ {id:'neo-brutal',num:'16',name:'新粗野主义',family:'retro',dark:false},
+ {id:'classic-mac-os',num:'17',name:'复古系统窗',family:'retro',dark:false},
+ {id:'full-bleed-poster',num:'18',name:'满幅海报',family:'retro',dark:true},
+ {id:'terminal-log',num:'19',name:'终端日志',family:'retro',dark:true},
+ {id:'botanical-herbarium',num:'20',name:'植物标本笺',family:'retro',dark:false}
 ]
 const STYLE_FAMILIES=[
- ['all','全部 20 套'],
- ['editorial','极简编辑 · 5'],
- ['tactile','材质拟物 · 5'],
- ['dark','暗调画廊 · 5'],
- ['retro','先锋复古 · 5']
+ ['all','全部 20'],
+ ['editorial','极简编辑'],
+ ['tactile','材质拟物'],
+ ['dark','暗调画廊'],
+ ['retro','先锋复古']
 ]
 const STYLE_MAP=Object.fromEntries(CARD_STYLES.map(s=>[s.id,s]))
 
-const posts=[
- {id:'vinyl',user:'阿远',avatar:4,time:'刚刚',place:'东京 · 下北泽唱片行',title:'把今晚的雨声压进一张黑胶',body:'标杆动态 01 · 黑胶声波唱片卡：点击放下唱针实时合成 Lo-Fi 氛围和弦与黑胶底噪，也可直接拖拽唱片搓盘、切换 33/45 RPM 与三首曲目。',tag:'标杆动态01',model:'vinyl',modeRank:'01 · 黑胶声波',tier:'benchmark',photos:[],likes:318,replies:[['林夏','拖着唱片搓盘竟然还有实时搓碟声！',3],['小满','切到 Kyoto Tram 45 RPM 超有深夜电车感。',7]]},
- {id:'holo',user:'林夏',avatar:3,time:'2 分钟前',place:'苏黎世 · 光学设计馆',title:'随视线折射彩虹光谱的 3D 全息卡',body:'标杆动态 02 · 3D 光学全息收藏卡：随指针实时 3D 倾斜折射多层衍射虹彩与高光，支持点击 180° 翻转背面收藏封签，并可切换彩虹 / 钛金 / 极光三种镀膜。',tag:'标杆动态02',model:'holo',modeRank:'02 · 光学全息',tier:'benchmark',tall:true,photos:[],likes:286,replies:[['阿远','钛金拉丝的光泽过渡太细腻了。',4]]},
- {id:'polaroid',user:'小满',avatar:7,time:'6 分钟前',place:'京都 · 鸭川暮色',title:'按下快门，晃动相纸等记忆慢慢显影',body:'标杆动态 03 · 拍立得摇晃显影卡：带机械快门音效与吐片动画，在相纸上来回划动摇晃即可加速化学显影，还可在底边直接写手记并导出 PNG 相纸。',tag:'标杆动态03',model:'polaroid',modeRank:'03 · 拍立得显影',tier:'benchmark',tall:true,photos:[],likes:264,replies:[['林夏','写完字直接保存成拍立得相纸太赞了！',3]]},
- {id:'fluid',user:'林夏',avatar:3,time:'10 分钟前',place:'京都 · 墨流工坊',title:'指尖搅动一池流动的翠玉松烟',body:'标杆动态 04 · 液态墨韵流沙卡：实时交互流体墨韵模拟，拖拽搅动流丝漩涡、轻点滴入扩散新色，支持 4 组东方色盘切换、定格瞬间与保存画作。',tag:'标杆动态04',model:'fluid',modeRank:'04 · 液态墨韵',tier:'benchmark',photos:[],likes:241,replies:[['小满','落日熔金和樱雾奶霜的配色都好高级。',7]]},
- {id:'sundial',user:'阿远',avatar:4,time:'15 分钟前',place:'直岛 · 光影庭院',title:'拖动太阳，看一整天的建筑光影流转',body:'标杆动态 05 · 光影建筑日晷卡：横向拖动天空或时间滑块，实时计算 24 小时太阳轨迹、建筑与方尖碑投影长度角度、池面水波反光与暮夜室内暖灯。',tag:'标杆动态05',model:'sundial',modeRank:'05 · 光影日晷',tier:'benchmark',photos:[],likes:279,replies:[['林夏','从黄金时刻一路滑到月夜，拱门亮灯那一下绝了。',3]]},
- {id:'snowfield',user:'林夏',avatar:3,time:'20 分钟前',place:'北海道 · 初雪原野',title:'在雪地上写下今天的愿望',body:'复刻模型 01 · Snowfield 3D 互动雪地：拖拽划雪写字、点击印猫狗爪印，还能用模具堆出雪鸽与雪恐龙、切换日夜或拍照留念。',tag:'互动雪地',model:'snowfield',modeRank:'复刻 · 3D雪地',tier:'replica',photos:[],likes:214,replies:[['阿远','用树枝写字的时候咯吱声太治愈了！',4],['小满','切到夜晚模式堆雪恐龙超有氛围。',7]]},
- {id:'rainglass',user:'小满',avatar:7,time:'25 分钟前',place:'英国 · 温德米尔湖',title:'窗外下起了温德米尔的小雨',body:'复刻模型 02 · Rain glass 实时雨雾玻璃卡片：水珠滑落融合并划开清晰水痕，也可以直接在玻璃上滑动擦雾，或轻点添一颗新雨滴。',tag:'雨雾玻璃',model:'rainglass',modeRank:'复刻 · 雨雾玻璃',tier:'replica',photos:[],likes:189,replies:[['林夏','滑动擦开雾气露出草地的折射感太真实了。',3]]},
- {id:'lake',user:'林夏',avatar:3,time:'12 分钟前',place:'意大利 · 布莱埃斯湖',title:'清晨六点，湖面还没醒',body:'沿着木栈道走到尽头，第一艘小船刚刚离岸。原本只想拍张照，结果在湖边坐了一整个上午。',tag:'山野漫游',photos:[1,5,0],likes:128,replies:[['阿远','好像能听见划水的声音。',4],['小满','第二张的湖水太美了！',7]]},
- {id:'deer',user:'阿远',avatar:4,time:'1 小时前',place:'美国 · 优胜美地',title:'徒步路上，遇见一位老朋友',body:'林子里有脚步声，我们停下来。它也抬头看了一会儿，然后低下头继续吃草。',tag:'野外观察',photos:[2],likes:76,replies:[['林夏','隔着屏幕也跟着屏住了呼吸。',3]]},
- {id:'sunrise',user:'小满',avatar:7,time:'昨天',place:'苏格兰 · 斯凯岛',title:'风吹开了云，山谷亮了起来',body:'带着一壶热茶出门，等到了今天的第一束光。',tag:'日出时分',photos:[0,1],likes:95,replies:[]}
+const PLUGINS=[
+ {id:'snowfield',name:'Snowfield 3D 雪地',tag:'3D WebGL',group:'replica',model:'snowfield',user:'林夏',avatar:3,time:'刚刚',place:'北海道',title:'在雪地上写下今天的愿望',likes:214,replies:[['阿远','咯吱声太治愈了',4]]},
+ {id:'rainglass',name:'Rain Glass 雨雾玻璃',tag:'Shader',group:'replica',model:'rainglass',user:'小满',avatar:7,time:'3 分钟前',place:'温德米尔',title:'窗外下起了温德米尔的小雨',likes:189,replies:[['林夏','滑动擦雾的折射太真实',3]]},
+ {id:'vinyl',name:'黑胶声波唱片',tag:'01 · Audio',group:'benchmark',model:'vinyl',user:'阿远',avatar:4,time:'5 分钟前',place:'下北泽',title:'把今晚的雨声压进一张黑胶',likes:318,replies:[['林夏','拖着唱片搓盘太有趣了',3]]},
+ {id:'holo',name:'3D 光学全息卡',tag:'02 · 3D Foil',group:'benchmark',model:'holo',user:'林夏',avatar:3,time:'8 分钟前',place:'苏黎世',title:'随视线折射彩虹光谱的全息卡',likes:286,replies:[['阿远','钛金镀膜光泽很细腻',4]]},
+ {id:'polaroid',name:'拍立得摇晃显影',tag:'03 · Analog',group:'benchmark',model:'polaroid',user:'小满',avatar:7,time:'12 分钟前',place:'京都',title:'晃动相纸等记忆慢慢显影',likes:264,replies:[]},
+ {id:'fluid',name:'液态墨韵流沙',tag:'04 · Fluid',group:'benchmark',model:'fluid',user:'林夏',avatar:3,time:'18 分钟前',place:'墨流工坊',title:'指尖搅动一池流动的翠玉松烟',likes:241,replies:[]},
+ {id:'sundial',name:'光影建筑日晷',tag:'05 · Lighting',group:'benchmark',model:'sundial',user:'阿远',avatar:4,time:'25 分钟前',place:'直岛',title:'拖动太阳看一整天建筑光影',likes:279,replies:[]}
 ]
+const PHOTO_POSTS=[
+ {id:'lake',user:'林夏',avatar:3,time:'12 分钟前',place:'布莱埃斯湖',title:'清晨六点，湖面还没醒',photos:[1,5,0],likes:128,replies:[['阿远','好像能听见划水的声音。',4],['小满','第二张湖水太美了！',7]]},
+ {id:'deer',user:'阿远',avatar:4,time:'1 小时前',place:'优胜美地',title:'徒步路上，遇见一位老朋友',photos:[2],likes:76,replies:[['林夏','隔着屏幕也屏住了呼吸。',3]]},
+ {id:'sunrise',user:'小满',avatar:7,time:'昨天',place:'斯凯岛',title:'风吹开了云，山谷亮了起来',photos:[0,1],likes:95,replies:[]}
+]
+const ALL_POSTS=[...PLUGINS,...PHOTO_POSTS]
 
-const $=s=>document.querySelector(s),main=$('main'),dialog=$('dialog'),tabs=[...document.querySelectorAll('nav button')]
-const key='minest:feed-demo:v1',styleKey='minest:card-style:v1'
-let state={},tab=0,active=null,timer,styleFamily='all'
-let currentStyle='minest-classic'
+const $=s=>document.querySelector(s),main=$('main'),dialog=$('dialog')
+const navBtns=[...document.querySelectorAll('.nav-pills button')]
+const savedToggle=$('#savedToggle'),savedCountEl=$('#savedCount'),themeToggle=$('#themeToggle')
+
+const key='minest:feed-demo:v1',styleKey='minest:card-style:v1',savedPluginKey='minest:saved-plugins:v1',themeKey='minest:hub-theme:v1'
+let state={},savedSet=new Set(),currentStyle='minest-classic'
+let tab=0,pluginGroup='all',styleFamily='all',savedOnly=false,activeDlg=null,timer
 try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
-try{const savedStyle=localStorage.getItem(styleKey);if(savedStyle&&STYLE_MAP[savedStyle])currentStyle=savedStyle}catch{}
+try{const s=localStorage.getItem(styleKey);if(s&&STYLE_MAP[s])currentStyle=s}catch{}
+try{savedSet=new Set(JSON.parse(localStorage.getItem(savedPluginKey))||[])}catch{}
+try{if(localStorage.getItem(themeKey)==='light')document.body.classList.add('light')}catch{}
+
 const idx={},draft={},expanded=new Set()
 const mountedModels=new Map()
 let dialogModel=null
-for(const p of posts){state[p.id]??={comments:[]};idx[p.id]=0}
-function show(msg){clearTimeout(timer);$('.toast').textContent=msg;timer=setTimeout(()=>$('.toast').textContent='',2100)}
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{show('浏览器无法保存，本次打开期间有效')}}
+for(const p of ALL_POSTS){state[p.id]??={comments:[]};idx[p.id]=0}
+
+function show(msg){clearTimeout(timer);$('.toast').textContent=msg;timer=setTimeout(()=>$('.toast').textContent='',1900)}
+function saveState(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+function saveBookmarks(){
+ try{localStorage.setItem(savedPluginKey,JSON.stringify([...savedSet]))}catch{}
+ savedCountEl.textContent=savedSet.size
+}
+saveBookmarks()
+
 function setStyle(id){
  if(!STYLE_MAP[id])return
  currentStyle=id
  try{localStorage.setItem(styleKey,id)}catch{}
- show('已切换卡片样式：'+STYLE_MAP[id].num+' '+STYLE_MAP[id].name)
+ show('已应用样式：'+STYLE_MAP[id].num+' '+STYLE_MAP[id].name)
  render()
 }
-const button=(cls,icon,label,extra='',attr='')=>'<button type="button" class="'+cls+'" aria-label="'+label+'" '+attr+'>'+icons[icon]+extra+'</button>'
-const avatar=i=>'<img class="avatar" alt="" src="'+images[i]+'">'
+
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const avatar=i=>'<img class="avatar" alt="" src="'+images[i]+'">'
+const button=(cls,icon,label,extra='',attr='')=>'<button type="button" class="'+cls+'" aria-label="'+label+'" '+attr+'>'+icons[icon]+extra+'</button>'
 
 function unmountAllModels(){
  for(const inst of mountedModels.values()){try{inst.destroy()}catch{}}
@@ -81,109 +98,182 @@ function mountModelInto(el,kind,fullscreen=false){
 }
 function mountVisibleModels(){
  unmountAllModels()
- for(const stage of main.querySelectorAll('.model-stage')){
+ for(const stage of main.querySelectorAll('[data-model]')){
   const id=stage.dataset.key,kind=stage.dataset.model
-  const host=stage.querySelector('.model-host')
+  const host=stage.querySelector('.plugin-host,.model-host')
   if(!host)continue
   const inst=mountModelInto(host,kind,false)
   if(inst)mountedModels.set(id,inst)
  }
 }
+
+function pluginTileHTML(p){
+ const isSaved=savedSet.has('p:'+p.id)
+ const cls='plugin-stage'+(p.model==='rainglass'?' is-rain':'')
+ return '<div class="plugin-tile" id="tile-'+p.id+'">'+
+  '<div class="'+cls+'" data-key="'+p.id+'" data-model="'+p.model+'">'+
+   '<div class="plugin-host"></div>'+
+  '</div>'+
+  '<div class="plugin-foot">'+
+   '<div class="plugin-title-grp"><span class="plugin-name">'+esc(p.name)+'</span><span class="plugin-tag">'+esc(p.tag)+'</span></div>'+
+   '<div class="plugin-acts">'+
+    '<button type="button" class="tile-btn'+(isSaved?' saved':'')+'" data-bookmark="p:'+p.id+'" title="收藏" aria-label="收藏">'+icons.bookmark+'</button>'+
+    '<button type="button" class="tile-btn" data-open-plugin="'+p.id+'" title="全屏体验" aria-label="全屏体验">'+icons.expand+'</button>'+
+   '</div>'+
+  '</div>'+
+ '</div>'
+}
+
+const MINI_SAMPLES=[
+ {user:'林夏',av:3,title:'清晨六点，湖面还没醒',photo:1,likes:'128'},
+ {user:'阿远',av:4,title:'优胜美地林间晨光',photo:2,likes:'76'},
+ {user:'小满',av:7,title:'风吹开了斯凯岛的云',photo:0,likes:'95'}
+]
+
+function styleTileHTML(st,i){
+ const s=MINI_SAMPLES[i%MINI_SAMPLES.length]
+ const isActive=st.id===currentStyle
+ const isSaved=savedSet.has('s:'+st.id)
+ return '<div class="style-tile'+(isActive?' active':'')+'" data-preview-style="'+st.id+'">'+
+  '<div class="style-stage">'+
+   '<div class="style-mini-wrap">'+
+    '<div class="mini-card" data-style="'+st.id+'"'+(st.dark?' data-dark="1"':'')+'>'+
+     '<div class="mini-top"><div class="mini-user"><img class="mini-av" alt="" src="'+images[s.av]+'"><span class="mini-u">'+s.user+'</span></div><span class="mini-pill">+ 关注</span></div>'+
+     '<div class="mini-h">'+s.title+'</div>'+
+     '<div class="mini-media"><img draggable="false" alt="" src="'+images[s.photo]+'"></div>'+
+     '<div class="mini-bar"><span>♥ '+s.likes+'</span><span>★</span></div>'+
+    '</div>'+
+   '</div>'+
+  '</div>'+
+  '<div class="style-foot">'+
+   '<div class="style-title-grp"><span class="style-code">'+st.num+'</span><span class="style-name">'+st.name+'</span></div>'+
+   '<div class="plugin-acts">'+
+    '<button type="button" class="tile-btn'+(isSaved?' saved':'')+'" data-bookmark="s:'+st.id+'" title="收藏样式" aria-label="收藏样式">'+icons.bookmark+'</button>'+
+    '<button type="button" class="use-pill'+(isActive?' on':'')+'" data-set-style="'+st.id+'">'+(isActive?'使用中':'应用')+'</button>'+
+   '</div>'+
+  '</div>'+
+ '</div>'
+}
+
 function gallery(p,big=false){
  if(p.model){
-  const cls='model-stage'+(p.model==='rainglass'?' is-rain':'')+(p.tall?' is-tall':'')
+  const cls='model-stage'+(p.model==='rainglass'?' is-rain':'')
   return '<div class="'+cls+'" data-key="'+p.id+'" data-model="'+p.model+'">'+
    '<div class="model-host" style="width:100%;height:100%"></div>'+
    (big?'':button('expand-model','expand','全屏体验'))+
    '</div>'
  }
  const n=p.photos.length,i=idx[p.id]
- return '<div class="gallery" data-key="'+p.id+'"><button class="photo" aria-label="'+(big?'关闭预览':'查看大图')+'"><img draggable="false" alt="'+p.title+'，第 '+(i+1)+' 张" src="'+images[p.photos[i]]+'"></button>'+
- (n===1?'':'<span class="count" aria-live="polite">'+(i+1)+' / '+n+'</span>'+button('prev','chevron-left','上一张')+button('next','chevron-right','下一张')+'<div class="dots">'+p.photos.map((_,j)=>'<i class="'+(i===j?'on':'')+'"></i>').join('')+'</div>')+
- (big?'':'<span class="expand">'+icons.expand+'</span>')+'</div>'
+ return '<div class="gallery" data-key="'+p.id+'"><button class="photo" aria-label="'+(big?'关闭预览':'查看大图')+'"><img draggable="false" alt="'+p.title+'" src="'+images[p.photos[i]]+'"></button>'+
+ (n===1?'':'<span class="count">'+(i+1)+' / '+n+'</span>'+button('prev','chevron-left','上一张')+button('next','chevron-right','下一张')+'<div class="dots">'+p.photos.map((_,j)=>'<i class="'+(i===j?'on':'')+'"></i>').join('')+'</div>')+
+ '</div>'
 }
+
 function comments(p){
  const a=state[p.id],rows=[...p.replies,...a.comments.map(t=>['我',t,6])]
- return '<div class="comments" '+(expanded.has(p.id)?'':'hidden')+'>'+rows.map(([user,t,img],i)=>'<div class="comment">'+avatar(img)+'<div><b>'+user+'</b>'+esc(t)+'</div>'+(i>=p.replies.length?'<button data-remove="'+(i-p.replies.length)+'">删除</button>':'')+'</div>').join('')+'<form>'+avatar(6)+'<input aria-label="写评论" placeholder="写下你的想法…" maxlength="300" value="'+esc(draft[p.id]||'')+'"><button aria-label="发送评论" '+(draft[p.id]?.trim()?'':'disabled')+'>'+icons['arrow-up']+'</button></form></div>'
+ return '<div class="comments" '+(expanded.has(p.id)?'':'hidden')+'>'+rows.map(([u,t,im],i)=>'<div class="comment">'+avatar(im)+'<div><b>'+u+'</b>'+esc(t)+'</div>'+(i>=p.replies.length?'<button data-remove="'+(i-p.replies.length)+'">删除</button>':'')+'</div>').join('')+'<form>'+avatar(6)+'<input aria-label="写评论" placeholder="写点什么…" maxlength="300" value="'+esc(draft[p.id]||'')+'"><button aria-label="发送" '+(draft[p.id]?.trim()?'':'disabled')+'>'+icons['arrow-up']+'</button></form></div>'
 }
-function card(p,overrideStyle){
+
+function feedCard(p,overrideStyle){
  const a=state[p.id],cnt=p.replies.length+a.comments.length
  const st=STYLE_MAP[overrideStyle||currentStyle]||CARD_STYLES[0]
- const modeTag=p.modeRank?'<span class="mode-pill-tag">'+esc(p.modeRank)+'</span>':''
- return '<article id="'+p.id+'" data-style="'+st.id+'"'+(st.dark?' data-dark="1"':'')+'><div class="bar"><div class="author">'+avatar(p.avatar)+'<div><b>'+p.user+'</b>'+modeTag+'<div class="meta">'+p.time+' <span class="location">·</span>'+icons['map-pin']+p.place+'</div></div></div><div class="profile">'+
- button('follow',a.follow?'check':'plus',a.follow?'取消关注':'关注',a.follow?'已关注':'关注','aria-pressed="'+!!a.follow+'"')+button('more','ellipsis','更多操作','','aria-expanded="false"')+
- '<div class="menu" hidden>'+button('hide','eye-off','隐藏这条动态','隐藏这条动态')+'</div></div></div><h2>'+p.title+'</h2><p>'+p.body+' <span class="tag">#'+p.tag+'</span></p>'+gallery(p)+'<div class="actions">'+
+ return '<article id="'+p.id+'" data-style="'+st.id+'"'+(st.dark?' data-dark="1"':'')+'><div class="bar"><div class="author">'+avatar(p.avatar)+'<div><b>'+p.user+'</b><div class="meta">'+p.time+' · '+p.place+'</div></div></div><div class="profile">'+
+ button('follow',a.follow?'check':'plus',a.follow?'取消关注':'关注',a.follow?'已关注':'关注','aria-pressed="'+!!a.follow+'"')+'</div></div><h2>'+p.title+'</h2>'+gallery(p)+'<div class="actions">'+
  button('like','heart','点赞 '+(p.likes+Number(!!a.like)),p.likes+Number(!!a.like),'aria-pressed="'+!!a.like+'"')+
  button('reply','message-circle','评论 '+cnt,cnt||'评论','aria-expanded="'+expanded.has(p.id)+'"')+
  button('save','bookmark','收藏','','aria-pressed="'+!!a.save+'"')+'</div>'+comments(p)+'</article>'
 }
-function quickStyleBar(){
- return '<div class="studio-bar" aria-label="快速切换卡片样式">'+
-  '<span class="studio-bar-label">卡片样式 ('+STYLE_MAP[currentStyle].num+'/20)</span>'+
-  '<div class="studio-chips">'+
-   CARD_STYLES.map(s=>'<button type="button" class="style-chip'+(s.id===currentStyle?' on':'')+'" data-set-style="'+s.id+'">'+s.num+' '+s.name+'</button>').join('')+
-  '</div></div>'
-}
-function previewCard(styleObj,sampleIdx){
- const samples=[
-  {user:'林夏',avatar:3,time:'12 分钟前',place:'意大利 · 布莱埃斯湖',title:'清晨六点，湖面还没醒',body:'沿着木栈道走到尽头，第一艘小船刚刚离岸。在湖边坐了一整个上午。',tag:'山野漫游',photo:1,likes:128,cnt:2},
-  {user:'阿远',avatar:4,time:'1 小时前',place:'美国 · 优胜美地',title:'徒步路上，遇见一位老朋友',body:'林子里有脚步声，我们停下来。它也抬头看了一会儿，然后继续吃草。',tag:'野外观察',photo:2,likes:76,cnt:1},
-  {user:'小满',avatar:7,time:'昨天',place:'苏格兰 · 斯凯岛',title:'风吹开了云，山谷亮了起来',body:'带着一壶热茶出门，等到了今天穿过云层的第一束晨光。',tag:'日出时分',photo:0,likes:95,cnt:3}
- ]
- const s=samples[sampleIdx%samples.length]
- const activeNow=styleObj.id===currentStyle
- return '<div class="style-showcase-item">'+
-  '<div class="style-meta-row">'+
-   '<div class="style-meta-info"><span class="style-num">'+styleObj.num+'</span><strong>'+styleObj.name+'</strong><span>'+styleObj.en+' · '+styleObj.desc+'</span></div>'+
-   '<button type="button" class="apply-style-btn'+(activeNow?' on':'')+'" data-set-style="'+styleObj.id+'">'+(activeNow?'当前已应用':'应用到动态流')+'</button>'+
-  '</div>'+
-  '<article data-style="'+styleObj.id+'"'+(styleObj.dark?' data-dark="1"':'')+' data-preview="1">'+
-   '<div class="bar"><div class="author">'+avatar(s.avatar)+'<div><b>'+s.user+'</b><div class="meta">'+s.time+' <span class="location">·</span>'+icons['map-pin']+s.place+'</div></div></div>'+
-   '<div class="profile">'+button('follow','plus','关注','关注','aria-pressed="false"')+'</div></div>'+
-   '<h2>'+s.title+'</h2><p>'+s.body+' <span class="tag">#'+s.tag+'</span></p>'+
-   '<div class="gallery"><div class="photo" style="cursor:default"><img draggable="false" alt="'+s.title+'" src="'+images[s.photo]+'"></div></div>'+
-   '<div class="actions">'+button('like','heart','点赞 '+s.likes,s.likes,'aria-pressed="false"')+button('reply','message-circle','评论 '+s.cnt,s.cnt,'aria-expanded="false"')+button('save','bookmark','收藏','','aria-pressed="false"')+'</div>'+
-  '</article></div>'
-}
 
 function render(){
  unmountAllModels()
- tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab))
+ navBtns.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.tab)===tab)))
+ savedToggle.classList.toggle('on',savedOnly)
 
- // Tab 2: 20 套标杆卡片样式展廊
- if(tab===2){
-  const list=styleFamily==='all'?CARD_STYLES:CARD_STYLES.filter(s=>s.family===styleFamily)
-  main.innerHTML=
-   '<div class="section-head"><div><h1>20 套标杆卡片样式</h1><p>覆盖极简编辑、材质拟物、暗调画廊与先锋复古四大体系，点击即可实时应用到整个 Minest 动态流。</p></div></div>'+
-   '<div class="family-tabs">'+STYLE_FAMILIES.map(([k,label])=>'<button type="button" class="family-tab'+(styleFamily===k?' on':'')+'" data-family="'+k+'">'+label+'</button>').join('')+'</div>'+
-   '<div class="styles-grid">'+list.map((st,i)=>previewCard(st,i)).join('')+'</div>'
-  return
- }
+ const filteredPlugins=PLUGINS.filter(p=>(pluginGroup==='all'||p.group===pluginGroup)&&(!savedOnly||savedSet.has('p:'+p.id)))
+ const filteredStyles=CARD_STYLES.filter(s=>(styleFamily==='all'||s.family===styleFamily)&&(!savedOnly||savedSet.has('s:'+s.id)))
 
- // Tab 1: 标杆动态模式 (5 套标杆动态 + 2 套复刻模型)
- if(tab===1){
-  const bench=posts.filter(p=>p.tier==='benchmark'&&!state[p.id].hidden)
-  const reps=posts.filter(p=>p.tier==='replica'&&!state[p.id].hidden)
-  main.innerHTML=
-   quickStyleBar()+
-   '<div class="section-head"><div><h1>5 套标杆动态卡片</h1><p>声学黑胶、3D 光学全息、拍立得摇晃显影、液态墨韵与 24h 光影日晷，均支持卡片内实时交互与全屏体验。</p></div></div>'+
-   bench.map(p=>card(p)).join('')+
-   '<div class="divider-banner"><span>已接入复刻模型（Snowfield 3D 雪地 & Rain Glass 雨雾玻璃）</span><span>2 套</span></div>'+
-   reps.map(p=>card(p)).join('')
+ if(tab===0){
+  let html=''
+  if(filteredPlugins.length){
+   html+='<div class="plugin-grid">'+filteredPlugins.map(pluginTileHTML).join('')+'</div>'
+  }
+  if(filteredStyles.length){
+   html+='<div class="section-label"><b>卡片样式</b><span>'+filteredStyles.length+' / 20</span></div>'+
+    '<div class="subbar"><div class="filter-row">'+
+    STYLE_FAMILIES.map(([k,l])=>'<button type="button" class="fchip'+(styleFamily===k?' on':'')+'" data-family="'+k+'">'+l+'</button>').join('')+
+    '</div></div>'+
+    '<div class="style-grid">'+filteredStyles.map(styleTileHTML).join('')+'</div>'
+  }
+  main.innerHTML=html||'<div style="text-align:center;padding:80px 0;color:var(--muted)">暂无收藏的插件或样式</div>'
   mountVisibleModels()
   return
  }
 
- // Tab 0 (动态), Tab 3 (关注), Tab 4 (收藏)
- const filterKey=tab===3?'follow':tab===4?'save':null
- const visible=posts.filter(p=>!state[p.id].hidden&&(!filterKey||state[p.id][filterKey]))
- const barHtml=tab===0?quickStyleBar():''
- main.innerHTML=barHtml+(visible.map(p=>card(p)).join('')||'<div class="empty">'+icons[tab===4?'bookmark':'image']+'<p>'+['暂时没有可见的动态','','','关注作者后，动态会出现在这里','点击动态下方的书签，就能在这里重温'][tab]+'</p><button class="back">返回动态</button></div>')
- if(posts.some(p=>state[p.id].hidden))main.insertAdjacentHTML('beforeend','<center>'+button('restore','rotate-ccw','恢复隐藏动态','恢复隐藏动态')+'</center>')
+ if(tab===1){
+  const groups=[['all','全部 7'],['benchmark','标杆动态 5'],['replica','复刻模型 2']]
+  main.innerHTML=
+   '<div class="subbar"><div class="filter-row">'+
+   groups.map(([k,l])=>'<button type="button" class="fchip'+(pluginGroup===k?' on':'')+'" data-pgroup="'+k+'">'+l+'</button>').join('')+
+   '</div></div>'+
+   (filteredPlugins.length?'<div class="plugin-grid">'+filteredPlugins.map(pluginTileHTML).join('')+'</div>':'<div style="text-align:center;padding:80px 0;color:var(--muted)">暂无匹配的动态插件</div>')
+  mountVisibleModels()
+  return
+ }
+
+ if(tab===2){
+  main.innerHTML=
+   '<div class="subbar"><div class="filter-row">'+
+   STYLE_FAMILIES.map(([k,l])=>'<button type="button" class="fchip'+(styleFamily===k?' on':'')+'" data-family="'+k+'">'+l+'</button>').join('')+
+   '</div></div>'+
+   (filteredStyles.length?'<div class="style-grid">'+filteredStyles.map(styleTileHTML).join('')+'</div>':'<div style="text-align:center;padding:80px 0;color:var(--muted)">暂无匹配的卡片样式</div>')
+  return
+ }
+
+ // Tab 3: Live Feed Preview with current applied card style
+ main.innerHTML=
+  '<div class="feed-wrap">'+
+   '<div class="subbar"><div class="filter-row">'+
+   CARD_STYLES.map(s=>'<button type="button" class="fchip'+(s.id===currentStyle?' on':'')+'" data-set-style="'+s.id+'">'+s.num+' '+s.name+'</button>').join('')+
+   '</div></div>'+
+   ALL_POSTS.map(p=>feedCard(p)).join('')+
+  '</div>'
  mountVisibleModels()
 }
 
-tabs.forEach((b,i)=>b.onclick=()=>{tab=i;render();window.scrollTo(0,0)})
+function openPluginModal(pluginId){
+ const p=PLUGINS.find(x=>x.id===pluginId)
+ if(!p)return
+ if(mountedModels.has(p.id)){try{mountedModels.get(p.id).destroy()}catch{};mountedModels.delete(p.id)}
+ activeDlg={type:'plugin',plugin:p}
+ dialog.setAttribute('aria-label',p.name)
+ dialog.innerHTML=
+  '<div class="dlg-head"><span>'+esc(p.name)+'</span><span class="plugin-tag">'+esc(p.tag)+'</span></div>'+
+  '<div class="plugin-stage'+(p.model==='rainglass'?' is-rain':'')+'" data-key="'+p.id+'" data-model="'+p.model+'"><div class="plugin-host"></div></div>'+
+  button('close','x','关闭全屏')
+ dialog.showModal()
+ const host=dialog.querySelector('.plugin-host')
+ if(host)dialogModel=mountModelInto(host,p.model,true)
+}
+
+function openStyleModal(styleId){
+ const st=STYLE_MAP[styleId]
+ if(!st)return
+ activeDlg={type:'style',style:st}
+ const isActive=st.id===currentStyle
+ dialog.setAttribute('aria-label',st.name)
+ dialog.innerHTML=
+  '<div class="dlg-head"><span>'+st.num+' '+esc(st.name)+'</span><button type="button" class="use-pill'+(isActive?' on':'')+'" data-set-style="'+st.id+'">'+(isActive?'当前使用中':'应用此样式')+'</button></div>'+
+  '<div class="dlg-style-preview"><div class="dlg-style-inner feed-wrap">'+feedCard(PHOTO_POSTS[0],st.id)+'</div></div>'+
+  button('close','x','关闭预览')
+ dialog.showModal()
+}
+
+navBtns.forEach(b=>b.onclick=()=>{tab=Number(b.dataset.tab);render();window.scrollTo(0,0)})
+savedToggle.onclick=()=>{savedOnly=!savedOnly;render()}
+themeToggle.onclick=()=>{
+ const isLight=document.body.classList.toggle('light')
+ try{localStorage.setItem(themeKey,isLight?'light':'dark')}catch{}
+}
 
 function change(p,d){
  if(!p.photos)return
@@ -196,96 +286,88 @@ function change(p,d){
   g.querySelector('.dots').innerHTML=tmp.querySelector('.dots').innerHTML
  }
 }
-function closeMenus(){
- document.querySelectorAll('.menu:not([hidden])').forEach(m=>{m.hidden=true;m.previousElementSibling.setAttribute('aria-expanded',false)})
-}
+
 function updateReply(p){
- const el=document.getElementById(p.id),cnt=p.replies.length+state[p.id].comments.length
+ const el=document.getElementById(p.id);if(!el)return
+ const cnt=p.replies.length+state[p.id].comments.length
  el.querySelector('.comments').outerHTML=comments(p)
- let b=el.querySelector('.reply');b.innerHTML=icons['message-circle']+(cnt||'评论');b.setAttribute('aria-expanded',expanded.has(p.id));b.setAttribute('aria-label','评论 '+cnt)
+ const b=el.querySelector('.reply');b.innerHTML=icons['message-circle']+(cnt||'评论');b.setAttribute('aria-expanded',expanded.has(p.id))
 }
+
 document.addEventListener('click',e=>{
- if(e.target.closest('.model-host'))return
+ if(e.target.closest('.plugin-host,.model-host'))return
  const b=e.target.closest('button')
- if(b?.dataset.setStyle){setStyle(b.dataset.setStyle);return}
- if(b?.dataset.family){styleFamily=b.dataset.family;render();return}
- const el=e.target.closest('article')
- if(el?.dataset.preview)return
- const p=el?posts.find(x=>x.id===el.id):active
- const wasOpen=b?.getAttribute('aria-expanded')==='true';closeMenus()
- if(!b)return
- if(b.matches('.back'))return tabs[0].click()
- if(b.matches('.restore')){posts.forEach(x=>state[x.id].hidden=false);save();render();return}
- if(!p)return
- const a=state[p.id]
- if(b.matches('.prev,.next'))return change(p,b.matches('.prev')?-1:1)
- if(b.matches('.expand-model')){
-  if(mountedModels.has(p.id)){try{mountedModels.get(p.id).destroy()}catch{};mountedModels.delete(p.id)}
-  active=p;dialog.setAttribute('aria-label',p.title+' · 全屏体验')
-  dialog.innerHTML=gallery(p,true)+button('close','x','关闭全屏')
-  dialog.showModal()
-  const host=dialog.querySelector('.model-host')
-  if(host)dialogModel=mountModelInto(host,p.model,true)
+ if(b?.matches('.close')){if(dialog.open)dialog.close();return}
+ if(b?.dataset.bookmark){
+  const k=b.dataset.bookmark
+  if(savedSet.has(k)){savedSet.delete(k);show('已取消收藏')}
+  else{savedSet.add(k);show('已收藏')}
+  saveBookmarks();render();return
+ }
+ if(b?.dataset.openPlugin){openPluginModal(b.dataset.openPlugin);return}
+ if(b?.dataset.setStyle){
+  setStyle(b.dataset.setStyle)
+  if(dialog.open&&activeDlg?.type==='style')openStyleModal(b.dataset.setStyle)
   return
  }
- if(b.matches('.photo,.close')){
+ if(b?.dataset.family){styleFamily=b.dataset.family;render();return}
+ if(b?.dataset.pgroup){pluginGroup=b.dataset.pgroup;render();return}
+
+ // Clicking anywhere on a style tile opens live full-size preview
+ const stTile=e.target.closest('.style-tile')
+ if(stTile&&!b){openStyleModal(stTile.dataset.previewStyle);return}
+
+ // Feed card controls (Tab 3)
+ const el=e.target.closest('article')
+ const p=el?ALL_POSTS.find(x=>x.id===el.id):activeDlg?.post
+ if(!b||!p)return
+ const a=state[p.id]
+ if(b.matches('.prev,.next'))return change(p,b.matches('.prev')?-1:1)
+ if(b.matches('.expand-model')){openPluginModal(p.id);return}
+ if(b.matches('.photo')){
   if(dialog.open)return dialog.close()
-  active=p;dialog.setAttribute('aria-label','查看大图')
-  dialog.innerHTML=gallery(p,true)+button('close','x','关闭预览');dialog.showModal();return
+  activeDlg={type:'photo',post:p}
+  dialog.innerHTML=gallery(p,true)+button('close','x','关闭预览')
+  dialog.showModal();return
  }
- if(b.matches('.more')){b.nextElementSibling.hidden=wasOpen;b.setAttribute('aria-expanded',!wasOpen);return}
- if(b.matches('.hide')){a.hidden=true;save();render();show('已隐藏，可在列表底部恢复');return}
  if(b.matches('.reply')){
-  if(wasOpen)expanded.delete(p.id);else expanded.add(p.id)
-  updateReply(p);if(!wasOpen)el.querySelector('input').focus();return
+  const open=expanded.has(p.id)
+  if(open)expanded.delete(p.id);else expanded.add(p.id)
+  updateReply(p);if(!open)el.querySelector('input')?.focus();return
  }
- if(b.hasAttribute('data-remove')){a.comments.splice(+b.dataset.remove,1);save();updateReply(p);return}
+ if(b.hasAttribute('data-remove')){a.comments.splice(+b.dataset.remove,1);saveState();updateReply(p);return}
  if(b.matches('.like,.follow,.save')){
-  let name=b.className;a[name]=!a[name];save()
-  if(name==='save')show(a.save?'已加入收藏':'已取消收藏')
-  if(tab===3&&name==='follow'||tab===4&&name==='save'){render();return}
-  let tmp=document.createElement('div');tmp.innerHTML=card(p)
-  let fresh=tmp.querySelector('.'+name)
-  b.innerHTML=fresh.innerHTML;for(let attr of ['aria-pressed','aria-label'])b.setAttribute(attr,fresh.getAttribute(attr))
+  const name=b.className;a[name]=!a[name];saveState()
+  if(name==='save')show(a.save?'已收藏':'已取消收藏')
+  const tmp=document.createElement('div');tmp.innerHTML=feedCard(p)
+  const fresh=tmp.querySelector('.'+name)
+  b.innerHTML=fresh.innerHTML;for(const attr of ['aria-pressed','aria-label'])b.setAttribute(attr,fresh.getAttribute(attr))
  }
 })
+
 dialog.onclose=()=>{
- const closed=active
+ const closed=activeDlg
  if(dialogModel){try{dialogModel.destroy()}catch{};dialogModel=null}
- dialog.innerHTML='';active=null
- if(closed?.model){
-  const stage=main.querySelector('.model-stage[data-key="'+closed.id+'"]')
-  const host=stage?.querySelector('.model-host')
-  if(host){const inst=mountModelInto(host,closed.model,false);if(inst)mountedModels.set(closed.id,inst)}
+ dialog.innerHTML='';activeDlg=null
+ if(closed?.type==='plugin'){
+  const stage=main.querySelector('[data-key="'+closed.plugin.id+'"][data-model]')
+  const host=stage?.querySelector('.plugin-host,.model-host')
+  if(host){const inst=mountModelInto(host,closed.plugin.model,false);if(inst)mountedModels.set(closed.plugin.id,inst)}
  }
 }
-document.onkeydown=e=>{
- if(e.key==='Escape')closeMenus()
- const g=e.target.closest('.gallery')
- const p=active||posts.find(o=>o.id===g?.dataset.key)
- if(p&&!p.model&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();change(p,e.key==='ArrowLeft'?-1:1)}
+
+main.oninput=e=>{
+ if(e.target.matches('input')&&!e.target.closest('.plugin-host,.model-host')){
+  const id=e.target.closest('article')?.id;if(!id)return
+  draft[id]=e.target.value;e.target.form.querySelector('button').disabled=!e.target.value.trim()
+ }
 }
-let drag
-document.onpointerdown=e=>{
- const b=e.target.closest('.photo');if(!b||!e.isPrimary||b.closest('[data-preview]'))return
- drag=[e.clientX,e.clientY,b];b.setPointerCapture(e.pointerId)
-}
-document.onpointercancel=()=>drag=null
-document.onpointerup=e=>{
- if(!drag)return
- const [x,y,b]=drag;drag=null
- let dx=e.clientX-x
- if(Math.abs(dx)<35||Math.abs(dx)<Math.abs(e.clientY-y))return
- const p=posts.find(v=>v.id===b.parentNode.dataset.key)
- change(p,dx<0?1:-1)
- const prevent=e=>{e.stopPropagation();e.preventDefault()}
- b.addEventListener('click',prevent,{once:true});setTimeout(()=>b.removeEventListener('click',prevent),300)
-}
-main.oninput=e=>{if(e.target.matches('input')&&!e.target.closest('.model-host')){draft[e.target.closest('article').id]=e.target.value;e.target.form.querySelector('button').disabled=!e.target.value.trim()}}
 main.onsubmit=e=>{
- e.preventDefault();const p=posts.find(x=>x.id===e.target.closest('article').id)
+ e.preventDefault()
+ const id=e.target.closest('article')?.id,p=ALL_POSTS.find(x=>x.id===id)
  if(!p)return
- let t=e.target.querySelector('input').value.trim();if(!t)return
- state[p.id].comments.push(t);draft[p.id]='';save();updateReply(p);show('评论已保存在本机')
+ const t=e.target.querySelector('input').value.trim();if(!t)return
+ state[p.id].comments.push(t);draft[p.id]='';saveState();updateReply(p);show('评论已保存')
 }
+
 render()
