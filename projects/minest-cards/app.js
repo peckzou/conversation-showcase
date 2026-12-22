@@ -30,11 +30,16 @@ const STYLE_FAMILIES=[
 const STYLE_MAP=Object.fromEntries(CARD_STYLES.map(s=>[s.id,s]))
 
 const PLUGINS=[
- {id:'snowfield',name:'Snowfield 3D 雪地',tag:'3D WebGL',group:'replica',model:'snowfield',user:'林夏',avatar:3,time:'刚刚',place:'北海道',title:'在雪地上写下今天的愿望',likes:214,replies:[['阿远','咯吱声太治愈了',4]]},
- {id:'rainglass',name:'Rain Glass 雨雾玻璃',tag:'Shader',group:'replica',model:'rainglass',user:'小满',avatar:7,time:'3 分钟前',place:'温德米尔',title:'窗外下起了温德米尔的小雨',likes:189,replies:[['林夏','滑动擦雾的折射太真实',3]]},
- {id:'vinyl',name:'黑胶声波唱片',tag:'01 · Audio',group:'benchmark',model:'vinyl',user:'阿远',avatar:4,time:'5 分钟前',place:'下北泽',title:'把今晚的雨声压进一张黑胶',likes:318,replies:[['林夏','拖着唱片搓盘太有趣了',3]]},
- {id:'holo',name:'3D 光学全息卡',tag:'02 · 3D Foil',group:'benchmark',model:'holo',user:'林夏',avatar:3,time:'8 分钟前',place:'苏黎世',title:'随视线折射彩虹光谱的全息卡',likes:286,replies:[['阿远','钛金镀膜光泽很细腻',4]]},
- {id:'polaroid',name:'拍立得摇晃显影',tag:'03 · Analog',group:'benchmark',model:'polaroid',user:'小满',avatar:7,time:'12 分钟前',place:'京都',title:'晃动相纸等记忆慢慢显影',likes:264,replies:[]},
+ {id:'journal',name:'3D 电子手帐本',tag:'3D Journal',group:'replica',model:'journal',user:'リリ',avatar:3,time:'刚刚',place:'日光书桌',title:'电子手帐堆一堆 · 翻页与贴纸拼贴',likes:342,replies:[['阿远','翻页光影和回形针鼠尾草封皮太真实了',4]]},
+ {id:'premotio',name:'Premotio 3D 卡片动效',tag:'7 Modes · 3D',group:'replica',model:'premotio',user:'林夏',avatar:3,time:'1 分钟前',place:'Motion Lab',title:'Carousel / Rings / Trails / Gravity 七合一',likes:298,replies:[]},
+ {id:'dotforge',name:'DotForge 抖动融球',tag:'Bayer Dither',group:'replica',model:'dotforge',user:'阿远',avatar:4,time:'2 分钟前',place:'Shader Lab',title:'实时 4×4 Bayer 像素抖动着色器',likes:276,replies:[]},
+ {id:'asciimagic',name:'ASCII Magic 半调字符画',tag:'Halftone · ASCII',group:'replica',model:'asciimagic',user:'小满',avatar:7,time:'3 分钟前',place:'京都 · 秋枫',title:'秋枫五重塔与 3D 环面半调动态画',likes:264,replies:[]},
+ {id:'dialkit',name:'DialKit 叠层海报调参',tag:'Live Tuner',group:'replica',model:'dialkit',user:'林夏',avatar:3,time:'4 分钟前',place:'Studio',title:'Bloom 叠层海报实时倾角与层数调参台',likes:251,replies:[]},
+ {id:'snowfield',name:'Snowfield 3D 雪地',tag:'3D WebGL',group:'replica',model:'snowfield',user:'林夏',avatar:3,time:'6 分钟前',place:'北海道',title:'在雪地上写下今天的愿望',likes:214,replies:[['阿远','咯吱声太治愈了',4]]},
+ {id:'rainglass',name:'Rain Glass 雨雾玻璃',tag:'Shader',group:'replica',model:'rainglass',user:'小满',avatar:7,time:'8 分钟前',place:'温德米尔',title:'窗外下起了温德米尔的小雨',likes:189,replies:[['林夏','滑动擦雾的折射太真实',3]]},
+ {id:'vinyl',name:'黑胶声波唱片',tag:'01 · Audio',group:'benchmark',model:'vinyl',user:'阿远',avatar:4,time:'10 分钟前',place:'下北泽',title:'把今晚的雨声压进一张黑胶',likes:318,replies:[['林夏','拖着唱片搓盘太有趣了',3]]},
+ {id:'holo',name:'3D 光学全息卡',tag:'02 · 3D Foil',group:'benchmark',model:'holo',user:'林夏',avatar:3,time:'12 分钟前',place:'苏黎世',title:'随视线折射彩虹光谱的全息卡',likes:286,replies:[['阿远','钛金镀膜光泽很细腻',4]]},
+ {id:'polaroid',name:'拍立得摇晃显影',tag:'03 · Analog',group:'benchmark',model:'polaroid',user:'小满',avatar:7,time:'15 分钟前',place:'京都',title:'晃动相纸等记忆慢慢显影',likes:264,replies:[]},
  {id:'fluid',name:'液态墨韵流沙',tag:'04 · Fluid',group:'benchmark',model:'fluid',user:'林夏',avatar:3,time:'18 分钟前',place:'墨流工坊',title:'指尖搅动一池流动的翠玉松烟',likes:241,replies:[]},
  {id:'sundial',name:'光影建筑日晷',tag:'05 · Lighting',group:'benchmark',model:'sundial',user:'阿远',avatar:4,time:'25 分钟前',place:'直岛',title:'拖动太阳看一整天建筑光影',likes:279,replies:[]}
 ]
@@ -87,6 +92,11 @@ function unmountAllModels(){
  mountedModels.clear()
 }
 function mountModelInto(el,kind,fullscreen=false){
+ if(kind==='journal'&&typeof mountJournal==='function')return mountJournal(el,{fullscreen,images})
+ if(kind==='premotio'&&typeof mountPremotio==='function')return mountPremotio(el,{fullscreen,images})
+ if(kind==='dotforge'&&typeof mountDotForge==='function')return mountDotForge(el,{fullscreen})
+ if(kind==='asciimagic'&&typeof mountAsciiMagic==='function')return mountAsciiMagic(el,{fullscreen})
+ if(kind==='dialkit'&&typeof mountDialKit==='function')return mountDialKit(el,{fullscreen})
  if(kind==='snowfield'&&typeof mountSnowfield==='function')return mountSnowfield(el,{fullscreen})
  if(kind==='rainglass'&&typeof mountRainGlass==='function')return mountRainGlass(el,{fullscreen,bgSrc:typeof rainBg==='string'?rainBg:''})
  if(kind==='vinyl'&&typeof mountVinyl==='function')return mountVinyl(el,{fullscreen})
@@ -210,7 +220,7 @@ function render(){
  }
 
  if(tab===1){
-  const groups=[['all','全部 7'],['benchmark','标杆动态 5'],['replica','复刻模型 2']]
+  const groups=[['all','全部 12'],['replica','复刻插件 7'],['benchmark','标杆动态 5']]
   main.innerHTML=
    '<div class="subbar"><div class="filter-row">'+
    groups.map(([k,l])=>'<button type="button" class="fchip'+(pluginGroup===k?' on':'')+'" data-pgroup="'+k+'">'+l+'</button>').join('')+

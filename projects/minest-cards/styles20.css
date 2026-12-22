@@ -245,3 +245,192 @@ article[data-style="full-bleed-poster"] .actions,article[data-style="full-bleed-
 :is(article,.mini-card)[data-style="botanical-herbarium"] :is(h2,.mini-h){font-family:Georgia,"Songti SC",serif;color:#1d3326}
 :is(article,.mini-card)[data-style="botanical-herbarium"] :is(.gallery,.model-stage,.mini-media){border-radius:3px;border:1px solid #3b594744}
 :is(article,.mini-card)[data-style="botanical-herbarium"] :is(.follow,.mini-pill){background:#e3ece4;color:#2e523d}
+
+
+/* =========================================================================
+   DIGITAL SCRAPBOOK JOURNAL PLUGIN (@Lilygcod 电子手帐)
+   ========================================================================= */
+.dy-journal{position:relative;background:#f3f5f8;color:#2c2725;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 12px 44px;overflow:hidden;transition:background .3s}
+.dy-journal.is-dark{background:#07080a}
+.jn-sunlight{position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(122deg,transparent 0%,transparent 22%,rgba(255,255,255,.78) 23%,rgba(255,255,255,.78) 44%,rgba(198,208,220,.22) 46%,rgba(198,208,220,.22) 55%,rgba(255,255,255,.72) 57%,rgba(255,255,255,.72) 78%,rgba(198,208,220,.18) 80%);opacity:.9}
+.dy-journal.is-dark .jn-sunlight{opacity:0}
+.jn-pencil{position:absolute;top:14%;right:8%;width:7px;height:110px;border-radius:3px;background:linear-gradient(to bottom,#f4b6c2 0,#f4b6c2 12px,#c9cdd4 12px,#c9cdd4 17px,#f5f6f8 17px,#f5f6f8 96px,#e3cfb4 96px,#555 108px);transform:rotate(-26deg);box-shadow:5px 8px 12px rgba(30,36,48,.16);pointer-events:none;opacity:.85}
+.dy-journal.is-dark .jn-pencil{opacity:0}
+.jn-viewport{position:relative;z-index:2;width:100%;height:100%;display:grid;place-items:center;perspective:1100px}
+
+/* Closed 4-Notebook Sunlit Desk Stack */
+.jn-desk-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(360px,92%);padding:4px}
+.dy-journal.dy-full .jn-desk-stack{width:min(520px,88vw);gap:22px}
+.jn-nb{position:relative;aspect-ratio:0.78;border-radius:5px 12px 12px 5px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:-4px 0 0 rgba(0,0,0,.08) inset,8px 14px 24px rgba(18,24,34,.22),0 2px 4px rgba(18,24,34,.12);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s;overflow:visible}
+.jn-nb:nth-child(1){transform:rotate(-5deg)}
+.jn-nb:nth-child(2){transform:rotate(4deg)}
+.jn-nb:nth-child(3){transform:rotate(-3deg)}
+.jn-nb:nth-child(4){transform:rotate(5deg)}
+.jn-nb:hover{transform:translateY(-6px) rotate(0deg) scale(1.04);box-shadow:12px 22px 32px rgba(18,24,34,.3)}
+.jn-nb-blush{background:#e9d6dc;border:1px solid #d4b6c0;color:#8e5367}
+.jn-nb-heima{background:#e4572e;border:1px solid #c6441e;color:#fff}
+.jn-nb-lace{background:#efece4;border:1px solid #dad4c5;color:#7a6f5d}
+.jn-nb-sage{background:#6d9b83;border:1px solid #55816a;color:#f2f8f4}
+.jn-nb-elastic{position:absolute;top:0;bottom:0;right:14px;width:7px;background:rgba(0,0,0,.16)}
+.jn-nb-blush .jn-nb-elastic{background:#c98a9e}
+.jn-nb-lace .jn-nb-elastic{background:#d9c5a0}
+.jn-nb-ribbon{position:absolute;bottom:-12px;left:22%;width:7px;height:16px;background:#e49db0;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.jn-nb-sage .jn-nb-ribbon{background:#9ec4b0}
+.jn-nb-heima-title{font:800 20px/1 Georgia,serif;letter-spacing:-.02em;color:#141414;background:#fff;padding:3px 8px;transform:rotate(-2deg);box-shadow:2px 2px 0 rgba(0,0,0,.22)}
+.jn-nb-check{width:76%;height:8px;margin-top:6px;background:repeating-linear-gradient(90deg,#3366b8 0,#3366b8 6px,#fff 6px,#fff 12px);opacity:.9}
+.jn-nb-stitch{font-size:15px;letter-spacing:4px;background:#fff;padding:5px 9px;border:1.5px dashed #c98a9e;border-radius:4px}
+.jn-nb-doily{width:56px;height:56px;border-radius:50%;border:3px dotted #fff;background:#f7e4ea;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.jn-nb-doily i{width:24px;height:24px;border-radius:50%;background:#efc7d4;display:block}
+.jn-nb-clip{position:absolute;top:-7px;right:24%;width:10px;height:22px;border:2px solid #d5dbe2;border-radius:6px;box-shadow:1px 2px 4px rgba(0,0,0,.3);z-index:2}
+.jn-nb-mini-sheet{width:74%;height:68%;background:#f8f7f3;border-radius:2px;border-top:6px solid #f0b6c6;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.jn-nb-label{position:absolute;bottom:6px;left:8px;font-size:10px;font-weight:700;opacity:.85}
+
+/* Open 3D Book Spread & Page Flip */
+.jn-book-wrap{height:100%;max-height:310px;aspect-ratio:0.78;display:grid;place-items:center;perspective:1200px}
+.dy-journal.dy-full .jn-book-wrap{max-height:min(76dvh,640px)}
+.jn-book{position:relative;width:100%;height:100%;border-radius:4px 12px 12px 4px;background:#f7f5ef;box-shadow:-12px 0 20px -10px rgba(24,28,38,.24) inset,12px 18px 34px rgba(15,20,30,.24),3px 0 0 #ebe6dc,6px 0 0 #ded8cb;transition:transform .22s ease-out;transform-style:preserve-3d}
+.jn-book.is-sage-cover{background:#6d9b83;padding:12px 14px 14px;border:1px solid #56836b;box-shadow:14px 20px 38px rgba(0,0,0,.42),inset 0 0 0 2px rgba(255,255,255,.12)}
+.jn-spine-edge{position:absolute;top:0;bottom:0;left:0;width:14px;background:linear-gradient(90deg,rgba(25,28,36,.22),rgba(25,28,36,.04) 55%,transparent);pointer-events:none;z-index:4;border-radius:4px 0 0 4px}
+.jn-page-stage{position:relative;width:100%;height:100%;border-radius:4px 11px 11px 4px;overflow:hidden;transform-origin:left center}
+.jn-page-stage.flip-next{animation:jnFlipNext .48s cubic-bezier(.22,1,.36,1)}
+.jn-page-stage.flip-prev{animation:jnFlipPrev .48s cubic-bezier(.22,1,.36,1)}
+@keyframes jnFlipNext{0%{transform:rotateY(-42deg) scale(.97);filter:brightness(.92)}100%{transform:rotateY(0) scale(1);filter:none}}
+@keyframes jnFlipPrev{0%{transform:rotateY(38deg) scale(.97);filter:brightness(.92)}100%{transform:rotateY(0) scale(1);filter:none}}
+
+/* Right-edge gingham index tabs & hanging ribbons */
+.jn-tabs{position:absolute;top:12%;right:-18px;display:flex;flex-direction:column;gap:5px;z-index:5}
+.jn-tab{width:22px;height:28px;border-radius:0 5px 5px 0;font:700 7.5px/1 ui-monospace,monospace;color:#3d3538;writing-mode:vertical-rl;letter-spacing:.05em;box-shadow:2px 2px 5px rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.55);transition:transform .16s}
+.jn-tab:hover,.jn-tab.on{transform:translateX(4px);box-shadow:3px 3px 8px rgba(0,0,0,.22)}
+.jn-ribbons{position:absolute;bottom:-18px;left:18%;display:flex;gap:7px;z-index:1;pointer-events:none}
+.jn-ribbons i{display:block;width:9px;height:22px;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);box-shadow:0 3px 6px rgba(0,0,0,.18)}
+.jn-ribbons .r1{background:repeating-linear-gradient(45deg,#e9a7b8 0,#e9a7b8 3px,#fff 3px,#fff 6px)}
+.jn-ribbons .r2{background:#9ebba8;height:18px}
+
+/* Shared Sheet Styles */
+.jn-sheet{position:relative;width:100%;height:100%;padding:14px 15px 16px 20px;display:flex;flex-direction:column;font-family:"Songti SC","Noto Serif SC",Georgia,serif;color:#352f38;overflow:hidden}
+.jn-sign{position:absolute;right:12px;bottom:8px;font:italic 12px/1 Georgia,serif;opacity:.68;pointer-events:none}
+.jn-draggable{cursor:grab;user-select:none}
+.jn-draggable:active{cursor:grabbing}
+.jn-sticker{position:absolute;width:44px;filter:drop-shadow(0 3px 5px rgba(24,20,28,.22));z-index:6}
+.jn-sticker svg{width:100%;height:auto;display:block}
+.jn-drop-in{animation:jnDrop .36s cubic-bezier(.22,1.25,.36,1)}
+@keyframes jnDrop{0%{opacity:0;transform:translate(-50%,-80%) scale(1.35)}100%{opacity:1}}
+
+/* Spread 1: Saturday Lavender */
+.jn-sheet-sat{background:linear-gradient(155deg,#d8cae8 0%,#e5c8e0 58%,#f0d1df 100%);color:#3f3a7a}
+.jn-washi-check{position:absolute;width:48px;height:14px;background:repeating-conic-gradient(#f5dce4 0% 25%,#ffffffcc 0% 50%) 50%/8px 8px;opacity:.92}
+.jn-sat-meta{display:flex;justify-content:space-between;font:600 7.5px/1 ui-monospace,monospace;letter-spacing:.08em;opacity:.75;margin-bottom:8px}
+.jn-sat-title{font:italic 700 clamp(30px,8vw,44px)/.92 Georgia,serif;color:#3f3a7a;display:flex;flex-direction:column;margin-top:4px;letter-spacing:-.02em}
+.jn-sat-stamp{position:absolute;z-index:3}
+.jn-sat-stars{position:absolute;right:12%;top:22%;font-size:13px;color:#3f3a7a}
+.jn-sat-dialogue{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:10.5px;position:relative;z-index:5}
+.jn-edit-line{padding:1px 4px;border-radius:3px}
+.jn-edit-line:focus{background:rgba(255,255,255,.55);outline:none}
+.jn-tape-indigo{background:#473f78;color:#f5f1ff;padding:3px 10px;font-size:10px;margin-top:2px;box-shadow:0 2px 6px rgba(42,35,84,.25)}
+
+/* Spread 2: Friday Vintage Tickets */
+.jn-sheet-fri{background:#f7f5ef;background-image:linear-gradient(#e7e3d8 1px,transparent 1px),linear-gradient(90deg,#e7e3d8 1px,transparent 1px);background-size:14px 14px;padding:10px 10px 12px 16px}
+.jn-ticket-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;height:66%}
+.jn-tkt{border-radius:2px;padding:4px 3px;display:flex;flex-direction:column;justify-content:space-between;font-family:ui-monospace,monospace;color:#3c352a;border:1px dashed rgba(0,0,0,.18);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.jn-tkt b{font-size:9px;line-height:1}
+.jn-tkt span{font-size:7px;opacity:.75;align-self:flex-end}
+.jn-art-card{position:absolute;width:44%;aspect-ratio:1.35;background:#fff;padding:3px;box-shadow:0 6px 14px rgba(0,0,0,.22);z-index:5}
+.jn-mini-pol{position:absolute;width:40%;aspect-ratio:1.1;background:#fff;padding:4px 4px 12px;box-shadow:0 6px 14px rgba(0,0,0,.22);z-index:6}
+.jn-art-card img,.jn-mini-pol img{width:100%;height:100%;object-fit:cover;display:block}
+.jn-fri-diary{margin-top:auto;background:#fff;padding:7px 9px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.07);position:relative;z-index:5}
+.jn-black-pill{display:inline-block;background:#1a1c20;color:#fff;font:700 8px/1 ui-monospace,monospace;padding:3px 6px;margin-bottom:4px;letter-spacing:.08em}
+.jn-diary-body{font-size:10px;line-height:1.55;white-space:pre-line;color:#2c2824}
+
+/* Spread 3: Tuesday 22 Pink Grid */
+.jn-sheet-tue{background:#faf2f4;background-image:linear-gradient(#eedce0 1px,transparent 1px),linear-gradient(90deg,#eedce0 1px,transparent 1px);background-size:13px 13px}
+.jn-tue-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.jn-script-day{font:italic 600 clamp(22px,6vw,30px)/1 Georgia,"Brush Script MT",serif;color:#c96d86}
+.jn-tue-date{display:flex;flex-direction:column;align-items:flex-end;line-height:1;color:#b25670}
+.jn-tue-date b{font-size:20px;font-family:Georgia,serif}
+.jn-tue-date span{font:600 7px/1.2 ui-monospace,monospace;letter-spacing:.06em}
+.jn-tue-pol{width:54%;aspect-ratio:0.9;margin:2px auto 0;background:#fff;padding:6px 6px 18px;box-shadow:0 8px 18px rgba(84,38,54,.16);position:relative;z-index:3}
+.jn-tue-pol img{width:100%;height:100%;object-fit:cover;display:block}
+.jn-tue-strips{margin-top:auto;display:flex;flex-direction:column;gap:4px;position:relative;z-index:5;padding:0 4px}
+.jn-strip-pink,.jn-strip-white{padding:3px 8px;font-size:9.5px;line-height:1.35;box-shadow:0 2px 6px rgba(82,36,52,.12);max-width:86%}
+.jn-strip-pink{background:#f4d5df;color:#522a38}
+.jn-strip-white{background:#ffffffeb;color:#3d3036}
+
+/* Spread 4: Sunday Split-Flap */
+.jn-sheet-sun{background:#f7f5f0;background-image:linear-gradient(#e7e5de 1px,transparent 1px),linear-gradient(90deg,#e7e5de 1px,transparent 1px);background-size:13px 13px}
+.jn-sun-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.jn-flaps{display:flex;align-items:center;gap:3px}
+.jn-flaps i{width:19px;height:24px;border-radius:3px;background:#fff;border:1px solid #d4d1c8;box-shadow:0 2px 4px rgba(0,0,0,.1);display:grid;place-items:center;font:700 13px/1 ui-monospace,monospace;color:#1e2329}
+.jn-flaps b{width:5px}
+.jn-sun-day{font:800 13px/1 system-ui,sans-serif;letter-spacing:.08em;color:#22262c}
+.jn-sun-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:7px;flex:1;min-height:0;align-items:center}
+.jn-sun-art,.jn-sun-pol{background:#fff;padding:4px;box-shadow:0 5px 12px rgba(0,0,0,.14)}
+.jn-sun-art img,.jn-sun-pol img{width:100%;aspect-ratio:1.2;object-fit:cover;display:block}
+.jn-sun-quote{background:#d7e7f5;padding:8px;border-radius:2px;font-size:10px;color:#2b4663;box-shadow:0 3px 8px rgba(0,0,0,.1);display:flex;flex-direction:column;gap:4px}
+.jn-sun-notes{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.jn-black-bar{background:#181a1f;color:#fff;padding:3px 8px;font-size:9.5px;align-self:flex-start}
+
+/* Spread 5: Sage Hardcover + Silver Paperclipped Wednesday Sheet */
+.jn-sheet-wed{padding:0;overflow:visible;background:transparent}
+.jn-clip{position:absolute;top:-14px;right:18%;width:14px;height:30px;border:2.5px solid #d9dfe6;border-radius:8px;box-shadow:2px 3px 6px rgba(0,0,0,.35);z-index:10;pointer-events:none}
+.jn-wed-card{width:100%;height:100%;background:#fbfaf7;border-radius:3px;padding:10px;display:flex;flex-direction:column;gap:7px;box-shadow:0 8px 20px rgba(0,0,0,.28);position:relative}
+.jn-wed-top{display:flex;height:10px;gap:4px}
+.jn-wed-pink{flex:1;background:#f3b8c8}
+.jn-wed-navy{flex:1;background:#2b4c7e}
+.jn-wed-cols{display:grid;grid-template-columns:0.85fr 1.15fr;gap:7px;flex:1;min-height:0}
+.jn-wed-lined{background:#e7effa;padding:6px;display:flex;flex-direction:column;justify-content:space-between;font:650 8px/1 ui-monospace,monospace;color:#2b4c7e}
+.jn-lines{flex:1;margin:5px 0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7px,#b7cae6 7px,#b7cae6 8px)}
+.jn-clair{background:#2b4c7e;color:#fff;padding:2px 4px;font-size:7px;text-align:center}
+.jn-wed-art{background:#fff;padding:3px;border:1px solid #e3e0d8;overflow:hidden}
+.jn-wed-art img{width:100%;height:100%;object-fit:cover;display:block}
+.jn-wed-prompts{background:#fff;border:1px solid #ebe6dc;padding:6px 8px;font-size:9.5px;line-height:1.5;white-space:pre-line;color:#342f33}
+
+/* Floating compact Journal Dock */
+.jn-dock{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:5px;max-width:calc(100% - 14px)}
+.dy-journal:not(.is-dark) .jn-dock .rg-pill{background:rgba(20,24,32,.72);color:#f4f6fa;border-color:rgba(255,255,255,.18)}
+.dy-journal:not(.is-dark) .jn-dock .rg-pill:hover{background:rgba(20,24,32,.9)}
+
+
+/* =========================================================================
+   PREMOTIO, DOTFORGE, ASCII MAGIC, DIALKIT PLUGINS (motionpack.js)
+   ========================================================================= */
+/* Premotio 3D Motion Stage */
+.dy-premotio{background:#0b0c0f;touch-action:none}
+.pm-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.pm-canvas:active{cursor:grabbing}
+.pm-ruler{position:absolute;top:12px;bottom:42px;width:9px;pointer-events:none;opacity:.35;background:repeating-linear-gradient(to bottom,#fff 0,#fff 1px,transparent 1px,transparent 6px)}
+.pm-r-l{left:8px}.pm-r-r{right:8px}
+.pm-modes{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;max-width:calc(100% - 16px);z-index:4}
+
+/* DotForge Real-Time Bayer Dither */
+.dy-dotforge{background:#120808;touch-action:none}
+.df-canvas{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges;cursor:crosshair}
+.df-controls{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;max-width:calc(100% - 16px);z-index:4}
+.df-pal-btn{border-style:dashed}
+
+/* ASCII Magic Halftone & ASCII Player */
+.dy-ascii{background:#050507}
+.am-canvas{width:100%;height:100%;display:block}
+.am-controls{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;max-width:calc(100% - 16px);z-index:4}
+
+/* DialKit Bloom Stacked Poster & Live Tuner */
+.dy-dialkit{background:radial-gradient(circle at 36% 45%,#181a20 0%,#0a0b0d 82%);color:#f3f5f8;padding:14px 16px;display:flex;align-items:center;justify-content:center}
+.dk-layout{width:100%;height:100%;display:grid;grid-template-columns:1.15fr 0.85fr;align-items:center;gap:14px}
+.dy-dialkit.dy-full .dk-layout{max-width:860px;gap:32px}
+.dk-stage{width:100%;height:100%;display:grid;place-items:center;cursor:move}
+.dk-stack{position:relative;width:min(168px,68%);aspect-ratio:0.76}
+.dy-dialkit.dy-full .dk-stack{width:min(280px,62vw)}
+.dk-poster{position:absolute;inset:0;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 16px 34px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.18);transition:transform .16s ease-out;overflow:hidden}
+.dk-p-head{display:flex;align-items:center;justify-content:space-between;font-size:20px;line-height:1;letter-spacing:-.04em}
+.dy-dialkit.dy-full .dk-p-head{font-size:32px}
+.dk-p-grid{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;border-radius:4px;overflow:hidden}
+.dk-p-grid i{display:block;border-radius:1px}
+.dk-panel{background:rgba(24,26,32,.86);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:10px;backdrop-filter:blur(12px)}
+.dk-head{display:flex;align-items:center;justify-content:space-between;font:650 11.5px/1 ui-monospace,monospace;color:#dce2ec}
+.dk-roll{height:24px;padding:0 9px;border-radius:999px;background:#fff;color:#0e1014;font-size:11px;font-weight:700}
+.dk-row{display:grid;grid-template-columns:46px 1fr 34px;align-items:center;gap:8px;font-size:11px;color:#a5afbf}
+.dk-row input{width:100%;accent-color:#fff;cursor:pointer;height:4px}
+.dk-row b{font:600 10.5px/1 ui-monospace,monospace;color:#f3f5f8;text-align:right}
+@media(max-width:700px){
+  .dk-layout{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:10px}
+  .plugin-stage[data-model="dialkit"],.plugin-stage[data-model="journal"]{aspect-ratio:0.96}
+}
