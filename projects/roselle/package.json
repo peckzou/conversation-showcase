@@ -1,0 +1,17 @@
+{
+  "name": "roselle",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node release.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "dependencies": {
+    "three": "0.171.0",
+    "esbuild": "0.28.2"
+  }
+}

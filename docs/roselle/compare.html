@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Roselle · 细节对比</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      text-align: center;
+      background: #faf7f2;
+      color: #444058;
+      margin: 20px auto 32px;
+      font:
+        15px Georgia,
+        "Noto Serif CJK SC",
+        serif;
+      width: min(95%, 700px);
+    }
+    h1 {
+      font: italic 34px Georgia;
+      margin: 0 0 14px;
+    }
+    button,
+    a {
+      color: inherit;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
+      padding: 7px 10px;
+    }
+    button[aria-pressed="true"] {
+      color: white;
+      background: #685c72;
+      border-radius: 20px;
+    }
+    article {
+      position: relative;
+      width: min(100%, 67vh);
+      margin: 12px auto 22px;
+      --x: 44%;
+      overflow: hidden;
+      border-radius: 5px;
+    }
+    img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 108/113;
+      object-fit: cover;
+    }
+    #before {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 calc(100% - var(--x)) 0 0);
+    }
+    span {
+      position: absolute;
+      top: 12px;
+      background: #fff9;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .left {
+      left: 12px;
+    }
+    .right {
+      right: 12px;
+    }
+    i {
+      position: absolute;
+      left: var(--x);
+      top: 0;
+      height: 100%;
+      border-left: 2px solid white;
+      pointer-events: none;
+    }
+    i:after {
+      content: "↔";
+      display: grid;
+      place-items: center;
+      position: absolute;
+      top: 50%;
+      background: white;
+      border-radius: 50%;
+      transform: translate(-52%, -50%);
+      width: 38px;
+      height: 38px;
+      box-shadow: 0 3px 14px #46395844;
+    }
+    input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: ew-resize;
+      opacity: 0;
+      margin: 0;
+    }
+    article:focus-within {
+      outline: 2px solid #877a94;
+    }
+    p {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+    }
+  </style>
+  <h1>Roselle</h1>
+  <nav></nav>
+  <article>
+    <img id="after" alt="新版" /><img id="before" alt="上一版" /><span
+      class="left"
+      >上一版</span
+    ><span class="right">新版</span><i></i
+    ><input
+      type="range"
+      min="0"
+      max="100"
+      value="44"
+      aria-label="显示上一版的比例"
+    />
+  </article>
+  <p>左右拖动查看变化</p>
+  <a id="open">旋转查看 3D</a
+  ><a href="index.html">完整图册</a>
+  <script>
+    const q = (s) => document.querySelector(s);
+    for (let [id, title] of [
+      ["J9", "蝶坠"],
+      ["J0", "粉冠"],
+      ["J1", "绿冠"],
+      ["C2", "蔷薇"],
+      ["C8", "金冠"],
+      ["15", "书阁"],
+    ]) {
+      const b = document.createElement("button");
+      b.textContent = title;
+      b.onclick = () => {
+        for (let t of document.querySelectorAll("button"))
+          t.setAttribute("aria-pressed", t === b);
+        q("#after").src = "art" + id + ".jpg";
+        q("#before").src = "old" + id + ".jpg";
+        q("#open").href =
+          "Roselle.html#" + (id === "15" ? "view=15" : "item=" + id);
+      };
+      q("nav").appendChild(b);
+    }
+    q("input").oninput = (e) =>
+      q("article").style.setProperty("--x", e.target.value + "%");
+    q("button").click();
+  </script>
+</html>

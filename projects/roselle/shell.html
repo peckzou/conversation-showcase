@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>Roselle · 湖畔庄园</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f2eae8;
+      color: #3f4561;
+      font: 14px system-ui;
+      overflow: hidden;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+    button {
+      background: none;
+      color: inherit;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      white-space: nowrap;
+      padding: 9px 14px;
+      border-radius: 32px;
+    }
+    button:hover,
+    .on {
+      background: #737e9b !important;
+      color: #fff !important;
+    }
+    header,
+    footer,
+    #caption,
+    #note {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    button,
+    .bar {
+      pointer-events: auto;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 32px;
+      background: #fffdf9e6;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 20px #44355a19;
+      border: 1px solid #fff9;
+    }
+    header {
+      top: max(19px, env(safe-area-inset-top));
+      display: flex;
+      width: 94%;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #brand {
+      color: white;
+      text-shadow:
+        0 2px 8px #333654,
+        0 0 2px #323047;
+      letter-spacing: 4px;
+      font: italic 25px Georgia;
+      display: flex;
+      gap: 13px;
+      align-items: center;
+    }
+    #brand span {
+      font: 14px serif;
+      letter-spacing: 3px;
+    }
+    footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      bottom: max(21px, env(safe-area-inset-bottom));
+    }
+    #title {
+      min-width: 150px;
+      letter-spacing: 2px;
+    }
+    #caption {
+      text-align: center;
+      top: 9%;
+      font: 22px serif;
+      letter-spacing: 5px;
+    }
+    small {
+      display: block;
+      font: 11px Georgia;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+    }
+    #note {
+      bottom: 101px;
+      text-shadow: 0 1px 4px #fff;
+      font-size: 12px;
+      letter-spacing: 1px;
+      background: #fff9;
+      padding: 5px 13px;
+      border-radius: 24px;
+    }
+    dialog {
+      color: inherit;
+      width: min(580px, 94vw);
+      max-height: 76vh;
+      border-radius: 27px;
+      background: #fffaf5f2;
+      backdrop-filter: blur(19px);
+      border: 1px solid #fff;
+      padding: 22px;
+    }
+    dialog::backdrop {
+      background: #24213b44;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    #grid button {
+      border: 1px solid #99889344;
+      border-radius: 12px;
+      padding: 13px 4px;
+    }
+    h2 {
+      font: italic 26px Georgia;
+      margin: 6px 0 23px;
+    }
+    #dismiss {
+      float: right;
+    }
+    #swatches button {
+      height: 24px;
+      width: 24px;
+      margin: 3px;
+      border: 2px solid white;
+      padding: 0;
+    }
+    #swatches button:hover {
+      outline: 2px solid #8193ab;
+    }
+    body.clean header,
+    body.clean footer,
+    body.clean #note,
+    body.clean #caption,
+    [hidden] {
+      display: none !important;
+    }
+    #prev,
+    #next {
+      font-size: 23px;
+      line-height: 19px;
+    }
+    #extra button {
+      font-size: 12px;
+    }
+    @media (max-width: 700px) {
+      #brand {
+        font-size: 18px;
+        letter-spacing: 1px;
+      }
+      #brand span {
+        display: none;
+      }
+      button {
+        font-size: 12px;
+        padding: 9px 10px;
+      }
+      #grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      #caption {
+        top: 14%;
+        font-size: 18px;
+      }
+      #extra button {
+        padding: 8px;
+      }
+      #note {
+        font-size: 11px;
+      }
+    }
+    #swatches {
+      position: fixed;
+      right: 18px;
+      top: 38%;
+      flex-direction: column;
+    }
+    footer {
+      transform: none;
+      left: 0;
+      right: 0;
+    }
+    #caption {
+      top: 6%;
+    }
+    #extra button {
+      padding: 7px 13px;
+    }
+    @media (max-width: 700px) {
+      #caption {
+        top: 14%;
+      }
+      #swatches {
+        right: 7px;
+        top: 33%;
+      }
+    }
+    @media (min-width: 701px) {
+      #caption {
+        top: 2.8%;
+        font-size: 19px;
+      }
+      small {
+        margin-bottom: 6px;
+      }
+    }
+    @media (max-height: 490px) {
+      #brand,
+      #caption,
+      #note {
+        display: none !important;
+      }
+      header {
+        justify-content: end;
+        top: 8px;
+      }
+      footer {
+        bottom: 6px;
+        gap: 4px;
+      }
+      .bar {
+        padding: 1px;
+      }
+      button {
+        padding: 5px 10px;
+      }
+      #swatches {
+        top: 16%;
+      }
+      #swatches button {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  body.cosmetics #caption{color:#fffaf5;text-shadow:0 1px 8px #40394a}body.display #day{display:none}body.display #caption{font-family:"Noto Serif CJK SC",serif}body.display footer .bar{background:#fffdf8dc} @media(max-width:530px){#extra button{padding:6px 8px;font-size:11px}#swatches button{width:17px;height:17px}} @media(min-width:701px) and (max-width:1030px){body.display #caption{top:12%}}</style>
+  <body>
+    <header>
+      <div id="brand">Roselle <span>湖畔庄园</span></div>
+      <div class="bar">
+        <button id="home">庄园</button><button id="day">暮色</button
+        ><button id="reset">复位</button><button id="clean">⛶</button>
+      </div>
+    </header>
+    <div id="caption" hidden></div>
+    <div id="note"></div>
+    <footer>
+      <div class="bar" id="swatches" hidden></div>
+      <div id="extra" class="bar" hidden></div>
+      <div class="bar">
+        <button id="play">▷</button><button id="prev">‹</button
+        ><button id="title"></button><button id="next">›</button
+        ><button id="menu">目录</button>
+      </div>
+    </footer>
+    <dialog>
+      <button id="dismiss">✕</button>
+      <h2>Roselle · Chambres</h2>
+      <div id="grid"></div>
+    </dialog>
+    <script>
+      /*bundle*/
+    </script>
+  </body>
+</html>
