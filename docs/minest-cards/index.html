@@ -482,12 +482,201 @@ article[data-style="full-bleed-poster"] .actions,article[data-style="full-bleed-
 :is(article,.mini-card)[data-style="botanical-herbarium"] :is(.gallery,.model-stage,.mini-media){border-radius:3px;border:1px solid #3b594744}
 :is(article,.mini-card)[data-style="botanical-herbarium"] :is(.follow,.mini-pill){background:#e3ece4;color:#2e523d}
 
+
+/* =========================================================================
+   DIGITAL SCRAPBOOK JOURNAL PLUGIN (@Lilygcod 电子手帐)
+   ========================================================================= */
+.dy-journal{position:relative;background:#f3f5f8;color:#2c2725;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 12px 44px;overflow:hidden;transition:background .3s}
+.dy-journal.is-dark{background:#07080a}
+.jn-sunlight{position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(122deg,transparent 0%,transparent 22%,rgba(255,255,255,.78) 23%,rgba(255,255,255,.78) 44%,rgba(198,208,220,.22) 46%,rgba(198,208,220,.22) 55%,rgba(255,255,255,.72) 57%,rgba(255,255,255,.72) 78%,rgba(198,208,220,.18) 80%);opacity:.9}
+.dy-journal.is-dark .jn-sunlight{opacity:0}
+.jn-pencil{position:absolute;top:14%;right:8%;width:7px;height:110px;border-radius:3px;background:linear-gradient(to bottom,#f4b6c2 0,#f4b6c2 12px,#c9cdd4 12px,#c9cdd4 17px,#f5f6f8 17px,#f5f6f8 96px,#e3cfb4 96px,#555 108px);transform:rotate(-26deg);box-shadow:5px 8px 12px rgba(30,36,48,.16);pointer-events:none;opacity:.85}
+.dy-journal.is-dark .jn-pencil{opacity:0}
+.jn-viewport{position:relative;z-index:2;width:100%;height:100%;display:grid;place-items:center;perspective:1100px}
+
+/* Closed 4-Notebook Sunlit Desk Stack */
+.jn-desk-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(360px,92%);padding:4px}
+.dy-journal.dy-full .jn-desk-stack{width:min(520px,88vw);gap:22px}
+.jn-nb{position:relative;aspect-ratio:0.78;border-radius:5px 12px 12px 5px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:-4px 0 0 rgba(0,0,0,.08) inset,8px 14px 24px rgba(18,24,34,.22),0 2px 4px rgba(18,24,34,.12);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s;overflow:visible}
+.jn-nb:nth-child(1){transform:rotate(-5deg)}
+.jn-nb:nth-child(2){transform:rotate(4deg)}
+.jn-nb:nth-child(3){transform:rotate(-3deg)}
+.jn-nb:nth-child(4){transform:rotate(5deg)}
+.jn-nb:hover{transform:translateY(-6px) rotate(0deg) scale(1.04);box-shadow:12px 22px 32px rgba(18,24,34,.3)}
+.jn-nb-blush{background:#e9d6dc;border:1px solid #d4b6c0;color:#8e5367}
+.jn-nb-heima{background:#e4572e;border:1px solid #c6441e;color:#fff}
+.jn-nb-lace{background:#efece4;border:1px solid #dad4c5;color:#7a6f5d}
+.jn-nb-sage{background:#6d9b83;border:1px solid #55816a;color:#f2f8f4}
+.jn-nb-elastic{position:absolute;top:0;bottom:0;right:14px;width:7px;background:rgba(0,0,0,.16)}
+.jn-nb-blush .jn-nb-elastic{background:#c98a9e}
+.jn-nb-lace .jn-nb-elastic{background:#d9c5a0}
+.jn-nb-ribbon{position:absolute;bottom:-12px;left:22%;width:7px;height:16px;background:#e49db0;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.jn-nb-sage .jn-nb-ribbon{background:#9ec4b0}
+.jn-nb-heima-title{font:800 20px/1 Georgia,serif;letter-spacing:-.02em;color:#141414;background:#fff;padding:3px 8px;transform:rotate(-2deg);box-shadow:2px 2px 0 rgba(0,0,0,.22)}
+.jn-nb-check{width:76%;height:8px;margin-top:6px;background:repeating-linear-gradient(90deg,#3366b8 0,#3366b8 6px,#fff 6px,#fff 12px);opacity:.9}
+.jn-nb-stitch{font-size:15px;letter-spacing:4px;background:#fff;padding:5px 9px;border:1.5px dashed #c98a9e;border-radius:4px}
+.jn-nb-doily{width:56px;height:56px;border-radius:50%;border:3px dotted #fff;background:#f7e4ea;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.jn-nb-doily i{width:24px;height:24px;border-radius:50%;background:#efc7d4;display:block}
+.jn-nb-clip{position:absolute;top:-7px;right:24%;width:10px;height:22px;border:2px solid #d5dbe2;border-radius:6px;box-shadow:1px 2px 4px rgba(0,0,0,.3);z-index:2}
+.jn-nb-mini-sheet{width:74%;height:68%;background:#f8f7f3;border-radius:2px;border-top:6px solid #f0b6c6;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.jn-nb-label{position:absolute;bottom:6px;left:8px;font-size:10px;font-weight:700;opacity:.85}
+
+/* Open 3D Book Spread & Page Flip */
+.jn-book-wrap{height:100%;max-height:310px;aspect-ratio:0.78;display:grid;place-items:center;perspective:1200px}
+.dy-journal.dy-full .jn-book-wrap{max-height:min(76dvh,640px)}
+.jn-book{position:relative;width:100%;height:100%;border-radius:4px 12px 12px 4px;background:#f7f5ef;box-shadow:-12px 0 20px -10px rgba(24,28,38,.24) inset,12px 18px 34px rgba(15,20,30,.24),3px 0 0 #ebe6dc,6px 0 0 #ded8cb;transition:transform .22s ease-out;transform-style:preserve-3d}
+.jn-book.is-sage-cover{background:#6d9b83;padding:12px 14px 14px;border:1px solid #56836b;box-shadow:14px 20px 38px rgba(0,0,0,.42),inset 0 0 0 2px rgba(255,255,255,.12)}
+.jn-spine-edge{position:absolute;top:0;bottom:0;left:0;width:14px;background:linear-gradient(90deg,rgba(25,28,36,.22),rgba(25,28,36,.04) 55%,transparent);pointer-events:none;z-index:4;border-radius:4px 0 0 4px}
+.jn-page-stage{position:relative;width:100%;height:100%;border-radius:4px 11px 11px 4px;overflow:hidden;transform-origin:left center}
+.jn-page-stage.flip-next{animation:jnFlipNext .48s cubic-bezier(.22,1,.36,1)}
+.jn-page-stage.flip-prev{animation:jnFlipPrev .48s cubic-bezier(.22,1,.36,1)}
+@keyframes jnFlipNext{0%{transform:rotateY(-42deg) scale(.97);filter:brightness(.92)}100%{transform:rotateY(0) scale(1);filter:none}}
+@keyframes jnFlipPrev{0%{transform:rotateY(38deg) scale(.97);filter:brightness(.92)}100%{transform:rotateY(0) scale(1);filter:none}}
+
+/* Right-edge gingham index tabs & hanging ribbons */
+.jn-tabs{position:absolute;top:12%;right:-18px;display:flex;flex-direction:column;gap:5px;z-index:5}
+.jn-tab{width:22px;height:28px;border-radius:0 5px 5px 0;font:700 7.5px/1 ui-monospace,monospace;color:#3d3538;writing-mode:vertical-rl;letter-spacing:.05em;box-shadow:2px 2px 5px rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.55);transition:transform .16s}
+.jn-tab:hover,.jn-tab.on{transform:translateX(4px);box-shadow:3px 3px 8px rgba(0,0,0,.22)}
+.jn-ribbons{position:absolute;bottom:-18px;left:18%;display:flex;gap:7px;z-index:1;pointer-events:none}
+.jn-ribbons i{display:block;width:9px;height:22px;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);box-shadow:0 3px 6px rgba(0,0,0,.18)}
+.jn-ribbons .r1{background:repeating-linear-gradient(45deg,#e9a7b8 0,#e9a7b8 3px,#fff 3px,#fff 6px)}
+.jn-ribbons .r2{background:#9ebba8;height:18px}
+
+/* Shared Sheet Styles */
+.jn-sheet{position:relative;width:100%;height:100%;padding:14px 15px 16px 20px;display:flex;flex-direction:column;font-family:"Songti SC","Noto Serif SC",Georgia,serif;color:#352f38;overflow:hidden}
+.jn-sign{position:absolute;right:12px;bottom:8px;font:italic 12px/1 Georgia,serif;opacity:.68;pointer-events:none}
+.jn-draggable{cursor:grab;user-select:none}
+.jn-draggable:active{cursor:grabbing}
+.jn-sticker{position:absolute;width:44px;filter:drop-shadow(0 3px 5px rgba(24,20,28,.22));z-index:6}
+.jn-sticker svg{width:100%;height:auto;display:block}
+.jn-drop-in{animation:jnDrop .36s cubic-bezier(.22,1.25,.36,1)}
+@keyframes jnDrop{0%{opacity:0;transform:translate(-50%,-80%) scale(1.35)}100%{opacity:1}}
+
+/* Spread 1: Saturday Lavender */
+.jn-sheet-sat{background:linear-gradient(155deg,#d8cae8 0%,#e5c8e0 58%,#f0d1df 100%);color:#3f3a7a}
+.jn-washi-check{position:absolute;width:48px;height:14px;background:repeating-conic-gradient(#f5dce4 0% 25%,#ffffffcc 0% 50%) 50%/8px 8px;opacity:.92}
+.jn-sat-meta{display:flex;justify-content:space-between;font:600 7.5px/1 ui-monospace,monospace;letter-spacing:.08em;opacity:.75;margin-bottom:8px}
+.jn-sat-title{font:italic 700 clamp(30px,8vw,44px)/.92 Georgia,serif;color:#3f3a7a;display:flex;flex-direction:column;margin-top:4px;letter-spacing:-.02em}
+.jn-sat-stamp{position:absolute;z-index:3}
+.jn-sat-stars{position:absolute;right:12%;top:22%;font-size:13px;color:#3f3a7a}
+.jn-sat-dialogue{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:10.5px;position:relative;z-index:5}
+.jn-edit-line{padding:1px 4px;border-radius:3px}
+.jn-edit-line:focus{background:rgba(255,255,255,.55);outline:none}
+.jn-tape-indigo{background:#473f78;color:#f5f1ff;padding:3px 10px;font-size:10px;margin-top:2px;box-shadow:0 2px 6px rgba(42,35,84,.25)}
+
+/* Spread 2: Friday Vintage Tickets */
+.jn-sheet-fri{background:#f7f5ef;background-image:linear-gradient(#e7e3d8 1px,transparent 1px),linear-gradient(90deg,#e7e3d8 1px,transparent 1px);background-size:14px 14px;padding:10px 10px 12px 16px}
+.jn-ticket-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;height:66%}
+.jn-tkt{border-radius:2px;padding:4px 3px;display:flex;flex-direction:column;justify-content:space-between;font-family:ui-monospace,monospace;color:#3c352a;border:1px dashed rgba(0,0,0,.18);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.jn-tkt b{font-size:9px;line-height:1}
+.jn-tkt span{font-size:7px;opacity:.75;align-self:flex-end}
+.jn-art-card{position:absolute;width:44%;aspect-ratio:1.35;background:#fff;padding:3px;box-shadow:0 6px 14px rgba(0,0,0,.22);z-index:5}
+.jn-mini-pol{position:absolute;width:40%;aspect-ratio:1.1;background:#fff;padding:4px 4px 12px;box-shadow:0 6px 14px rgba(0,0,0,.22);z-index:6}
+.jn-art-card img,.jn-mini-pol img{width:100%;height:100%;object-fit:cover;display:block}
+.jn-fri-diary{margin-top:auto;background:#fff;padding:7px 9px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.07);position:relative;z-index:5}
+.jn-black-pill{display:inline-block;background:#1a1c20;color:#fff;font:700 8px/1 ui-monospace,monospace;padding:3px 6px;margin-bottom:4px;letter-spacing:.08em}
+.jn-diary-body{font-size:10px;line-height:1.55;white-space:pre-line;color:#2c2824}
+
+/* Spread 3: Tuesday 22 Pink Grid */
+.jn-sheet-tue{background:#faf2f4;background-image:linear-gradient(#eedce0 1px,transparent 1px),linear-gradient(90deg,#eedce0 1px,transparent 1px);background-size:13px 13px}
+.jn-tue-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.jn-script-day{font:italic 600 clamp(22px,6vw,30px)/1 Georgia,"Brush Script MT",serif;color:#c96d86}
+.jn-tue-date{display:flex;flex-direction:column;align-items:flex-end;line-height:1;color:#b25670}
+.jn-tue-date b{font-size:20px;font-family:Georgia,serif}
+.jn-tue-date span{font:600 7px/1.2 ui-monospace,monospace;letter-spacing:.06em}
+.jn-tue-pol{width:54%;aspect-ratio:0.9;margin:2px auto 0;background:#fff;padding:6px 6px 18px;box-shadow:0 8px 18px rgba(84,38,54,.16);position:relative;z-index:3}
+.jn-tue-pol img{width:100%;height:100%;object-fit:cover;display:block}
+.jn-tue-strips{margin-top:auto;display:flex;flex-direction:column;gap:4px;position:relative;z-index:5;padding:0 4px}
+.jn-strip-pink,.jn-strip-white{padding:3px 8px;font-size:9.5px;line-height:1.35;box-shadow:0 2px 6px rgba(82,36,52,.12);max-width:86%}
+.jn-strip-pink{background:#f4d5df;color:#522a38}
+.jn-strip-white{background:#ffffffeb;color:#3d3036}
+
+/* Spread 4: Sunday Split-Flap */
+.jn-sheet-sun{background:#f7f5f0;background-image:linear-gradient(#e7e5de 1px,transparent 1px),linear-gradient(90deg,#e7e5de 1px,transparent 1px);background-size:13px 13px}
+.jn-sun-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.jn-flaps{display:flex;align-items:center;gap:3px}
+.jn-flaps i{width:19px;height:24px;border-radius:3px;background:#fff;border:1px solid #d4d1c8;box-shadow:0 2px 4px rgba(0,0,0,.1);display:grid;place-items:center;font:700 13px/1 ui-monospace,monospace;color:#1e2329}
+.jn-flaps b{width:5px}
+.jn-sun-day{font:800 13px/1 system-ui,sans-serif;letter-spacing:.08em;color:#22262c}
+.jn-sun-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:7px;flex:1;min-height:0;align-items:center}
+.jn-sun-art,.jn-sun-pol{background:#fff;padding:4px;box-shadow:0 5px 12px rgba(0,0,0,.14)}
+.jn-sun-art img,.jn-sun-pol img{width:100%;aspect-ratio:1.2;object-fit:cover;display:block}
+.jn-sun-quote{background:#d7e7f5;padding:8px;border-radius:2px;font-size:10px;color:#2b4663;box-shadow:0 3px 8px rgba(0,0,0,.1);display:flex;flex-direction:column;gap:4px}
+.jn-sun-notes{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.jn-black-bar{background:#181a1f;color:#fff;padding:3px 8px;font-size:9.5px;align-self:flex-start}
+
+/* Spread 5: Sage Hardcover + Silver Paperclipped Wednesday Sheet */
+.jn-sheet-wed{padding:0;overflow:visible;background:transparent}
+.jn-clip{position:absolute;top:-14px;right:18%;width:14px;height:30px;border:2.5px solid #d9dfe6;border-radius:8px;box-shadow:2px 3px 6px rgba(0,0,0,.35);z-index:10;pointer-events:none}
+.jn-wed-card{width:100%;height:100%;background:#fbfaf7;border-radius:3px;padding:10px;display:flex;flex-direction:column;gap:7px;box-shadow:0 8px 20px rgba(0,0,0,.28);position:relative}
+.jn-wed-top{display:flex;height:10px;gap:4px}
+.jn-wed-pink{flex:1;background:#f3b8c8}
+.jn-wed-navy{flex:1;background:#2b4c7e}
+.jn-wed-cols{display:grid;grid-template-columns:0.85fr 1.15fr;gap:7px;flex:1;min-height:0}
+.jn-wed-lined{background:#e7effa;padding:6px;display:flex;flex-direction:column;justify-content:space-between;font:650 8px/1 ui-monospace,monospace;color:#2b4c7e}
+.jn-lines{flex:1;margin:5px 0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7px,#b7cae6 7px,#b7cae6 8px)}
+.jn-clair{background:#2b4c7e;color:#fff;padding:2px 4px;font-size:7px;text-align:center}
+.jn-wed-art{background:#fff;padding:3px;border:1px solid #e3e0d8;overflow:hidden}
+.jn-wed-art img{width:100%;height:100%;object-fit:cover;display:block}
+.jn-wed-prompts{background:#fff;border:1px solid #ebe6dc;padding:6px 8px;font-size:9.5px;line-height:1.5;white-space:pre-line;color:#342f33}
+
+/* Floating compact Journal Dock */
+.jn-dock{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:5px;max-width:calc(100% - 14px)}
+.dy-journal:not(.is-dark) .jn-dock .rg-pill{background:rgba(20,24,32,.72);color:#f4f6fa;border-color:rgba(255,255,255,.18)}
+.dy-journal:not(.is-dark) .jn-dock .rg-pill:hover{background:rgba(20,24,32,.9)}
+
+
+/* =========================================================================
+   PREMOTIO, DOTFORGE, ASCII MAGIC, DIALKIT PLUGINS (motionpack.js)
+   ========================================================================= */
+/* Premotio 3D Motion Stage */
+.dy-premotio{background:#0b0c0f;touch-action:none}
+.pm-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.pm-canvas:active{cursor:grabbing}
+.pm-ruler{position:absolute;top:12px;bottom:42px;width:9px;pointer-events:none;opacity:.35;background:repeating-linear-gradient(to bottom,#fff 0,#fff 1px,transparent 1px,transparent 6px)}
+.pm-r-l{left:8px}.pm-r-r{right:8px}
+.pm-modes{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;max-width:calc(100% - 16px);z-index:4}
+
+/* DotForge Real-Time Bayer Dither */
+.dy-dotforge{background:#120808;touch-action:none}
+.df-canvas{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges;cursor:crosshair}
+.df-controls{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;max-width:calc(100% - 16px);z-index:4}
+.df-pal-btn{border-style:dashed}
+
+/* ASCII Magic Halftone & ASCII Player */
+.dy-ascii{background:#050507}
+.am-canvas{width:100%;height:100%;display:block}
+.am-controls{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;max-width:calc(100% - 16px);z-index:4}
+
+/* DialKit Bloom Stacked Poster & Live Tuner */
+.dy-dialkit{background:radial-gradient(circle at 36% 45%,#181a20 0%,#0a0b0d 82%);color:#f3f5f8;padding:14px 16px;display:flex;align-items:center;justify-content:center}
+.dk-layout{width:100%;height:100%;display:grid;grid-template-columns:1.15fr 0.85fr;align-items:center;gap:14px}
+.dy-dialkit.dy-full .dk-layout{max-width:860px;gap:32px}
+.dk-stage{width:100%;height:100%;display:grid;place-items:center;cursor:move}
+.dk-stack{position:relative;width:min(168px,68%);aspect-ratio:0.76}
+.dy-dialkit.dy-full .dk-stack{width:min(280px,62vw)}
+.dk-poster{position:absolute;inset:0;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 16px 34px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.18);transition:transform .16s ease-out;overflow:hidden}
+.dk-p-head{display:flex;align-items:center;justify-content:space-between;font-size:20px;line-height:1;letter-spacing:-.04em}
+.dy-dialkit.dy-full .dk-p-head{font-size:32px}
+.dk-p-grid{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;border-radius:4px;overflow:hidden}
+.dk-p-grid i{display:block;border-radius:1px}
+.dk-panel{background:rgba(24,26,32,.86);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:10px;backdrop-filter:blur(12px)}
+.dk-head{display:flex;align-items:center;justify-content:space-between;font:650 11.5px/1 ui-monospace,monospace;color:#dce2ec}
+.dk-roll{height:24px;padding:0 9px;border-radius:999px;background:#fff;color:#0e1014;font-size:11px;font-weight:700}
+.dk-row{display:grid;grid-template-columns:46px 1fr 34px;align-items:center;gap:8px;font-size:11px;color:#a5afbf}
+.dk-row input{width:100%;accent-color:#fff;cursor:pointer;height:4px}
+.dk-row b{font:600 10.5px/1 ui-monospace,monospace;color:#f3f5f8;text-align:right}
+@media(max-width:700px){
+  .dk-layout{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:10px}
+  .plugin-stage[data-model="dialkit"],.plugin-stage[data-model="journal"]{aspect-ratio:0.96}
+}
+
 </style><body>
 <header class="topbar"><div class="topbar-in">
   <div class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="12" fill="#146851"/><path d="M7 24V13Q7 9 10 12L18 21L26 12Q29 9 29 13V24M12 24L18 29L24 24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-txt">Minest</span><span class="brand-sub">插件中心</span></div>
   <nav class="nav-pills" aria-label="插件分类">
-    <button data-tab="0" aria-pressed="true">全部 <span class="nav-count">27</span></button>
-    <button data-tab="1" aria-pressed="false">动态插件 <span class="nav-count">7</span></button>
+    <button data-tab="0" aria-pressed="true">全部 <span class="nav-count">32</span></button>
+    <button data-tab="1" aria-pressed="false">动态插件 <span class="nav-count">12</span></button>
     <button data-tab="2" aria-pressed="false">卡片样式 <span class="nav-count">20</span></button>
     <button data-tab="3" aria-pressed="false">动态流</button>
   </nav>
@@ -4600,6 +4789,1338 @@ article[data-style="full-bleed-poster"] .actions,article[data-style="full-bleed-
   global.mountSundial = mountSundial;
 })(window);
 
+(function (global) {
+  'use strict';
+
+  // Paper-flip & sticker-peel subtle Web Audio synthesis
+  function playPaperFlip() {
+    const AC = global.AudioContext || global.webkitAudioContext;
+    if (!AC) return;
+    try {
+      const ctx = new AC();
+      const now = ctx.currentTime;
+      const dur = 0.22;
+      const len = Math.floor(ctx.sampleRate * dur);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        const t = i / len;
+        const env = Math.sin(t * Math.PI) * Math.exp(-t * 1.4);
+        d[i] = (Math.random() * 2 - 1) * env * 0.6;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1400, now);
+      bp.frequency.exponentialRampToValueAtTime(680, now + dur);
+      bp.Q.value = 1.1;
+      const g = ctx.createGain();
+      g.gain.value = 0.22;
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(ctx.destination);
+      src.start(now);
+      setTimeout(() => ctx.close().catch(() => {}), 360);
+    } catch {}
+  }
+
+  function playStickerPop() {
+    const AC = global.AudioContext || global.webkitAudioContext;
+    if (!AC) return;
+    try {
+      const ctx = new AC();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(640, now + 0.065);
+      g.gain.setValueAtTime(0.08, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.09);
+      setTimeout(() => ctx.close().catch(() => {}), 180);
+    } catch {}
+  }
+
+  // Bespoke miniature SVG stamps & die-cut kawaii/vintage stickers
+  const STICKER_BANK = [
+    {
+      id: 'instax',
+      label: '拍立得',
+      svg: '<svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="12" fill="#f7c8d6" stroke="#fff" stroke-width="3"/><circle cx="34" cy="34" r="13" fill="#fff" stroke="#d989a2" stroke-width="2.5"/><circle cx="34" cy="34" r="7" fill="#3a3242"/><circle cx="31" cy="31" r="2.2" fill="#fff"/><rect x="14" y="16" width="8" height="5" rx="2" fill="#fff"/><circle cx="48" cy="18" r="3" fill="#e67395"/></svg>'
+    },
+    {
+      id: 'cherries',
+      label: '樱桃',
+      svg: '<svg viewBox="0 0 64 64"><path d="M24 34 C26 18 36 12 46 10 M42 38 C40 24 42 15 46 10" fill="none" stroke="#5c8a57" stroke-width="3" stroke-linecap="round"/><ellipse cx="48" cy="14" rx="8" ry="4" transform="rotate(-18 48 14)" fill="#7cb072"/><circle cx="22" cy="42" r="11" fill="#df4b67" stroke="#fff" stroke-width="2.5"/><circle cx="41" cy="45" r="11" fill="#c93855" stroke="#fff" stroke-width="2.5"/><circle cx="18" cy="38" r="2.6" fill="#ffd2dc"/><circle cx="37" cy="41" r="2.6" fill="#ffd2dc"/></svg>'
+    },
+    {
+      id: 'bow',
+      label: '丝带结',
+      svg: '<svg viewBox="0 0 64 64"><path d="M32 30 C20 16 8 20 12 32 C15 40 24 38 32 32 C40 38 49 40 52 32 C56 20 44 16 32 30Z" fill="#f4b8cb" stroke="#fff" stroke-width="2.5"/><path d="M29 33 L18 52 M35 33 L46 52" stroke="#e99ab4" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="31" r="5.5" fill="#e588a7" stroke="#fff" stroke-width="2"/></svg>'
+    },
+    {
+      id: 'star',
+      label: '莓果星',
+      svg: '<svg viewBox="0 0 64 64"><polygon points="32,6 39,23 58,24 43,36 48,55 32,44 16,55 21,36 6,24 25,23" fill="#7c2d52" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>'
+    },
+    {
+      id: 'lamb',
+      label: '小羊印章',
+      svg: '<svg viewBox="0 0 64 64"><g fill="none" stroke="#453d7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 32 C14 26 20 20 26 22 C30 16 40 16 43 22 C50 22 52 30 47 35 C49 41 42 44 36 42 C31 45 22 44 20 39 C15 39 14 34 18 32Z" fill="#ede8f8"/><circle cx="15" cy="27" r="6" fill="#ede8f8"/><circle cx="13" cy="26" r="1" fill="#453d7a"/><path d="M24 43 L23 54 M30 43 L30 54 M39 42 L40 54 M44 41 L46 53"/></g></svg>'
+    },
+    {
+      id: 'heart',
+      label: '爱心贴',
+      svg: '<svg viewBox="0 0 64 64"><path d="M32 54 C14 42 8 31 8 22 C8 14 14 9 21 9 C26 9 30 12 32 16 C34 12 38 9 43 9 C50 9 56 14 56 22 C56 31 50 42 32 54Z" fill="#fff7f9" stroke="#e4a4b8" stroke-width="3"/><text x="32" y="34" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#a25772">for you</text></svg>'
+    },
+    {
+      id: 'ticket',
+      label: '车票',
+      svg: '<svg viewBox="0 0 72 44"><rect x="3" y="4" width="66" height="36" rx="4" fill="#f1d37a" stroke="#fff" stroke-width="2.5"/><line x1="20" y1="8" x2="20" y2="36" stroke="#8c6d23" stroke-dasharray="3 2"/><text x="44" y="21" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="11" fill="#5b4310">CINE</text><text x="44" y="33" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#7c5d1a">NO.342</text></svg>'
+    },
+    {
+      id: 'books',
+      label: '书堆印章',
+      svg: '<svg viewBox="0 0 64 64"><g fill="#ece6f7" stroke="#453d7a" stroke-width="2" stroke-linejoin="round"><polygon points="10,44 36,36 54,44 28,52"/><polygon points="12,35 38,27 54,35 28,43"/><polygon points="14,26 38,18 52,25 28,33"/><rect x="24" y="10" width="18" height="12" transform="rotate(-12 33 16)"/><path d="M24 12 L33 18 L42 10" fill="none"/></g></svg>'
+    }
+  ];
+
+  // 5 authentic journal pages faithfully recreating @Lilygcod's spreads
+  const PAGES = [
+    {
+      id: 'sat',
+      tabLabel: 'SAT',
+      tabColor: '#d9c5ea',
+      theme: 'lavender',
+      title: 'Saturday · 薰衣草页'
+    },
+    {
+      id: 'fri',
+      tabLabel: 'FRI',
+      tabColor: '#f3d8a8',
+      theme: 'tickets',
+      title: '12.18 Friday · 票据拼贴'
+    },
+    {
+      id: 'tue',
+      tabLabel: 'TUE',
+      tabColor: '#f4c5d3',
+      theme: 'pinkgrid',
+      title: 'Tuesday 22 · 粉格贴纸'
+    },
+    {
+      id: 'sun',
+      tabLabel: 'SUN',
+      tabColor: '#bfd8ee',
+      theme: 'sunday',
+      title: '12 20 Sunday · 翻页日历'
+    },
+    {
+      id: 'wed',
+      tabLabel: 'WED',
+      tabColor: '#9bc0ac',
+      theme: 'clipped',
+      title: 'Wednesday · 鼠尾草别页'
+    }
+  ];
+
+  const NOTEBOOKS = [
+    { id: 'blush', name: '樱粉十字绣', pageIdx: 2, cls: 'jn-nb-blush' },
+    { id: 'heima', name: 'Heima 陶土橘', pageIdx: 1, cls: 'jn-nb-heima' },
+    { id: 'lace', name: '奶油蕾丝', pageIdx: 0, cls: 'jn-nb-lace' },
+    { id: 'sage', name: '鼠尾草别页', pageIdx: 4, cls: 'jn-nb-sage' }
+  ];
+
+  const STORAGE_KEY = 'minest:journal-notes:v1';
+
+  class JournalState {
+    constructor() {
+      this.view = 'book'; // 'desk' | 'book'
+      this.pageIdx = 2;   // Default to iconic Tuesday 22 pink-grid spread!
+      this.darkBackdrop = false;
+      this.notes = {
+        sat: '晚饭吃什么？\n你说的那家，我订好了。\n那只杯子我洗好放回去了。',
+        fri: '今天的云好低，低到可以摘一朵给你。\n你今天笑了三回，我都数着。',
+        tue: '你听见了吗，是雨。\n听见了，它在敲你窗台。\n雨停的时候你正好醒。',
+        sun: '晚饭吃什么？\n你说的那家，我订好了。',
+        wed: '1. 你听见了吗，是雨。\n2. 听见了，它在敲你窗台。'
+      };
+      this.userStickers = { sat: [], fri: [], tue: [], sun: [], wed: [] };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        if (saved.notes) Object.assign(this.notes, saved.notes);
+      } catch {}
+    }
+    save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ notes: this.notes }));
+      } catch {}
+    }
+  }
+
+  const sharedJournal = new JournalState();
+
+  function esc(s) {
+    return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  }
+
+  function renderPageMarkup(page, imgPool) {
+    const photo0 = (imgPool && imgPool[0]) || '';
+    const photo1 = (imgPool && imgPool[1]) || '';
+    const photo2 = (imgPool && imgPool[2]) || '';
+    const noteLines = (sharedJournal.notes[page.id] || '').split('\n');
+    const customStickers = (sharedJournal.userStickers[page.id] || [])
+      .map((st, idx) =>
+        '<div class="jn-sticker jn-draggable jn-drop-in" data-sidx="' + idx + '" style="left:' + st.x + '%;top:' + st.y + '%;transform:translate(-50%,-50%) rotate(' + st.rot + 'deg)">' +
+        st.svg + '</div>'
+      ).join('');
+
+    if (page.id === 'sat') {
+      return (
+        '<div class="jn-sheet jn-sheet-sat">' +
+          '<div class="jn-washi-check" style="top:-6px;right:14%"></div>' +
+          '<div class="jn-sat-meta"><span>HAIMA DAILY No. 346</span><span>DECEMBER 12.19</span><span>SONNET</span></div>' +
+          '<div class="jn-sat-title"><em>satur</em><em>day</em></div>' +
+          '<div class="jn-sat-stamp jn-draggable" style="right:10%;top:36%;width:58px">' + STICKER_BANK[7].svg + '</div>' +
+          '<div class="jn-sat-stamp jn-draggable" style="left:44%;top:50%;width:66px">' + STICKER_BANK[4].svg + '</div>' +
+          '<div class="jn-sat-stars">✦ &nbsp; ★</div>' +
+          '<div class="jn-sat-dialogue">' +
+            '<div class="jn-edit-line" contenteditable="true" data-note="sat" spellcheck="false">' + esc(noteLines[0] || '') + '</div>' +
+            '<div class="jn-edit-line" contenteditable="true" data-note="sat" spellcheck="false">' + esc(noteLines[1] || '') + '</div>' +
+            '<div class="jn-tape-indigo" contenteditable="true" data-note="sat" spellcheck="false">' + esc(noteLines[2] || '') + '</div>' +
+          '</div>' +
+          '<span class="jn-sign">L.</span>' +
+          customStickers +
+        '</div>'
+      );
+    }
+
+    if (page.id === 'fri') {
+      const tickets = [
+        ['#d7c8ab', '08177', '35¢'], ['#b9c9dd', 'ZRH', 'AIR'], ['#f0c9cf', '503', '★'], ['#d5dec4', 'NO.12', 'BUS'],
+        ['#efe0a4', 'CINE', '342'], ['#e99da9', 'ADMIT', 'ONE'], ['#c5d6e6', 'TRAM', '21'], ['#e4cfa8', '$1.50', '026'],
+        ['#d9cfb8', 'ZRH', '08'], ['#c9dabf', '2', 'VALID'], ['#e6b69b', '1', 'POST'], ['#ccd2dc', '907', 'DEC']
+      ];
+      return (
+        '<div class="jn-sheet jn-sheet-fri">' +
+          '<div class="jn-ticket-wall">' +
+            tickets.map(([bg, a, b]) =>
+              '<div class="jn-tkt" style="background:' + bg + '"><b>' + a + '</b><span>' + b + '</span></div>'
+            ).join('') +
+          '</div>' +
+          '<div class="jn-art-card jn-draggable" style="left:10%;top:19%;transform:rotate(-3deg)"><img draggable="false" alt="" src="' + photo0 + '"></div>' +
+          '<div class="jn-mini-pol jn-draggable" style="right:8%;top:24%;transform:rotate(3.5deg)"><img draggable="false" alt="" src="' + photo1 + '"></div>' +
+          '<div class="jn-fri-diary">' +
+            '<span class="jn-black-pill">12.18 FRIDAY</span>' +
+            '<div class="jn-diary-body" contenteditable="true" data-note="fri" spellcheck="false">' + esc(sharedJournal.notes.fri) + '</div>' +
+          '</div>' +
+          '<span class="jn-sign">L.</span>' +
+          customStickers +
+        '</div>'
+      );
+    }
+
+    if (page.id === 'tue') {
+      return (
+        '<div class="jn-sheet jn-sheet-tue">' +
+          '<div class="jn-tue-head">' +
+            '<span class="jn-script-day">Tuesday</span>' +
+            '<div class="jn-tue-date"><b>22</b><span>DECEMBER 周二</span></div>' +
+          '</div>' +
+          '<div class="jn-tue-pol jn-draggable">' +
+            '<img draggable="false" alt="" src="' + photo1 + '">' +
+          '</div>' +
+          '<div class="jn-sticker jn-draggable" style="left:19%;top:43%;width:52px;transform:translate(-50%,-50%) rotate(-9deg)">' + STICKER_BANK[0].svg + '</div>' +
+          '<div class="jn-sticker jn-draggable" style="left:82%;top:46%;width:46px;transform:translate(-50%,-50%) rotate(8deg)">' + STICKER_BANK[1].svg + '</div>' +
+          '<div class="jn-sticker jn-draggable" style="left:16%;top:27%;width:40px;transform:translate(-50%,-50%) rotate(-6deg)">' + STICKER_BANK[5].svg + '</div>' +
+          '<div class="jn-sticker jn-draggable" style="left:83%;top:62%;width:42px;transform:translate(-50%,-50%) rotate(-4deg)">' + STICKER_BANK[2].svg + '</div>' +
+          '<div class="jn-tue-strips">' +
+            '<div class="jn-strip-pink" style="align-self:flex-start" contenteditable="true" data-note="tue" spellcheck="false">' + esc(noteLines[0] || '') + '</div>' +
+            '<div class="jn-strip-white" style="align-self:flex-end" contenteditable="true" data-note="tue" spellcheck="false">' + esc(noteLines[1] || '') + '</div>' +
+            '<div class="jn-strip-white" style="align-self:center" contenteditable="true" data-note="tue" spellcheck="false">' + esc(noteLines[2] || '') + '</div>' +
+          '</div>' +
+          '<span class="jn-sign">L.</span>' +
+          customStickers +
+        '</div>'
+      );
+    }
+
+    if (page.id === 'sun') {
+      return (
+        '<div class="jn-sheet jn-sheet-sun">' +
+          '<div class="jn-sun-head">' +
+            '<div class="jn-flaps"><i>1</i><i>2</i><b></b><i>2</i><i>0</i></div>' +
+            '<span class="jn-sun-day">SUNDAY</span>' +
+          '</div>' +
+          '<div class="jn-sun-grid">' +
+            '<div class="jn-sun-art jn-draggable"><img draggable="false" alt="" src="' + photo0 + '"></div>' +
+            '<div class="jn-sun-quote jn-draggable"><span>Art is therapy</span><em>DEC · 20</em></div>' +
+            '<div class="jn-sun-pol jn-draggable"><img draggable="false" alt="" src="' + photo2 + '"></div>' +
+          '</div>' +
+          '<div class="jn-sun-notes">' +
+            '<div class="jn-diary-body" contenteditable="true" data-note="sun" spellcheck="false">' + esc(sharedJournal.notes.sun) + '</div>' +
+            '<div class="jn-black-bar">那只杯子我洗好放回去了。</div>' +
+          '</div>' +
+          '<span class="jn-sign">L.</span>' +
+          customStickers +
+        '</div>'
+      );
+    }
+
+    // Page 5: Sage-green hardcover with silver paperclip-attached Wednesday sheet!
+    return (
+      '<div class="jn-sheet jn-sheet-wed">' +
+        '<div class="jn-clip" aria-hidden="true"></div>' +
+        '<div class="jn-wed-card">' +
+          '<div class="jn-wed-top"><span class="jn-wed-pink"></span><span class="jn-wed-navy"></span></div>' +
+          '<div class="jn-wed-cols">' +
+            '<div class="jn-wed-lined"><span>22:40</span><div class="jn-lines"></div><span class="jn-clair">CLAIR DE LUNE</span></div>' +
+            '<div class="jn-wed-art"><img draggable="false" alt="" src="' + photo0 + '"></div>' +
+          '</div>' +
+          '<div class="jn-sticker jn-draggable" style="left:28%;top:55%;width:42px;transform:translate(-50%,-50%) rotate(-8deg)">' + STICKER_BANK[3].svg + '</div>' +
+          '<div class="jn-wed-prompts" contenteditable="true" data-note="wed" spellcheck="false">' + esc(sharedJournal.notes.wed) + '</div>' +
+        '</div>' +
+        customStickers +
+      '</div>'
+    );
+  }
+
+  function mountJournal(container, options = {}) {
+    const isFull = !!options.fullscreen;
+    const imgPool = options.images || global.images || [];
+    container.innerHTML = '';
+    container.className = 'dy-stage dy-journal' + (isFull ? ' dy-full' : '') + (sharedJournal.darkBackdrop ? ' is-dark' : '');
+
+    container.innerHTML =
+      '<div class="jn-sunlight" aria-hidden="true"></div>' +
+      '<div class="jn-pencil" aria-hidden="true"></div>' +
+      '<div class="jn-viewport"></div>' +
+      '<div class="jn-dock">' +
+        '<button type="button" class="rg-pill jn-mode-btn"></button>' +
+        '<button type="button" class="rg-pill jn-prev" aria-label="上一页">‹</button>' +
+        '<button type="button" class="rg-pill jn-next" aria-label="下一页">›</button>' +
+        '<button type="button" class="rg-pill jn-add-st">+ 贴贴纸</button>' +
+        '<button type="button" class="rg-pill jn-bg-btn"></button>' +
+      '</div>';
+
+    const vp = container.querySelector('.jn-viewport');
+    const modeBtn = container.querySelector('.jn-mode-btn');
+    const prevBtn = container.querySelector('.jn-prev');
+    const nextBtn = container.querySelector('.jn-next');
+    const addStBtn = container.querySelector('.jn-add-st');
+    const bgBtn = container.querySelector('.jn-bg-btn');
+
+    let flipDir = '';
+
+    function renderView() {
+      container.classList.toggle('is-dark', sharedJournal.darkBackdrop);
+      modeBtn.textContent = sharedJournal.view === 'desk' ? '翻开手帐' : '书桌堆叠';
+      bgBtn.textContent = sharedJournal.darkBackdrop ? '日光桌' : '暗棚';
+      prevBtn.hidden = sharedJournal.view === 'desk';
+      nextBtn.hidden = sharedJournal.view === 'desk';
+      addStBtn.hidden = sharedJournal.view === 'desk';
+
+      if (sharedJournal.view === 'desk') {
+        vp.innerHTML =
+          '<div class="jn-desk-stack">' +
+            NOTEBOOKS.map(nb =>
+              '<button type="button" class="jn-nb ' + nb.cls + '" data-open-page="' + nb.pageIdx + '">' +
+                '<span class="jn-nb-elastic"></span>' +
+                '<span class="jn-nb-ribbon"></span>' +
+                (nb.id === 'heima' ? '<span class="jn-nb-heima-title">Heima</span><span class="jn-nb-check"></span>' : '') +
+                (nb.id === 'blush' ? '<span class="jn-nb-stitch">✿ ♥ ✿</span>' : '') +
+                (nb.id === 'lace' ? '<span class="jn-nb-doily"><i></i></span>' : '') +
+                (nb.id === 'sage' ? '<span class="jn-nb-clip"></span><span class="jn-nb-mini-sheet"></span>' : '') +
+                '<span class="jn-nb-label">' + nb.name + '</span>' +
+              '</button>'
+            ).join('') +
+          '</div>';
+        return;
+      }
+
+      const page = PAGES[sharedJournal.pageIdx];
+      const flipCls = flipDir ? ' flip-' + flipDir : '';
+      flipDir = '';
+
+      vp.innerHTML =
+        '<div class="jn-book-wrap">' +
+          '<div class="jn-book' + (page.id === 'wed' ? ' is-sage-cover' : '') + '">' +
+            '<div class="jn-spine-edge"></div>' +
+            '<div class="jn-page-stage' + flipCls + '">' +
+              renderPageMarkup(page, imgPool) +
+            '</div>' +
+            '<div class="jn-tabs">' +
+              PAGES.map((pg, idx) =>
+                '<button type="button" class="jn-tab' + (idx === sharedJournal.pageIdx ? ' on' : '') + '" data-goto="' + idx + '" style="background:' + pg.tabColor + '" title="' + pg.title + '">' + pg.tabLabel + '</button>'
+              ).join('') +
+            '</div>' +
+            '<div class="jn-ribbons" aria-hidden="true"><i class="r1"></i><i class="r2"></i></div>' +
+          '</div>' +
+        '</div>';
+
+      bindPageInteractions();
+    }
+
+    function bindPageInteractions() {
+      // Inline diary editing persistence
+      vp.querySelectorAll('[contenteditable="true"]').forEach(el => {
+        el.addEventListener('pointerdown', e => e.stopPropagation());
+        el.addEventListener('click', e => e.stopPropagation());
+        el.addEventListener('input', () => {
+          const id = el.dataset.note;
+          if (!id) return;
+          const all = [...vp.querySelectorAll('[data-note="' + id + '"]')];
+          sharedJournal.notes[id] = all.map(n => n.innerText.trim()).join('\n');
+          sharedJournal.save();
+        });
+      });
+
+      // Drag any sticker/card around on the journal page
+      const sheet = vp.querySelector('.jn-sheet');
+      if (!sheet) return;
+      sheet.querySelectorAll('.jn-draggable').forEach(el => {
+        let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+        el.addEventListener('pointerdown', e => {
+          if (e.target.isContentEditable) return;
+          e.stopPropagation();
+          dragging = true;
+          el.setPointerCapture(e.pointerId);
+          sx = e.clientX; sy = e.clientY;
+          const sr = sheet.getBoundingClientRect();
+          const er = el.getBoundingClientRect();
+          ox = ((er.left + er.width / 2 - sr.left) / sr.width) * 100;
+          oy = ((er.top + er.height / 2 - sr.top) / sr.height) * 100;
+          el.style.zIndex = '20';
+          el.style.left = ox + '%';
+          el.style.top = oy + '%';
+          el.style.right = 'auto';
+          el.style.bottom = 'auto';
+          el.style.position = 'absolute';
+          el.style.transform = 'translate(-50%,-50%) scale(1.06)';
+        });
+        el.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          const sr = sheet.getBoundingClientRect();
+          const nx = Math.max(8, Math.min(92, ox + ((e.clientX - sx) / sr.width) * 100));
+          const ny = Math.max(8, Math.min(92, oy + ((e.clientY - sy) / sr.height) * 100));
+          el.style.left = nx + '%';
+          el.style.top = ny + '%';
+        });
+        const end = () => {
+          if (!dragging) return;
+          dragging = false;
+          el.style.zIndex = '';
+          el.style.transform = 'translate(-50%,-50%)';
+          playStickerPop();
+        };
+        el.addEventListener('pointerup', end);
+        el.addEventListener('pointercancel', end);
+      });
+
+      // Subtle 3D tilt on the sage-green hardcover page
+      const book = vp.querySelector('.jn-book');
+      if (book) {
+        book.addEventListener('pointermove', e => {
+          const r = book.getBoundingClientRect();
+          const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+          const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+          book.style.transform = 'rotateX(' + (-ny * 4.5).toFixed(2) + 'deg) rotateY(' + (nx * 5.5).toFixed(2) + 'deg)';
+        });
+        book.addEventListener('pointerleave', () => { book.style.transform = ''; });
+      }
+    }
+
+    vp.addEventListener('click', e => {
+      e.stopPropagation();
+      const nb = e.target.closest('[data-open-page]');
+      if (nb) {
+        sharedJournal.pageIdx = Number(nb.dataset.openPage);
+        sharedJournal.view = 'book';
+        flipDir = 'next';
+        playPaperFlip();
+        renderView();
+        return;
+      }
+      const tb = e.target.closest('[data-goto]');
+      if (tb) {
+        const nextIdx = Number(tb.dataset.goto);
+        if (nextIdx !== sharedJournal.pageIdx) {
+          flipDir = nextIdx > sharedJournal.pageIdx ? 'next' : 'prev';
+          sharedJournal.pageIdx = nextIdx;
+          playPaperFlip();
+          renderView();
+        }
+      }
+    });
+
+    container.querySelector('.jn-dock').addEventListener('click', e => {
+      e.stopPropagation();
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b === modeBtn) {
+        sharedJournal.view = sharedJournal.view === 'desk' ? 'book' : 'desk';
+        playPaperFlip();
+        renderView();
+      } else if (b === prevBtn) {
+        flipDir = 'prev';
+        sharedJournal.pageIdx = (sharedJournal.pageIdx + PAGES.length - 1) % PAGES.length;
+        playPaperFlip();
+        renderView();
+      } else if (b === nextBtn) {
+        flipDir = 'next';
+        sharedJournal.pageIdx = (sharedJournal.pageIdx + 1) % PAGES.length;
+        playPaperFlip();
+        renderView();
+      } else if (b === addStBtn) {
+        const page = PAGES[sharedJournal.pageIdx];
+        const pick = STICKER_BANK[Math.floor(Math.random() * STICKER_BANK.length)];
+        sharedJournal.userStickers[page.id].push({
+          svg: pick.svg,
+          x: 20 + Math.random() * 60,
+          y: 22 + Math.random() * 52,
+          rot: Math.round((Math.random() - 0.5) * 24)
+        });
+        playStickerPop();
+        renderView();
+      } else if (b === bgBtn) {
+        sharedJournal.darkBackdrop = !sharedJournal.darkBackdrop;
+        renderView();
+      }
+    });
+
+    renderView();
+    return { destroy() {} };
+  }
+
+  global.mountJournal = mountJournal;
+})(window);
+
+(function (global) {
+  'use strict';
+
+  function observeVis(el, fn) {
+    if (typeof IntersectionObserver !== 'function') { fn(true); return { disconnect() {} }; }
+    const io = new IntersectionObserver(es => { for (const e of es) fn(e.isIntersecting); }, { rootMargin: '120px 0px' });
+    io.observe(el);
+    return io;
+  }
+
+  // =========================================================================
+  // 1. PREMOTIO 3D CARD MOTION ENGINE (Carousel 3D / Rings / Trails / Fields / Decks / Rolls / Gravity)
+  // =========================================================================
+  const PREMOTIO_MODES = [
+    ['carousel', 'Carousel 3D'],
+    ['rings', 'Rings'],
+    ['trails', 'Trails'],
+    ['fields', 'Fields'],
+    ['decks', 'Decks'],
+    ['rolls', 'Rolls'],
+    ['gravity', 'Gravity']
+  ];
+
+  // Editorial poster palette cards matching Premotio's iconic NØR / Signal / Modern Essentials / Chrome Sphere look
+  const POSTER_CARDS = [
+    { bg: '#b91c1c', fg: '#ffffff', tag: 'SPHERE', title: 'Chrome & Obsidian', img: 1 },
+    { bg: '#f3f2ee', fg: '#141414', tag: 'NØR', title: 'Modern Essentials', img: 0 },
+    { bg: '#111317', fg: '#f45d31', tag: 'SIGNAL', title: 'Light Beam 04', img: 2 },
+    { bg: '#dce3ec', fg: '#152238', tag: 'PAPER', title: 'Takes Flight', img: 5 },
+    { bg: '#1c1816', fg: '#f5cb78', tag: 'UPWARD', title: 'Arch Study', img: 0 },
+    { bg: '#e8e4da', fg: '#1a1a1a', tag: 'INDEX', title: 'Form 2026', img: 1 },
+    { bg: '#0f273d', fg: '#7dd3fc', tag: 'ORBIT', title: 'Deep Field', img: 2 },
+    { bg: '#2c171b', fg: '#fda4af', tag: 'FRAME', title: 'Motion 08', img: 5 },
+    { bg: '#f6f5f1', fg: '#dc2626', tag: 'R-09', title: 'Editorial', img: 1 },
+    { bg: '#141a18', fg: '#6ee7b7', tag: 'KINETIC', title: 'Loop 60fps', img: 0 }
+  ];
+
+  const sharedPremotio = { mode: 'carousel', spin: 0, spinVel: 0.45, deckTop: 0 };
+
+  function mountPremotio(container, options = {}) {
+    const isFull = !!options.fullscreen;
+    const imgPool = options.images || global.images || [];
+    container.innerHTML = '';
+    container.className = 'dy-stage dy-premotio' + (isFull ? ' dy-full' : '');
+
+    container.innerHTML =
+      '<div class="pm-ruler pm-r-l" aria-hidden="true"></div>' +
+      '<div class="pm-ruler pm-r-r" aria-hidden="true"></div>' +
+      '<canvas class="pm-canvas" aria-label="Premotio 3D 卡片动效舞台：拖拽旋转或点击投放"></canvas>' +
+      '<div class="pm-modes">' +
+        PREMOTIO_MODES.map(([id, label]) =>
+          '<button type="button" class="rg-pill" data-pm="' + id + '">' + label + '</button>'
+        ).join('') +
+      '</div>';
+
+    const canvas = container.querySelector('.pm-canvas');
+    const ctx = canvas.getContext('2d');
+    const modeBtns = [...container.querySelectorAll('[data-pm]')];
+
+    // Preload editorial photos for crisp canvas drawing
+    const loadedImgs = imgPool.map(src => {
+      const im = new Image();
+      im.src = src;
+      return im;
+    });
+
+    // Gravity rigid-body cards state
+    let gravBodies = [];
+    function resetGravity(W, H) {
+      gravBodies = [];
+      for (let i = 0; i < 8; i++) {
+        gravBodies.push({
+          ci: i % POSTER_CARDS.length,
+          x: W * (0.2 + (i % 4) * 0.2) + (Math.random() - 0.5) * 30,
+          y: -40 - i * 58,
+          vx: (Math.random() - 0.5) * 90,
+          vy: 20 + Math.random() * 40,
+          rot: (Math.random() - 0.5) * 0.45,
+          vrot: (Math.random() - 0.5) * 1.6,
+          w: Math.min(W, H) * 0.20,
+          h: Math.min(W, H) * 0.26
+        });
+      }
+    }
+
+    function syncUI() {
+      modeBtns.forEach(b => b.classList.toggle('on', b.dataset.pm === sharedPremotio.mode));
+    }
+    syncUI();
+
+    function resize() {
+      const r = container.getBoundingClientRect();
+      const dpr = Math.min(2, global.devicePixelRatio || 1);
+      const w = Math.max(240, Math.round((r.width || 560) * dpr));
+      const h = Math.max(180, Math.round((r.height || 340) * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        if (!gravBodies.length) resetGravity(w, h);
+      }
+    }
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(container);
+
+    let drag = false, lastX = 0, ptrX = 0, ptrY = 0;
+    canvas.addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      canvas.setPointerCapture(e.pointerId);
+      drag = true;
+      lastX = e.clientX;
+      if (sharedPremotio.mode === 'gravity') {
+        const r = canvas.getBoundingClientRect();
+        const sx = ((e.clientX - r.left) / r.width) * canvas.width;
+        const sy = ((e.clientY - r.top) / r.height) * canvas.height;
+        const s = Math.min(canvas.width, canvas.height);
+        gravBodies.push({
+          ci: Math.floor(Math.random() * POSTER_CARDS.length),
+          x: sx, y: sy, vx: (Math.random() - 0.5) * 140, vy: -120,
+          rot: (Math.random() - 0.5) * 0.5, vrot: (Math.random() - 0.5) * 3,
+          w: s * 0.20, h: s * 0.26
+        });
+        if (gravBodies.length > 14) gravBodies.shift();
+      } else if (sharedPremotio.mode === 'decks') {
+        sharedPremotio.deckTop = (sharedPremotio.deckTop + 1) % POSTER_CARDS.length;
+      }
+    });
+    canvas.addEventListener('pointermove', e => {
+      const r = canvas.getBoundingClientRect();
+      ptrX = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ptrY = ((e.clientY - r.top) / r.height) * 2 - 1;
+      if (!drag) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      sharedPremotio.spin += dx * 0.012;
+      sharedPremotio.spinVel = dx * 0.08;
+    });
+    const endDrag = () => { drag = false; };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    container.querySelector('.pm-modes').addEventListener('click', e => {
+      e.stopPropagation();
+      const b = e.target.closest('[data-pm]');
+      if (!b) return;
+      sharedPremotio.mode = b.dataset.pm;
+      if (sharedPremotio.mode === 'gravity') resetGravity(canvas.width, canvas.height);
+      syncUI();
+    });
+
+    function drawPoster(x, y, w, h, rot, skewX, scaleX, alpha, cardIdx) {
+      const pc = POSTER_CARDS[cardIdx % POSTER_CARDS.length];
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.transform(scaleX, skewX, 0, 1, 0, 0);
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+
+      // Crisp card shadow & frame
+      ctx.shadowColor = 'rgba(0,0,0,0.42)';
+      ctx.shadowBlur = Math.max(6, w * 0.16);
+      ctx.shadowOffsetY = Math.max(3, h * 0.05);
+
+      const rad = Math.max(3, w * 0.06);
+      ctx.beginPath();
+      ctx.roundRect(-w / 2, -h / 2, w, h, rad);
+      ctx.fillStyle = pc.bg;
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+
+      // Clip inside card for editorial photo + typography
+      ctx.clip();
+      const im = loadedImgs[pc.img];
+      if (im && im.complete && im.naturalWidth > 0) {
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha)) * 0.72;
+        ctx.drawImage(im, -w / 2, -h * 0.22, w, h * 0.72);
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      }
+      ctx.fillStyle = pc.fg;
+      ctx.font = '700 ' + Math.max(7, Math.round(w * 0.13)) + 'px ui-monospace, monospace';
+      ctx.fillText(pc.tag, -w * 0.42, -h * 0.31);
+      ctx.font = '700 ' + Math.max(7, Math.round(w * 0.12)) + 'px -apple-system, sans-serif';
+      ctx.fillText(pc.title, -w * 0.42, h * 0.41);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function stepGravity(dt, W, H) {
+      const floorY = H - 38;
+      for (const b of gravBodies) {
+        b.vy += 620 * dt;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.rot += b.vrot * dt;
+        if (b.y + b.h * 0.5 > floorY) {
+          b.y = floorY - b.h * 0.5;
+          b.vy = -Math.abs(b.vy) * 0.48;
+          b.vx *= 0.82;
+          b.vrot *= 0.75;
+        }
+        if (b.x - b.w * 0.5 < 16) { b.x = 16 + b.w * 0.5; b.vx = Math.abs(b.vx) * 0.6; }
+        if (b.x + b.w * 0.5 > W - 16) { b.x = W - 16 - b.w * 0.5; b.vx = -Math.abs(b.vx) * 0.6; }
+      }
+      // Simple pairwise soft repulsion so cards stack organically
+      for (let i = 0; i < gravBodies.length; i++) {
+        for (let j = i + 1; j < gravBodies.length; j++) {
+          const a = gravBodies[i], b = gravBodies[j];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const minD = (a.w + b.w) * 0.44;
+          const dist = Math.hypot(dx, dy) || 1;
+          if (dist < minD) {
+            const push = (minD - dist) * 0.45;
+            const nx = dx / dist, ny = dy / dist;
+            a.x -= nx * push; a.y -= ny * push;
+            b.x += nx * push; b.y += ny * push;
+          }
+        }
+      }
+    }
+
+    function render(dt, now) {
+      const W = canvas.width, H = canvas.height;
+      const cx = W * 0.5, cy = H * 0.46;
+      const unit = Math.min(W, H);
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle Premotio dark studio backdrop
+      const bg = ctx.createRadialGradient(cx, cy, unit * 0.05, cx, cy, unit * 0.85);
+      bg.addColorStop(0, '#17191e');
+      bg.addColorStop(1, '#090a0d');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      if (!drag) {
+        sharedPremotio.spinVel += (0.55 - sharedPremotio.spinVel) * Math.min(1, dt * 2.5);
+        sharedPremotio.spin += sharedPremotio.spinVel * dt;
+      }
+      const sp = sharedPremotio.spin;
+      const m = sharedPremotio.mode;
+      const drawList = [];
+
+      if (m === 'carousel') {
+        // 12 radial rolodex blades spinning around central vertical spine (matching step_96_shot_2!)
+        const N = 12;
+        const cw = unit * 0.25, ch = unit * 0.34;
+        for (let i = 0; i < N; i++) {
+          const a = sp + (i / N) * Math.PI * 2;
+          const z = Math.cos(a);
+          const x = cx + Math.sin(a) * unit * 0.27;
+          const y = cy + z * unit * 0.05;
+          const scale = 0.68 + (z + 1) * 0.22;
+          const sx = Math.max(0.14, Math.abs(Math.cos(a * 0.95)));
+          drawList.push({ z, fn: () => drawPoster(x, y, cw * scale, ch * scale, Math.sin(a) * 0.14, Math.sin(a) * 0.24, sx, 0.35 + (z + 1) * 0.35, i) });
+        }
+      } else if (m === 'rings') {
+        // Double concentric radial flower ring (matching step_72_shot_2!)
+        const N = 10;
+        const rx = W * 0.32, ry = H * 0.27;
+        for (let i = 0; i < N; i++) {
+          const a = sp * 0.7 + (i / N) * Math.PI * 2;
+          const x = cx + Math.cos(a) * rx;
+          const y = cy + Math.sin(a) * ry;
+          const z = Math.sin(a);
+          const s = 0.72 + (z + 1) * 0.22;
+          drawList.push({ z, fn: () => drawPoster(x, y, unit * 0.20 * s, unit * 0.27 * s, a + Math.PI * 0.5, 0, 1, 0.45 + (z + 1) * 0.3, i) });
+        }
+      } else if (m === 'trails') {
+        // Cascading overlapping 3D circular path ribbon (Trail 02)
+        const N = 12;
+        for (let i = 0; i < N; i++) {
+          const t = ((sp * 0.32 + i / N) % 1 + 1) % 1;
+          const a = t * Math.PI * 2;
+          const x = cx + Math.cos(a) * W * 0.31;
+          const y = cy + Math.sin(a) * H * 0.22;
+          const z = Math.sin(a);
+          const s = 0.45 + (z + 1) * 0.42;
+          drawList.push({ z, fn: () => drawPoster(x, y, unit * 0.22 * s, unit * 0.29 * s, Math.cos(a) * 0.25, 0, 1, 0.28 + (z + 1) * 0.38, i) });
+        }
+      } else if (m === 'fields') {
+        // 3D depth-space parallax cluster
+        const N = 12;
+        for (let i = 0; i < N; i++) {
+          const seed = i * 2.39996;
+          const z = ((i / N + sp * 0.08) % 1 + 1) % 1; // 0 far -> 1 near
+          const spread = 0.24 + z * 0.42;
+          const x = cx + Math.cos(seed) * W * spread - ptrX * z * 34;
+          const y = cy + Math.sin(seed * 1.3) * H * spread * 0.75 - ptrY * z * 22;
+          const s = 0.35 + z * 0.85;
+          drawList.push({ z, fn: () => drawPoster(x, y, unit * 0.19 * s, unit * 0.25 * s, Math.sin(seed) * 0.12, 0, 1, Math.sin(z * Math.PI), i) });
+        }
+      } else if (m === 'decks') {
+        // Overlapping 3D magazine shuffle deck
+        const N = 7;
+        for (let i = 0; i < N; i++) {
+          const ci = (sharedPremotio.deckTop + i) % POSTER_CARDS.length;
+          const off = i - (N - 1) / 2;
+          const breathe = Math.sin(now * 0.002 + i * 0.4) * 5;
+          const x = cx + off * unit * 0.085 + ptrX * off * 8;
+          const y = cy + Math.abs(off) * unit * 0.02 + breathe;
+          const z = -Math.abs(off);
+          const s = 1 - Math.abs(off) * 0.07;
+          drawList.push({ z, fn: () => drawPoster(x, y, unit * 0.28 * s, unit * 0.38 * s, off * 0.095, 0, 1, 1 - Math.abs(off) * 0.1, ci) });
+        }
+      } else if (m === 'rolls') {
+        // Vertical bent filmstrip roll (3 scrolling columns)
+        for (let col = -1; col <= 1; col++) {
+          const dir = col === 0 ? 1 : -0.8;
+          for (let row = 0; row < 5; row++) {
+            const t = ((row / 5 + sp * 0.12 * dir) % 1 + 1) % 1;
+            const y = (t - 0.1) * (H * 1.2);
+            const curve = Math.sin(t * Math.PI);
+            const x = cx + col * unit * 0.33;
+            const s = 0.75 + curve * 0.28;
+            drawList.push({ z: curve, fn: () => drawPoster(x, y, unit * 0.24 * s, unit * 0.24 * s, 0, 0, 1, 0.35 + curve * 0.65, row + (col + 1) * 3) });
+          }
+        }
+      } else if (m === 'gravity') {
+        stepGravity(dt, W, H);
+        for (let i = 0; i < gravBodies.length; i++) {
+          const b = gravBodies[i];
+          drawList.push({ z: i, fn: () => drawPoster(b.x, b.y, b.w, b.h, b.rot, 0, 1, 1, b.ci) });
+        }
+      }
+
+      drawList.sort((a, b) => a.z - b.z);
+      for (const item of drawList) item.fn();
+    }
+
+    let visible = true;
+    const io = observeVis(container, v => { visible = v; });
+    let lastT = performance.now(), rafId = 0, alive = true;
+    function loop(now) {
+      if (!alive) return;
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+      if (visible) render(dt, now);
+      rafId = requestAnimationFrame(loop);
+    }
+    render(0.016, performance.now());
+    rafId = requestAnimationFrame(loop);
+
+    return {
+      destroy() {
+        alive = false;
+        cancelAnimationFrame(rafId);
+        io.disconnect();
+        ro.disconnect();
+      }
+    };
+  }
+
+  // =========================================================================
+  // 2. DOTFORGE REAL-TIME BAYER DITHER SHADER (Metaballs / Swirl / Wave / Tunnel)
+  // =========================================================================
+  const DF_EFFECTS = [
+    ['metaballs', 'Metaballs'],
+    ['swirl', 'Swirl'],
+    ['wave', 'Wave'],
+    ['tunnel', 'Tunnel']
+  ];
+  const DF_PALETTES = [
+    { id: 'sunset', name: 'Sunset', bg: [26, 8, 8], fg: [255, 136, 68], acc: [255, 204, 0] },
+    { id: 'cyber', name: 'Cyber', bg: [10, 12, 24], fg: [0, 240, 196], acc: [244, 68, 220] },
+    { id: 'print', name: 'Mono', bg: [14, 14, 15], fg: [242, 240, 234], acc: [160, 164, 172] },
+    { id: 'blue', name: 'Blueprint', bg: [8, 24, 48], fg: [110, 186, 255], acc: [232, 244, 255] }
+  ];
+
+  // Classic 4x4 Bayer ordered dithering threshold matrix (0..15)
+  const BAYER4 = [
+     0,  8,  2, 10,
+    12,  4, 14,  6,
+     3, 11,  1,  9,
+    15,  7, 13,  5
+  ];
+
+  const sharedDotForge = { effect: 'metaballs', palIdx: 0 };
+
+  function mountDotForge(container, options = {}) {
+    const isFull = !!options.fullscreen;
+    container.innerHTML = '';
+    container.className = 'dy-stage dy-dotforge' + (isFull ? ' dy-full' : '');
+
+    container.innerHTML =
+      '<canvas class="df-canvas" aria-label="DotForge 实时 Bayer 抖动着色器：移动指针吸引融球"></canvas>' +
+      '<div class="df-controls">' +
+        DF_EFFECTS.map(([id, l]) => '<button type="button" class="rg-pill" data-df="' + id + '">' + l + '</button>').join('') +
+        DF_PALETTES.map((p, i) => '<button type="button" class="rg-pill df-pal-btn" data-dfp="' + i + '">' + p.name + '</button>').join('') +
+      '</div>';
+
+    const canvas = container.querySelector('.df-canvas');
+    const ctx = canvas.getContext('2d');
+    const fxBtns = [...container.querySelectorAll('[data-df]')];
+    const palBtns = [...container.querySelectorAll('[data-dfp]')];
+
+    // Internal crisp low-res dither buffer (scaled up with pixelated crispness!)
+    const BW = 160, BH = 104;
+    canvas.width = BW;
+    canvas.height = BH;
+    const imgData = ctx.createImageData(BW, BH);
+    const px = imgData.data;
+
+    function syncUI() {
+      fxBtns.forEach(b => b.classList.toggle('on', b.dataset.df === sharedDotForge.effect));
+      palBtns.forEach((b, i) => b.classList.toggle('on', i === sharedDotForge.palIdx));
+    }
+    syncUI();
+
+    let mx = 0.5, my = 0.5, hasPtr = false;
+    canvas.addEventListener('pointermove', e => {
+      const r = canvas.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width;
+      my = (e.clientY - r.top) / r.height;
+      hasPtr = true;
+    });
+    canvas.addEventListener('pointerleave', () => { hasPtr = false; });
+
+    container.querySelector('.df-controls').addEventListener('click', e => {
+      e.stopPropagation();
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.df) sharedDotForge.effect = b.dataset.df;
+      if (b.dataset.dfp !== undefined) sharedDotForge.palIdx = Number(b.dataset.dfp);
+      syncUI();
+    });
+
+    function render(now) {
+      const t = now * 0.0014;
+      const pal = DF_PALETTES[sharedDotForge.palIdx];
+      const fx = sharedDotForge.effect;
+
+      // Metaball centers (2 main glowing orbs + pointer interactive orb, matching step_105_shot_1!)
+      const b1x = 0.34 + Math.sin(t * 0.9) * 0.14, b1y = 0.54 + Math.cos(t * 1.1) * 0.12;
+      const b2x = 0.65 + Math.cos(t * 0.85) * 0.13, b2y = 0.50 + Math.sin(t * 1.05) * 0.14;
+      const b3x = hasPtr ? mx : 0.50 + Math.sin(t * 1.35) * 0.18;
+      const b3y = hasPtr ? my : 0.44 + Math.cos(t * 0.75) * 0.12;
+
+      const aspect = BW / BH;
+      let o = 0;
+      for (let y = 0; y < BH; y++) {
+        const v = y / BH;
+        const by = (y & 3) * 4;
+        for (let x = 0; x < BW; x++) {
+          const u = x / BW;
+          let val = 0;
+          if (fx === 'metaballs') {
+            const d1 = ((u - b1x) * aspect) ** 2 + (v - b1y) ** 2 + 0.003;
+            const d2 = ((u - b2x) * aspect) ** 2 + (v - b2y) ** 2 + 0.003;
+            const d3 = ((u - b3x) * aspect) ** 2 + (v - b3y) ** 2 + 0.003;
+            const field = 0.028 / d1 + 0.032 / d2 + (hasPtr ? 0.022 : 0.016) / d3;
+            val = Math.max(0, Math.min(1, (field - 0.52) * 0.72));
+          } else if (fx === 'swirl') {
+            const dx = (u - (hasPtr ? mx : 0.5)) * aspect, dy = v - (hasPtr ? my : 0.5);
+            const r = Math.hypot(dx, dy);
+            const ang = Math.atan2(dy, dx) + r * 5.2 - t * 1.4;
+            val = 0.5 + 0.5 * Math.sin(ang * 3.0) * Math.exp(-r * 1.2);
+          } else if (fx === 'wave') {
+            const w1 = Math.sin(u * 14 + t * 2.2) * Math.cos(v * 10 - t * 1.5);
+            const w2 = Math.sin(Math.hypot((u - mx) * aspect, v - my) * 18 - t * 3.5);
+            val = 0.5 + 0.32 * w1 + 0.25 * w2;
+          } else {
+            const dx = (u - 0.5) * aspect, dy = v - 0.5;
+            const r = Math.hypot(dx, dy) + 0.04;
+            const a = Math.atan2(dy, dx);
+            val = 0.5 + 0.5 * Math.sin(3.5 / r - t * 3.0) * Math.cos(a * 4 + t);
+          }
+
+          const thresh = (BAYER4[by + (x & 3)] + 0.5) / 16.0;
+          const col = val > thresh + 0.34 ? pal.acc : val > thresh ? pal.fg : pal.bg;
+          px[o++] = col[0];
+          px[o++] = col[1];
+          px[o++] = col[2];
+          px[o++] = 255;
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    let visible = true;
+    const io = observeVis(container, v => { visible = v; });
+    let rafId = 0, alive = true;
+    function loop(now) {
+      if (!alive) return;
+      if (visible) render(now);
+      rafId = requestAnimationFrame(loop);
+    }
+    render(performance.now());
+    rafId = requestAnimationFrame(loop);
+
+    return {
+      destroy() {
+        alive = false;
+        cancelAnimationFrame(rafId);
+        io.disconnect();
+      }
+    };
+  }
+
+  // =========================================================================
+  // 3. ASCII MAGIC HALFTONE & 3D ASCII ART PLAYER (Autumn Pagoda / 3D Torus / Heart)
+  // =========================================================================
+  const AM_LOOKS = [
+    ['dots', 'Halftone'],
+    ['ascii', 'ASCII'],
+    ['blocks', 'Blocks'],
+    ['binary', '01']
+  ];
+  const AM_SCENES = [
+    ['pagoda', '秋枫五重塔'],
+    ['torus', '3D 环面'],
+    ['heart', '体素心']
+  ];
+
+  const sharedAscii = { look: 'dots', scene: 'pagoda' };
+
+  function mountAsciiMagic(container, options = {}) {
+    const isFull = !!options.fullscreen;
+    container.innerHTML = '';
+    container.className = 'dy-stage dy-ascii' + (isFull ? ' dy-full' : '');
+
+    container.innerHTML =
+      '<canvas class="am-canvas" aria-label="ASCII Magic 半调与字符动态画"></canvas>' +
+      '<div class="am-controls">' +
+        AM_SCENES.map(([id, l]) => '<button type="button" class="rg-pill" data-ams="' + id + '">' + l + '</button>').join('') +
+        AM_LOOKS.map(([id, l]) => '<button type="button" class="rg-pill" data-aml="' + id + '">' + l + '</button>').join('') +
+      '</div>';
+
+    const canvas = container.querySelector('.am-canvas');
+    const ctx = canvas.getContext('2d');
+    const scBtns = [...container.querySelectorAll('[data-ams]')];
+    const lkBtns = [...container.querySelectorAll('[data-aml]')];
+
+    function syncUI() {
+      scBtns.forEach(b => b.classList.toggle('on', b.dataset.ams === sharedAscii.scene));
+      lkBtns.forEach(b => b.classList.toggle('on', b.dataset.aml === sharedAscii.look));
+    }
+    syncUI();
+
+    function resize() {
+      const r = container.getBoundingClientRect();
+      const dpr = Math.min(2, global.devicePixelRatio || 1);
+      const w = Math.max(260, Math.round((r.width || 560) * dpr));
+      const h = Math.max(180, Math.round((r.height || 340) * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    }
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(container);
+
+    container.querySelector('.am-controls').addEventListener('click', e => {
+      e.stopPropagation();
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.ams) sharedAscii.scene = b.dataset.ams;
+      if (b.dataset.aml) sharedAscii.look = b.dataset.aml;
+      syncUI();
+    });
+
+    // Floating autumn maple leaves
+    const leaves = Array.from({ length: 16 }, () => ({
+      x: Math.random(), y: Math.random(), vx: 0.03 + Math.random() * 0.04, vy: 0.04 + Math.random() * 0.05, ph: Math.random() * 6.28
+    }));
+
+    const ASCII_RAMP = ' .:-=+*#%@';
+    const BLOCK_RAMP = ' ░▒▓█';
+
+    function samplePagoda(u, v, t) {
+      // Sunset warm amber sky -> glowing sun -> dark 5-tier pagoda silhouette -> vermilion arched bridge & water reflections
+      let r = 250, g = 186, b = 112, lum = 0.82 - v * 0.45;
+      // Glowing sunset orb
+      const sunD = Math.hypot((u - 0.30) * 1.6, v - 0.34);
+      if (sunD < 0.09) { r = 255; g = 244; b = 225; lum = 1.0; }
+      else if (sunD < 0.24) { r = 255; g = 205; b = 135; lum = Math.min(1, lum + 0.22); }
+
+      // Distant autumn hills
+      const hill = 0.46 + 0.05 * Math.sin(u * 7.2) + 0.025 * Math.cos(u * 14);
+      if (v > hill && v < 0.68) { r = 74; g = 34; b = 46; lum = 0.16; }
+
+      // Iconic 5-tier Japanese Pagoda on right (u ~ 0.72)
+      const px = Math.abs(u - 0.72);
+      if (v > 0.08 && v < 0.68 && px < 0.15) {
+        const tier = (v - 0.10) / 0.11;
+        const tierFrac = tier - Math.floor(tier);
+        const roofW = 0.045 + Math.floor(tier) * 0.015 + (tierFrac > 0.55 ? 0.055 * (tierFrac - 0.55) * 2.2 : 0);
+        if (px < roofW) {
+          // Warm pagoda window lantern slits
+          if (tierFrac > 0.25 && tierFrac < 0.42 && px < 0.028) { r = 255; g = 212; b = 128; lum = 0.92; }
+          else { r = 20; g = 14; b = 18; lum = 0.04; }
+        }
+      }
+
+      // Arched vermilion bridge over pond (u: 0.12..0.52, v ~ 0.60)
+      if (u > 0.12 && u < 0.52) {
+        const bt = (u - 0.32) / 0.20;
+        const archY = 0.58 + bt * bt * 0.11;
+        if (Math.abs(v - archY) < 0.024) { r = 235; g = 112; b = 62; lum = 0.78; }
+        // Bridge lanterns
+        if ((Math.abs(u - 0.22) < 0.014 || Math.abs(u - 0.32) < 0.014 || Math.abs(u - 0.42) < 0.014) && Math.abs(v - (archY - 0.03)) < 0.018) {
+          r = 255; g = 235; b = 165; lum = 1.0;
+        }
+      }
+
+      // Pond reflections below v = 0.68
+      if (v >= 0.68) {
+        const wave = Math.sin(v * 60 + t * 4.0) * 0.018;
+        const refl = 0.14 + 0.32 * Math.max(0, Math.sin((u + wave) * 18) * 0.5 + 0.5) * (1 - (v - 0.68) * 2.4);
+        const bridgeRefl = u > 0.14 && u < 0.50 && Math.abs(v - (0.76 - ((u - 0.32) / 0.20) ** 2 * 0.05)) < 0.03;
+        if (bridgeRefl) { r = 224; g = 120; b = 66; lum = 0.55; }
+        else { r = 185; g = 104; b = 88; lum = Math.max(0.06, refl); }
+      }
+
+      // Drifting maple leaves
+      for (let i = 0; i < leaves.length; i++) {
+        const lf = leaves[i];
+        const lx = (lf.x + t * lf.vx) % 1;
+        const ly = (lf.y + t * lf.vy + Math.sin(t * 2 + lf.ph) * 0.03) % 0.92;
+        if (Math.abs(u - lx) < 0.015 && Math.abs(v - ly) < 0.018) { r = 248; g = 98; b = 56; lum = 0.94; }
+      }
+      return [r, g, b, lum];
+    }
+
+    function sampleTorus(u, v, t) {
+      // Real-time shaded 3D rotating torus projection (matching step_10_shot_16!)
+      const x = (u - 0.5) * 2.6, y = (v - 0.5) * 1.8;
+      const ca = Math.cos(t * 0.8), sa = Math.sin(t * 0.8);
+      const rx = x * ca - y * sa * 0.35;
+      const ry = x * sa * 0.35 + y * ca;
+      const d = Math.hypot(rx, ry);
+      const ring = Math.abs(d - 0.56);
+      if (ring > 0.26) return [12, 12, 16, 0.03];
+      const nz = Math.sqrt(Math.max(0, 1 - (ring / 0.26) ** 2));
+      const ang = Math.atan2(ry, rx);
+      const stripe = Math.sin(ang * 6 + t * 2.2) * 0.18;
+      const lum = Math.max(0.08, Math.min(1, nz * 0.85 + Math.cos(ang + 0.8) * 0.35 + stripe));
+      return [244, Math.round(90 + lum * 145), Math.round(96 + lum * 135), lum];
+    }
+
+    function sampleHeart(u, v, t) {
+      const pulse = 1.0 + Math.sin(t * 3.8) * 0.08;
+      const x = ((u - 0.5) * 2.8) / pulse;
+      const y = -((v - 0.48) * 2.5) / pulse;
+      const eq = Math.pow(x * x + y * y - 0.62, 3) - x * x * y * y * y * 1.4;
+      if (eq > 0) return [10, 10, 14, 0.02];
+      const depth = Math.min(1, Math.pow(-eq, 0.28) * 1.15);
+      const hi = Math.max(0, 1 - Math.hypot(x + 0.24, y - 0.22) * 1.6);
+      const lum = Math.min(1, 0.28 + depth * 0.62 + hi * 0.35);
+      return [255, Math.round(58 + lum * 135), Math.round(98 + lum * 120), lum];
+    }
+
+    function render(now) {
+      const W = canvas.width, H = canvas.height;
+      const t = now * 0.001;
+      ctx.fillStyle = '#050507';
+      ctx.fillRect(0, 0, W, H);
+
+      const cols = isFull ? 82 : 56;
+      const cell = W / cols;
+      const rows = Math.floor((H - 36) / cell);
+      const lk = sharedAscii.look;
+      const sc = sharedAscii.scene;
+
+      if (lk !== 'dots') {
+        ctx.font = '700 ' + Math.max(7, Math.round(cell * 0.96)) + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+      }
+
+      for (let ry = 0; ry < rows; ry++) {
+        const v = (ry + 0.5) / rows;
+        const cy = (ry + 0.5) * cell;
+        for (let rx = 0; rx < cols; rx++) {
+          const u = (rx + 0.5) / cols;
+          const [r, g, b, lum] = sc === 'pagoda' ? samplePagoda(u, v, t) : sc === 'torus' ? sampleTorus(u, v, t) : sampleHeart(u, v, t);
+          if (lum < 0.055) continue;
+          ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+          const cx = (rx + 0.5) * cell;
+          if (lk === 'dots') {
+            ctx.beginPath();
+            ctx.arc(cx, cy, cell * 0.46 * Math.pow(lum, 0.85), 0, Math.PI * 2);
+            ctx.fill();
+          } else if (lk === 'ascii') {
+            const ch = ASCII_RAMP[Math.min(ASCII_RAMP.length - 1, Math.floor(lum * ASCII_RAMP.length))];
+            ctx.fillText(ch, cx, cy);
+          } else if (lk === 'blocks') {
+            const ch = BLOCK_RAMP[Math.min(BLOCK_RAMP.length - 1, Math.floor(lum * BLOCK_RAMP.length))];
+            ctx.fillText(ch, cx, cy);
+          } else {
+            const ch = ((rx + ry + Math.floor(t * 6)) & 1) ? '1' : '0';
+            ctx.globalAlpha = 0.25 + lum * 0.75;
+            ctx.fillText(ch, cx, cy);
+            ctx.globalAlpha = 1;
+          }
+        }
+      }
+    }
+
+    let visible = true;
+    const io = observeVis(container, v => { visible = v; });
+    let rafId = 0, alive = true;
+    function loop(now) {
+      if (!alive) return;
+      if (visible) render(now);
+      rafId = requestAnimationFrame(loop);
+    }
+    render(performance.now());
+    rafId = requestAnimationFrame(loop);
+
+    return {
+      destroy() {
+        alive = false;
+        cancelAnimationFrame(rafId);
+        io.disconnect();
+        ro.disconnect();
+      }
+    };
+  }
+
+  // =========================================================================
+  // 4. DIALKIT BLOOM STACKED POSTER & LIVE TUNER (dialkit.dev)
+  // =========================================================================
+  const BLOOM_SEEDS = [
+    { name: 'Solar', bg: '#f6d594', ink: '#17120c', hues: ['#ff4d00', '#ffb800', '#0077ff', '#ff2a85', '#15d19b'] },
+    { name: 'Acid',  bg: '#d9f99d', ink: '#10180a', hues: ['#10b981', '#06b6d4', '#84cc16', '#facc15', '#14532d'] },
+    { name: 'Vapor', bg: '#e0e7ff', ink: '#14132a', hues: ['#3b82f6', '#ec4899', '#06b6d4', '#f97316', '#6366f1'] }
+  ];
+
+  const sharedDial = { tilt: 9, layers: 4, spread: 18, seedIdx: 0 };
+
+  function mountDialKit(container, options = {}) {
+    const isFull = !!options.fullscreen;
+    container.innerHTML = '';
+    container.className = 'dy-stage dy-dialkit' + (isFull ? ' dy-full' : '');
+
+    container.innerHTML =
+      '<div class="dk-layout">' +
+        '<div class="dk-stage"><div class="dk-stack"></div></div>' +
+        '<div class="dk-panel">' +
+          '<div class="dk-head"><span>Poster · V1</span><button type="button" class="dk-roll">Roll ✦</button></div>' +
+          '<label class="dk-row"><span>Tilt</span><input type="range" data-dk="tilt" min="0" max="24" step="1"><b class="dk-v-tilt"></b></label>' +
+          '<label class="dk-row"><span>Layers</span><input type="range" data-dk="layers" min="1" max="5" step="1"><b class="dk-v-layers"></b></label>' +
+          '<label class="dk-row"><span>Spread</span><input type="range" data-dk="spread" min="4" max="34" step="1"><b class="dk-v-spread"></b></label>' +
+        '</div>' +
+      '</div>';
+
+    const stackEl = container.querySelector('.dk-stack');
+    const stageEl = container.querySelector('.dk-stage');
+
+    function buildChromaticGrid(hues, salt) {
+      let cells = '';
+      for (let i = 0; i < 36; i++) {
+        const c = hues[(i * 7 + salt * 3 + (i % 5)) % hues.length];
+        const op = 0.55 + ((i * 13 + salt) % 5) * 0.1;
+        cells += '<i style="background:' + c + ';opacity:' + op.toFixed(2) + '"></i>';
+      }
+      return cells;
+    }
+
+    let ptrX = 0, ptrY = 0;
+    function renderStack() {
+      const s = BLOOM_SEEDS[sharedDial.seedIdx];
+      const n = sharedDial.layers;
+      stackEl.innerHTML = '';
+      for (let i = n - 1; i >= 0; i--) {
+        const card = document.createElement('div');
+        card.className = 'dk-poster';
+        const ang = -i * (sharedDial.tilt * 0.65) + ptrX * (8 - i * 1.2);
+        const tx = -i * (sharedDial.spread * 0.55) + ptrX * (i * 4);
+        const ty = i * (sharedDial.spread * 0.25) + ptrY * (i * 3);
+        const sc = 1 - i * 0.045;
+        card.style.background = i === 0 ? s.bg : s.hues[i % s.hues.length];
+        card.style.color = s.ink;
+        card.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate(' + ang.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+        card.style.zIndex = String(n - i);
+        card.innerHTML =
+          '<div class="dk-p-head"><strong>Bloom</strong><span>✳</span></div>' +
+          '<div class="dk-p-grid">' + buildChromaticGrid(s.hues, sharedDial.seedIdx + i) + '</div>';
+        stackEl.appendChild(card);
+      }
+      container.querySelector('[data-dk="tilt"]').value = sharedDial.tilt;
+      container.querySelector('[data-dk="layers"]').value = sharedDial.layers;
+      container.querySelector('[data-dk="spread"]').value = sharedDial.spread;
+      container.querySelector('.dk-v-tilt').textContent = sharedDial.tilt + '°';
+      container.querySelector('.dk-v-layers').textContent = String(sharedDial.layers);
+      container.querySelector('.dk-v-spread').textContent = sharedDial.spread + 'px';
+    }
+    renderStack();
+
+    stageEl.addEventListener('pointermove', e => {
+      const r = stageEl.getBoundingClientRect();
+      ptrX = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ptrY = ((e.clientY - r.top) / r.height) * 2 - 1;
+      renderStack();
+    });
+    stageEl.addEventListener('pointerleave', () => { ptrX = 0; ptrY = 0; renderStack(); });
+
+    container.querySelector('.dk-panel').addEventListener('click', e => {
+      e.stopPropagation();
+      if (e.target.closest('.dk-roll')) {
+        sharedDial.seedIdx = (sharedDial.seedIdx + 1) % BLOOM_SEEDS.length;
+        renderStack();
+      }
+    });
+    container.querySelector('.dk-panel').addEventListener('input', e => {
+      e.stopPropagation();
+      const k = e.target.dataset.dk;
+      if (!k) return;
+      sharedDial[k] = Number(e.target.value);
+      renderStack();
+    });
+
+    return { destroy() {} };
+  }
+
+  global.mountPremotio = mountPremotio;
+  global.mountDotForge = mountDotForge;
+  global.mountAsciiMagic = mountAsciiMagic;
+  global.mountDialKit = mountDialKit;
+})(window);
+
 const CARD_STYLES=[
  {id:'minest-classic',num:'01',name:'原生留白',family:'editorial',dark:false},
  {id:'swiss-grid',num:'02',name:'瑞士网格',family:'editorial',dark:false},
@@ -4632,11 +6153,16 @@ const STYLE_FAMILIES=[
 const STYLE_MAP=Object.fromEntries(CARD_STYLES.map(s=>[s.id,s]))
 
 const PLUGINS=[
- {id:'snowfield',name:'Snowfield 3D 雪地',tag:'3D WebGL',group:'replica',model:'snowfield',user:'林夏',avatar:3,time:'刚刚',place:'北海道',title:'在雪地上写下今天的愿望',likes:214,replies:[['阿远','咯吱声太治愈了',4]]},
- {id:'rainglass',name:'Rain Glass 雨雾玻璃',tag:'Shader',group:'replica',model:'rainglass',user:'小满',avatar:7,time:'3 分钟前',place:'温德米尔',title:'窗外下起了温德米尔的小雨',likes:189,replies:[['林夏','滑动擦雾的折射太真实',3]]},
- {id:'vinyl',name:'黑胶声波唱片',tag:'01 · Audio',group:'benchmark',model:'vinyl',user:'阿远',avatar:4,time:'5 分钟前',place:'下北泽',title:'把今晚的雨声压进一张黑胶',likes:318,replies:[['林夏','拖着唱片搓盘太有趣了',3]]},
- {id:'holo',name:'3D 光学全息卡',tag:'02 · 3D Foil',group:'benchmark',model:'holo',user:'林夏',avatar:3,time:'8 分钟前',place:'苏黎世',title:'随视线折射彩虹光谱的全息卡',likes:286,replies:[['阿远','钛金镀膜光泽很细腻',4]]},
- {id:'polaroid',name:'拍立得摇晃显影',tag:'03 · Analog',group:'benchmark',model:'polaroid',user:'小满',avatar:7,time:'12 分钟前',place:'京都',title:'晃动相纸等记忆慢慢显影',likes:264,replies:[]},
+ {id:'journal',name:'3D 电子手帐本',tag:'3D Journal',group:'replica',model:'journal',user:'リリ',avatar:3,time:'刚刚',place:'日光书桌',title:'电子手帐堆一堆 · 翻页与贴纸拼贴',likes:342,replies:[['阿远','翻页光影和回形针鼠尾草封皮太真实了',4]]},
+ {id:'premotio',name:'Premotio 3D 卡片动效',tag:'7 Modes · 3D',group:'replica',model:'premotio',user:'林夏',avatar:3,time:'1 分钟前',place:'Motion Lab',title:'Carousel / Rings / Trails / Gravity 七合一',likes:298,replies:[]},
+ {id:'dotforge',name:'DotForge 抖动融球',tag:'Bayer Dither',group:'replica',model:'dotforge',user:'阿远',avatar:4,time:'2 分钟前',place:'Shader Lab',title:'实时 4×4 Bayer 像素抖动着色器',likes:276,replies:[]},
+ {id:'asciimagic',name:'ASCII Magic 半调字符画',tag:'Halftone · ASCII',group:'replica',model:'asciimagic',user:'小满',avatar:7,time:'3 分钟前',place:'京都 · 秋枫',title:'秋枫五重塔与 3D 环面半调动态画',likes:264,replies:[]},
+ {id:'dialkit',name:'DialKit 叠层海报调参',tag:'Live Tuner',group:'replica',model:'dialkit',user:'林夏',avatar:3,time:'4 分钟前',place:'Studio',title:'Bloom 叠层海报实时倾角与层数调参台',likes:251,replies:[]},
+ {id:'snowfield',name:'Snowfield 3D 雪地',tag:'3D WebGL',group:'replica',model:'snowfield',user:'林夏',avatar:3,time:'6 分钟前',place:'北海道',title:'在雪地上写下今天的愿望',likes:214,replies:[['阿远','咯吱声太治愈了',4]]},
+ {id:'rainglass',name:'Rain Glass 雨雾玻璃',tag:'Shader',group:'replica',model:'rainglass',user:'小满',avatar:7,time:'8 分钟前',place:'温德米尔',title:'窗外下起了温德米尔的小雨',likes:189,replies:[['林夏','滑动擦雾的折射太真实',3]]},
+ {id:'vinyl',name:'黑胶声波唱片',tag:'01 · Audio',group:'benchmark',model:'vinyl',user:'阿远',avatar:4,time:'10 分钟前',place:'下北泽',title:'把今晚的雨声压进一张黑胶',likes:318,replies:[['林夏','拖着唱片搓盘太有趣了',3]]},
+ {id:'holo',name:'3D 光学全息卡',tag:'02 · 3D Foil',group:'benchmark',model:'holo',user:'林夏',avatar:3,time:'12 分钟前',place:'苏黎世',title:'随视线折射彩虹光谱的全息卡',likes:286,replies:[['阿远','钛金镀膜光泽很细腻',4]]},
+ {id:'polaroid',name:'拍立得摇晃显影',tag:'03 · Analog',group:'benchmark',model:'polaroid',user:'小满',avatar:7,time:'15 分钟前',place:'京都',title:'晃动相纸等记忆慢慢显影',likes:264,replies:[]},
  {id:'fluid',name:'液态墨韵流沙',tag:'04 · Fluid',group:'benchmark',model:'fluid',user:'林夏',avatar:3,time:'18 分钟前',place:'墨流工坊',title:'指尖搅动一池流动的翠玉松烟',likes:241,replies:[]},
  {id:'sundial',name:'光影建筑日晷',tag:'05 · Lighting',group:'benchmark',model:'sundial',user:'阿远',avatar:4,time:'25 分钟前',place:'直岛',title:'拖动太阳看一整天建筑光影',likes:279,replies:[]}
 ]
@@ -4689,6 +6215,11 @@ function unmountAllModels(){
  mountedModels.clear()
 }
 function mountModelInto(el,kind,fullscreen=false){
+ if(kind==='journal'&&typeof mountJournal==='function')return mountJournal(el,{fullscreen,images})
+ if(kind==='premotio'&&typeof mountPremotio==='function')return mountPremotio(el,{fullscreen,images})
+ if(kind==='dotforge'&&typeof mountDotForge==='function')return mountDotForge(el,{fullscreen})
+ if(kind==='asciimagic'&&typeof mountAsciiMagic==='function')return mountAsciiMagic(el,{fullscreen})
+ if(kind==='dialkit'&&typeof mountDialKit==='function')return mountDialKit(el,{fullscreen})
  if(kind==='snowfield'&&typeof mountSnowfield==='function')return mountSnowfield(el,{fullscreen})
  if(kind==='rainglass'&&typeof mountRainGlass==='function')return mountRainGlass(el,{fullscreen,bgSrc:typeof rainBg==='string'?rainBg:''})
  if(kind==='vinyl'&&typeof mountVinyl==='function')return mountVinyl(el,{fullscreen})
@@ -4812,7 +6343,7 @@ function render(){
  }
 
  if(tab===1){
-  const groups=[['all','全部 7'],['benchmark','标杆动态 5'],['replica','复刻模型 2']]
+  const groups=[['all','全部 12'],['replica','复刻插件 7'],['benchmark','标杆动态 5']]
   main.innerHTML=
    '<div class="subbar"><div class="filter-row">'+
    groups.map(([k,l])=>'<button type="button" class="fchip'+(pluginGroup===k?' on':'')+'" data-pgroup="'+k+'">'+l+'</button>').join('')+
