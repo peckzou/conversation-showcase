@@ -1,0 +1,318 @@
+/* =========================================================================
+   5 BENCHMARK DYNAMIC CARD MODES (Vinyl, Holo, Polaroid, Fluid, Sundial)
+   ========================================================================= */
+.dy-stage{position:relative;width:100%;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Display",system-ui,sans-serif}
+
+/* 01. Vinyl Turntable */
+.dy-vinyl{background:radial-gradient(circle at 28% 35%,#2b2723 0%,#151413 78%);color:#f3eee6;display:flex;align-items:center;justify-content:center;padding:18px 20px}
+.vn-shell{width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:18px}
+.vn-deck{position:relative;width:100%;height:100%;min-height:190px;display:flex;align-items:center;justify-content:center}
+.vn-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.vn-canvas:active{cursor:grabbing}
+.vn-hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);padding:3px 10px;border-radius:999px;background:#00000088;color:#e7e0d4;font-size:11px;white-space:nowrap;pointer-events:none;border:1px solid #ffffff1c}
+.vn-panel{display:flex;flex-direction:column;gap:12px;min-width:0;padding-right:6px}
+.vn-tag{font:650 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:#d6a979}
+.vn-meta{display:flex;flex-direction:column;gap:4px}
+.vn-title{font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vn-artist{font-size:12px;color:#b2a99c}
+.vn-spec{width:100%;height:42px;display:block;border-bottom:1px solid #ffffff1a}
+.vn-controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.vn-play,.vn-btn,.vn-rpm{min-height:34px;min-width:34px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid #ffffff22;background:#ffffff12;color:#f4efe7}
+.vn-play.on{background:#d96240;border-color:#d96240;color:#fff}
+.vn-btn{padding:0;font-size:18px;line-height:1}
+.vn-rpm.on{background:#f3eee6;color:#171615;border-color:#f3eee6}
+.dy-vinyl.dy-full .vn-shell{max-width:960px;gap:34px;padding:24px}
+.dy-vinyl.dy-full .vn-title{font-size:30px}
+
+/* 02. 3D Holographic Foil Collector Card */
+.dy-holo{background:radial-gradient(circle at 50% 44%,#1c212c 0%,#0b0d12 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 16px 14px}
+.hl-scene{perspective:1000px;display:grid;place-items:center;width:100%;flex:1;min-height:0}
+.hl-card{position:relative;width:min(220px,54%);aspect-ratio:0.72;transform-style:preserve-3d;transition:box-shadow .2s;cursor:pointer;--mx:50%;--my:50%;--ang:120deg}
+.dy-holo.dy-full .hl-card{width:min(320px,74vw,52dvh)}
+.hl-face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;overflow:hidden;border:1px solid #ffffff38;box-shadow:0 24px 52px #00000099,inset 0 1px 0 #ffffff55;color:#f5f7fb}
+.hl-front{background:linear-gradient(150deg,#1a2234,#0e131e 55%,#1b2538)}
+.hl-card[data-theme="titanium"] .hl-front{background:linear-gradient(145deg,#3b4048,#1c1f24 52%,#464c56)}
+.hl-card[data-theme="aurora"] .hl-front{background:linear-gradient(155deg,#0d252b,#0b1726 52%,#16353a)}
+.hl-pattern{position:absolute;inset:0;opacity:.34;background-image:repeating-radial-gradient(circle at 50% 48%,transparent 0,transparent 9px,rgba(255,255,255,.12) 10px,transparent 11px)}
+.hl-foil{position:absolute;inset:-20%;background:linear-gradient(var(--ang),rgba(255,112,138,.45),rgba(255,214,102,.42),rgba(86,232,184,.45),rgba(98,176,255,.48),rgba(255,134,196,.42));background-size:200% 200%;background-position:var(--mx) var(--my);mix-blend-mode:color-dodge;opacity:.72;pointer-events:none}
+.hl-card[data-theme="titanium"] .hl-foil{background:linear-gradient(var(--ang),rgba(255,255,255,.08),rgba(245,220,175,.38),rgba(195,212,232,.46),rgba(255,255,255,.08));opacity:.68}
+.hl-card[data-theme="aurora"] .hl-foil{background:linear-gradient(var(--ang),rgba(42,222,184,.48),rgba(78,196,245,.44),rgba(192,250,214,.38),rgba(32,126,184,.46));opacity:.78}
+.hl-glare{position:absolute;inset:0;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.52) 0%,rgba(255,255,255,.12) 26%,transparent 62%);mix-blend-mode:overlay;pointer-events:none}
+.hl-content,.hl-back-inner{position:relative;z-index:2;height:100%;padding:16px 16px 15px;display:flex;flex-direction:column;justify-content:space-between}
+.hl-row{display:flex;justify-content:space-between;align-items:center;font:650 9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;opacity:.86}
+.hl-emblem{flex:1;display:grid;place-items:center}
+.hl-emblem svg{width:62%;height:auto;color:#fff;filter:drop-shadow(0 0 14px rgba(255,255,255,.35))}
+.hl-foot{display:flex;flex-direction:column;gap:3px}
+.hl-title{font-size:15px;letter-spacing:.1em;font-weight:750;color:#fff}
+.hl-sub{font:500 9px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;opacity:.74}
+.hl-back{transform:rotateY(180deg);background:linear-gradient(160deg,#121720,#1c2330)}
+.hl-quote{margin:0;font:italic 13px/1.6 Georgia,"Songti SC",serif;color:#e5ebf4;text-align:center;padding:0 6px}
+.hl-barcode{height:28px;border-radius:4px;background:repeating-linear-gradient(90deg,#ffffffcc 0,#ffffffcc 2px,transparent 2px,transparent 4px,#ffffff99 4px,#ffffff99 7px,transparent 7px,transparent 10px);opacity:.78}
+.hl-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;z-index:3}
+
+/* 03. Polaroid Shake-to-Develop Card */
+.dy-polaroid{background:radial-gradient(circle at 50% 34%,#3a352f 0%,#1d1a17 82%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px 16px 14px}
+.pl-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}
+.pl-flash.go{animation:plFlash .5s ease-out}
+@keyframes plFlash{0%{opacity:.95}100%{opacity:0}}
+.pl-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.pl-print{width:min(238px,64%);background:#faf7f1;padding:11px 11px 14px;border-radius:3px;box-shadow:0 18px 42px #00000078,0 2px 6px #00000044;transition:transform .22s cubic-bezier(.22,1,.36,1);cursor:ew-resize}
+.dy-polaroid.dy-full .pl-print{width:min(340px,78vw,52dvh);padding:15px 15px 18px}
+.pl-print.eject{animation:plEject .62s cubic-bezier(.2,1,.3,1)}
+@keyframes plEject{0%{transform:translateY(-44px) scale(.92);opacity:.3}100%{transform:translateY(0) scale(1);opacity:1}}
+.pl-print.wiggle{animation:plWig .38s ease-in-out}
+@keyframes plWig{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.pl-photo-box{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#161b22}
+.pl-img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .18s linear}
+.pl-chem{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#202a38,#11141a);pointer-events:none;transition:opacity .18s linear}
+.pl-leak{position:absolute;inset:0;background:linear-gradient(128deg,rgba(255,146,72,.52) 0%,rgba(255,84,56,.18) 38%,transparent 72%);mix-blend-mode:screen;pointer-events:none}
+.pl-grain{position:absolute;inset:0;opacity:.14;background-image:radial-gradient(#ffffff44 1px,transparent 0);background-size:4px 4px;pointer-events:none}
+.pl-chin{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px}
+.pl-caption{flex:1;min-width:0;width:0;border:0;background:transparent;padding:2px 4px;border-radius:4px;color:#2c2721;font:italic 14px/1.3 Georgia,"Songti SC",serif}
+.pl-caption:focus{background:#efe9de;outline:none}
+.pl-date{font:650 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8c8478;letter-spacing:.08em;white-space:nowrap}
+.pl-meter{display:flex;align-items:center;gap:8px;width:min(280px,82%);color:#dad2c5;font-size:11px}
+.pl-bar{flex:1;height:5px;border-radius:99px;background:#ffffff22;overflow:hidden}
+.pl-bar i{display:block;height:100%;background:linear-gradient(90deg,#d88a4e,#f3d19c);transition:width .18s}
+.pl-pct{font-weight:600;white-space:nowrap}
+.pl-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;z-index:3}
+
+/* 04. Liquid Marble Fluid Canvas */
+.dy-fluid{background:#0c1614;touch-action:none}
+.fl-canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+.fl-hint{position:absolute;top:14px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:#0a1214b8;color:#ecf5f2;font-size:12px;border:1px solid #ffffff24;backdrop-filter:blur(8px);pointer-events:none;white-space:nowrap}
+.fl-controls{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;max-width:calc(100% - 20px);z-index:3}
+
+/* 05. Architectural Sundial Card */
+.dy-sundial{background:#182136;touch-action:none}
+.sd-canvas{width:100%;height:100%;display:block;cursor:ew-resize;touch-action:none}
+.sd-hud{position:absolute;top:12px;left:14px;right:54px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;pointer-events:none;z-index:3}
+.sd-time-wrap{display:inline-flex;align-items:baseline;gap:8px;padding:5px 12px;border-radius:999px;background:#0f1726a8;border:1px solid #ffffff24;backdrop-filter:blur(8px);color:#fff}
+.sd-time{font:650 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+.sd-phase{font-size:12px;opacity:.86}
+.sd-presets{display:flex;align-items:center;flex-wrap:wrap;gap:5px;pointer-events:auto}
+.sd-slider-row{position:absolute;left:18px;right:18px;bottom:12px;z-index:3;display:flex;align-items:center}
+.sd-range{width:100%;accent-color:#f6c177;cursor:pointer;height:6px;background:transparent}
+
+.model-stage.is-tall{aspect-ratio:1.25}
+@media(max-width:600px){
+  .model-stage[data-model="vinyl"]{aspect-ratio:0.88}
+  .vn-shell{grid-template-columns:1fr;grid-template-rows:minmax(160px,1fr) auto;gap:10px}
+  .dy-vinyl{padding:14px 14px 16px}
+  .vn-deck{min-height:150px}
+  .vn-panel{gap:8px;padding-right:0}
+  .vn-title{font-size:18px}
+  .vn-spec{height:28px}
+  .vn-hint{display:none}
+  .model-stage.is-tall{aspect-ratio:0.90}
+  .sd-presets{display:none}
+}
+
+/* =========================================================================
+   NAVIGATION, STYLE STUDIO BAR & 20-STYLE GALLERY
+   ========================================================================= */
+nav div{gap:18px}
+.studio-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;margin-bottom:18px;background:#ffffffd9;border:1px solid #14281912;border-radius:18px;backdrop-filter:blur(10px);box-shadow:0 4px 16px #0b241606}
+.studio-bar-label{font-size:12px;font-weight:650;color:var(--soft);white-space:nowrap;flex-shrink:0}
+.studio-chips{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px 0}
+.studio-chips::-webkit-scrollbar{display:none}
+.style-chip{min-height:30px;min-width:auto;padding:0 11px;border-radius:999px;font-size:12px;font-weight:550;color:#45524d;background:#f0f3f1;white-space:nowrap;flex-shrink:0}
+.style-chip:hover{background:#e2ebe5;color:#14382c}
+.style-chip.on{background:#146851;color:#fff}
+
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 4px 14px;flex-wrap:wrap}
+.section-head h1{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.02em}
+.section-head p{margin:3px 0 0;font-size:13px;color:var(--soft)}
+.family-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.family-tab{min-height:34px;min-width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;background:#fff;border:1px solid #14281914;color:#47544f}
+.family-tab.on{background:#146851;border-color:#146851;color:#fff}
+
+.styles-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.style-showcase-item{display:flex;flex-direction:column;gap:8px}
+.style-meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+.style-meta-info{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.style-num{font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--green);background:#e6f3eb;padding:4px 7px;border-radius:6px}
+.style-meta-info strong{font-size:15px;letter-spacing:0}
+.style-meta-info span{font-size:12px;color:var(--soft)}
+.apply-style-btn{min-height:32px;min-width:auto;padding:0 13px;border-radius:999px;font-size:12px;font-weight:600;background:#e6f3eb;color:var(--green)}
+.apply-style-btn.on{background:var(--green);color:#fff}
+
+.mode-pill-tag{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:6px;background:#e6f3eb;color:var(--green);font:650 11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;margin-left:8px;vertical-align:middle}
+.divider-banner{margin:26px 0 14px;padding:12px 16px;border-radius:16px;background:#e9efeb;color:#274238;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+
+/* =========================================================================
+   20 BENCHMARK CARD STYLES (article[data-style="..."])
+   ========================================================================= */
+
+/* Shared Dark Card Contrast Overrides */
+article[data-dark="1"]{color:#edf1f5}
+article[data-dark="1"] p{color:#b7c1cc}
+article[data-dark="1"] .meta{color:#8f9aa8}
+article[data-dark="1"] .tag{color:#7ee0b8}
+article[data-dark="1"] .follow{background:#ffffff16;color:#f1f5f9}
+article[data-dark="1"] .follow[aria-pressed="true"]{background:#ffffff0c;color:#94a3b8}
+article[data-dark="1"] .more{color:#9aa5b4}
+article[data-dark="1"] .actions button{color:#cbd5e1}
+article[data-dark="1"] .actions button:hover{color:#fff}
+article[data-dark="1"] .like[aria-pressed="true"]{color:#fb7185}
+article[data-dark="1"] .save[aria-pressed="true"]{color:#5eead4}
+article[data-dark="1"] .comments{border-top-color:#ffffff18}
+article[data-dark="1"] input{background:#ffffff12;color:#f1f5f9}
+article[data-dark="1"] input::placeholder{color:#8b95a5}
+article[data-dark="1"] .menu{background:#1b1f26;border:1px solid #ffffff1c;color:#f1f5f9}
+article[data-dark="1"] .menu button:hover{background:#ffffff14}
+
+/* 01. Minest Classic (原生留白) — default baseline */
+article[data-style="minest-classic"]{border-radius:24px;background:#fff}
+
+/* 02. Swiss Editorial Grid (瑞士网格) */
+article[data-style="swiss-grid"]{border-radius:0;border:1.5px solid #171717;background:#fbfbfa;box-shadow:none;padding:20px 22px 12px}
+article[data-style="swiss-grid"] .bar{padding-bottom:14px;border-bottom:1px solid #17171724}
+article[data-style="swiss-grid"] h2{font-size:24px;font-weight:800;letter-spacing:-.03em;margin:16px 0 8px}
+article[data-style="swiss-grid"] .gallery,article[data-style="swiss-grid"] .model-stage{border-radius:0;border:1px solid #17171726}
+article[data-style="swiss-grid"] .follow{border-radius:0;background:#171717;color:#fff}
+article[data-style="swiss-grid"] .follow[aria-pressed="true"]{background:#e6e6e3;color:#555}
+article[data-style="swiss-grid"] .actions{margin-top:12px;padding-top:10px;border-top:1px solid #17171724}
+article[data-style="swiss-grid"] .tag{color:#d13b27;font-weight:650}
+
+/* 03. Kinfolk Paper Print (杂志纸本) */
+article[data-style="kinfolk-paper"]{border-radius:6px;background:#f7f3eb;border:1px solid #dfd6c5;box-shadow:0 8px 26px #4a3b220d;padding:28px 30px 16px;color:#2c261f}
+article[data-style="kinfolk-paper"] h2{font-family:Georgia,"Songti SC","Noto Serif SC",serif;font-size:23px;font-weight:600;letter-spacing:.02em;margin:20px 0 8px}
+article[data-style="kinfolk-paper"] p{font-family:Georgia,"Songti SC",serif;color:#574d42}
+article[data-style="kinfolk-paper"] .bar{padding-bottom:14px;border-bottom:3px double #cbbda6}
+article[data-style="kinfolk-paper"] .gallery,article[data-style="kinfolk-paper"] .model-stage{border-radius:4px}
+article[data-style="kinfolk-paper"] .follow{background:#ebe3d3;color:#5d4a33}
+article[data-style="kinfolk-paper"] .tag{color:#8a6238}
+
+/* 04. Editorial Split (画报分栏) */
+article[data-style="bento-split"]{border-radius:22px;background:#fff;border:1px solid #14281914;padding:18px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-areas:"media bar" "media title" "media body" "media actions" "comments comments";column-gap:20px;align-content:start}
+article[data-style="bento-split"] .bar{grid-area:bar;align-self:start}
+article[data-style="bento-split"] h2{grid-area:title;font-size:19px;margin:12px 0 6px}
+article[data-style="bento-split"]>p{grid-area:body;font-size:14px;margin-bottom:10px}
+article[data-style="bento-split"] .gallery,article[data-style="bento-split"] .model-stage{grid-area:media;aspect-ratio:1.08;align-self:stretch}
+article[data-style="bento-split"] .actions{grid-area:actions;align-self:end;margin-top:auto}
+article[data-style="bento-split"] .comments{grid-area:comments}
+@media(max-width:640px){article[data-style="bento-split"]{display:block;padding:17px 16px 8px}article[data-style="bento-split"] .gallery,article[data-style="bento-split"] .model-stage{aspect-ratio:1.25}}
+
+/* 05. Newspaper Broadsheet (铅字日报) */
+article[data-style="newspaper-broadsheet"]{border-radius:0;background:#f4efe4;border:1px solid #c9c0ad;border-top:4px solid #1a1917;box-shadow:none;padding:22px 24px 14px;color:#1a1917}
+article[data-style="newspaper-broadsheet"]::before{content:"MINEST GAZETTE · ARCHIVE EDITION";display:block;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:#625b4d;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid #1a191744}
+article[data-style="newspaper-broadsheet"] h2{font-family:Georgia,"Songti SC",serif;font-size:24px;font-weight:750;margin:14px 0 8px}
+article[data-style="newspaper-broadsheet"] p{font-family:Georgia,"Songti SC",serif;color:#3d3830}
+article[data-style="newspaper-broadsheet"] .gallery,article[data-style="newspaper-broadsheet"] .model-stage{border-radius:2px;border:1px solid #1a191733}
+article[data-style="newspaper-broadsheet"] .follow{border-radius:2px;border:1px solid #1a1917;background:transparent;color:#1a1917}
+
+/* 06. Frosted Glass (磨砂玻璃) */
+article[data-style="frosted-glass"]{border-radius:28px;background:linear-gradient(155deg,rgba(255,255,255,.84),rgba(235,244,242,.68));backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 36px rgba(15,38,34,.09),inset 0 1px 0 rgba(255,255,255,.98)}
+article[data-style="frosted-glass"] .gallery,article[data-style="frosted-glass"] .model-stage{border-radius:20px;box-shadow:0 10px 26px rgba(15,35,32,.12)}
+article[data-style="frosted-glass"] .follow{background:rgba(20,104,81,.12);backdrop-filter:blur(8px)}
+
+/* 07. Instant Photo Frame (宝丽来相纸) */
+article[data-style="polaroid-frame"]{border-radius:6px;background:#fcfaf5;border:1px solid #e7e1d5;box-shadow:0 16px 34px rgba(34,26,14,.11),0 2px 5px rgba(34,26,14,.06);padding:20px 20px 28px}
+article[data-style="polaroid-frame"] .gallery,article[data-style="polaroid-frame"] .model-stage{border-radius:2px;border:8px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.11)}
+article[data-style="polaroid-frame"] h2{font-family:Georgia,"Songti SC",serif;font-style:italic;font-size:20px;margin-top:16px}
+article[data-style="polaroid-frame"] .actions{margin-top:10px;border-top:1px dashed #d8d0c0;padding-top:10px}
+
+/* 08. Ceramic Neumorph (釉面陶瓷) */
+article[data-style="ceramic-neumorph"]{border-radius:30px;background:#eef0ed;border:1px solid #ffffffc4;box-shadow:12px 12px 28px #cfd6d1,-10px -10px 24px #ffffff;padding:24px 26px 14px}
+article[data-style="ceramic-neumorph"] .follow{background:#eef0ed;box-shadow:4px 4px 10px #cfd6d1,-4px -4px 10px #ffffff;color:var(--green)}
+article[data-style="ceramic-neumorph"] .gallery,article[data-style="ceramic-neumorph"] .model-stage{border-radius:20px;box-shadow:inset 2px 2px 6px rgba(0,0,0,.08),0 2px 8px #ffffff}
+article[data-style="ceramic-neumorph"] input{background:#e7eae6;box-shadow:inset 3px 3px 6px #cdd4cf,inset -3px -3px 6px #ffffff}
+
+/* 09. Linen Field Notebook (手帐活页) */
+article[data-style="linen-notebook"]{border-radius:12px;background:#fdfbf4;background-image:radial-gradient(#c6bea9 1px,transparent 1px);background-size:18px 18px;border:1px solid #ded5c0;border-left:5px solid #c95f49;box-shadow:0 8px 24px #3c2e160d;padding:22px 24px 14px 26px}
+article[data-style="linen-notebook"] .gallery,article[data-style="linen-notebook"] .model-stage{border-radius:8px;box-shadow:0 6px 18px #30241214}
+article[data-style="linen-notebook"] .follow{background:#f5e4de;color:#a84632}
+article[data-style="linen-notebook"] .tag{color:#b34c37}
+
+/* 10. Brushed Anodized Aluminum (阳极铝艺 — Dieter Rams) */
+article[data-style="brushed-aluminum"]{border-radius:16px;background:linear-gradient(168deg,#eaedf0 0%,#dce1e6 55%,#d2d7dd 100%);border:1px solid #b8c0c8;box-shadow:0 10px 26px rgba(24,32,42,.10),inset 0 1px 0 #ffffffd8,inset 0 -1px 0 #9aa4af55;color:#1e2329}
+article[data-style="brushed-aluminum"]::before{content:"";position:absolute;top:16px;left:16px;width:7px;height:7px;border-radius:50%;background:#e24e2b;box-shadow:0 0 0 2px #ffffff88}
+article[data-style="brushed-aluminum"] .bar{padding-left:14px}
+article[data-style="brushed-aluminum"] .follow{background:#1e2329;color:#f4f6f8;border-radius:6px;font:650 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+article[data-style="brushed-aluminum"] .follow[aria-pressed="true"]{background:#c6cdd5;color:#4a535e}
+article[data-style="brushed-aluminum"] .gallery,article[data-style="brushed-aluminum"] .model-stage{border-radius:10px;border:1px solid #96a0ab}
+article[data-style="brushed-aluminum"] .tag{color:#c94322}
+
+/* 11. Obsidian Gallery (暗夜美术馆) */
+article[data-style="obsidian-gallery"]{border-radius:20px;background:#121316;border:1px solid #ffffff16;box-shadow:0 20px 48px rgba(0,0,0,.28);padding:24px 26px 14px}
+article[data-style="obsidian-gallery"] h2{font-weight:600;letter-spacing:.01em}
+article[data-style="obsidian-gallery"] .gallery,article[data-style="obsidian-gallery"] .model-stage{border-radius:12px;border:1px solid #ffffff12}
+
+/* 12. Cinema 35mm Letterbox (宽银幕胶片) */
+article[data-style="cinema-letterbox"]{border-radius:10px;background:#0a0b0d;border:1px solid #2a2822;box-shadow:0 18px 44px rgba(0,0,0,.35);padding:18px 22px 14px}
+article[data-style="cinema-letterbox"]::before{content:"35MM · KODAK 500T · FRAME 24A";display:block;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:#d6a146;margin-bottom:14px}
+article[data-style="cinema-letterbox"] h2{font-family:Georgia,"Songti SC",serif;color:#f8f3e6;letter-spacing:.04em}
+article[data-style="cinema-letterbox"] .tag{color:#e2b35a}
+article[data-style="cinema-letterbox"] .gallery,article[data-style="cinema-letterbox"] .model-stage{border-radius:3px;border-top:8px solid #000;border-bottom:8px solid #000}
+
+/* 13. E-Ink Monochrome Reader (墨水屏阅读) */
+article[data-style="eink-monochrome"]{border-radius:4px;background:#ecebe3;border:2px solid #181818;box-shadow:none;color:#141414;padding:22px 24px 12px}
+article[data-style="eink-monochrome"] p,article[data-style="eink-monochrome"] .meta,article[data-style="eink-monochrome"] .tag{color:#2c2c2a}
+article[data-style="eink-monochrome"] .follow{border-radius:3px;border:1.5px solid #181818;background:#fff;color:#181818}
+article[data-style="eink-monochrome"] .follow[aria-pressed="true"]{background:#181818;color:#ecebe3}
+article[data-style="eink-monochrome"] .gallery img{filter:grayscale(85%) contrast(1.08);transition:filter .35s}
+article[data-style="eink-monochrome"] .gallery:hover img{filter:none}
+article[data-style="eink-monochrome"] .gallery,article[data-style="eink-monochrome"] .model-stage{border-radius:2px;border:1.5px solid #181818}
+
+/* 14. Midnight Architectural Blueprint (建筑蓝图) */
+article[data-style="midnight-blueprint"]{border-radius:4px;background:#0e233b;background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:24px 24px;border:1.5px solid #74b0f088;box-shadow:0 16px 36px rgba(6,16,32,.28);padding:22px 24px 14px}
+article[data-style="midnight-blueprint"]::before{content:"+ DWG // SCALE 1:100 · NORTH";display:block;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:#8cc4ff;margin-bottom:12px}
+article[data-style="midnight-blueprint"] .gallery,article[data-style="midnight-blueprint"] .model-stage{border-radius:2px;border:1px solid #8cc4ff66}
+article[data-style="midnight-blueprint"] .tag{color:#8cc4ff}
+article[data-style="midnight-blueprint"] .follow{border-radius:2px;border:1px solid #8cc4ff88;background:#163557;color:#d9ecff}
+
+/* 15. Vinyl Record Sleeve (黑胶封套) */
+article[data-style="vinyl-sleeve"]{border-radius:8px;background:#1b1917;border:1px solid #38332d;border-top:8px solid #c95c3f;box-shadow:0 18px 42px rgba(0,0,0,.28);padding:20px 24px 14px}
+article[data-style="vinyl-sleeve"]::before{content:"STEREO LP · 33⅓ RPM · OBI STRIP";display:block;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:#e5a98a;margin-bottom:12px}
+article[data-style="vinyl-sleeve"] h2{font-size:22px;letter-spacing:-.01em;color:#f7f1e6}
+article[data-style="vinyl-sleeve"] .gallery,article[data-style="vinyl-sleeve"] .model-stage{border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+article[data-style="vinyl-sleeve"] .tag{color:#e68a63}
+
+/* 16. Neo-Brutalism (新粗野主义) */
+article[data-style="neo-brutal"]{border-radius:12px;background:#fff8db;border:2.5px solid #141414;box-shadow:7px 7px 0 #141414;color:#141414;padding:22px 24px 14px}
+article[data-style="neo-brutal"] p{color:#2d2a20}
+article[data-style="neo-brutal"] .follow{border:2px solid #141414;border-radius:8px;background:#74e3b0;color:#141414;box-shadow:3px 3px 0 #141414}
+article[data-style="neo-brutal"] .follow[aria-pressed="true"]{background:#e6e2cf}
+article[data-style="neo-brutal"] .gallery,article[data-style="neo-brutal"] .model-stage{border-radius:8px;border:2.5px solid #141414;box-shadow:4px 4px 0 #141414}
+article[data-style="neo-brutal"] .tag{background:#141414;color:#fff8db;padding:1px 7px;border-radius:4px;font-size:13px}
+
+/* 17. Classic Mac OS Window (复古系统窗) */
+article[data-style="classic-mac-os"]{border-radius:2px;background:#f3f3f1;border:2px solid #111;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #a3a3a3,5px 5px 0 #11111138;padding:0 22px 14px;overflow:hidden}
+article[data-style="classic-mac-os"]::before{content:"■   Minest_Feed.card";display:block;margin:0 -22px 16px;padding:7px 12px;border-bottom:2px solid #111;background:repeating-linear-gradient(to bottom,#e5e5e3 0,#e5e5e3 1px,#11111126 1px,#11111126 2px,#f3f3f1 2px,#f3f3f1 4px);font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#111}
+article[data-style="classic-mac-os"] .follow{border-radius:4px;border:2px solid #111;background:#fff;color:#111;box-shadow:2px 2px 0 #111}
+article[data-style="classic-mac-os"] .gallery,article[data-style="classic-mac-os"] .model-stage{border-radius:0;border:2px solid #111}
+
+/* 18. Full-Bleed Poster (满幅海报) */
+article[data-style="full-bleed-poster"]{border-radius:26px;background:#161918;border:1px solid #ffffff1c;padding:0 0 10px;overflow:hidden;box-shadow:0 20px 44px rgba(10,18,16,.24)}
+article[data-style="full-bleed-poster"] .bar{padding:18px 22px 8px}
+article[data-style="full-bleed-poster"] h2{padding:0 22px;margin:8px 0 6px;font-size:23px;letter-spacing:-.01em}
+article[data-style="full-bleed-poster"]>p{padding:0 22px;margin-bottom:14px}
+article[data-style="full-bleed-poster"] .gallery,article[data-style="full-bleed-poster"] .model-stage{border-radius:0}
+article[data-style="full-bleed-poster"] .actions{padding:10px 22px 4px}
+article[data-style="full-bleed-poster"] .comments{padding:12px 22px}
+
+/* 19. Terminal Dev Log (终端日志) */
+article[data-style="terminal-log"]{border-radius:10px;background:#0c1311;border:1px solid #225444;box-shadow:0 16px 36px rgba(2,12,9,.34);padding:20px 22px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+article[data-style="terminal-log"]::before{content:"$ minest-stream --live --status=ok";display:block;font-size:11px;color:#34d399;margin-bottom:12px;padding-bottom:8px;border-bottom:1px dashed #225444}
+article[data-style="terminal-log"] h2{font-size:19px;color:#d1fae5}
+article[data-style="terminal-log"] .follow{border-radius:4px;border:1px solid #34d39988;background:#0f2a22;color:#6ee7b7}
+article[data-style="terminal-log"] .gallery,article[data-style="terminal-log"] .model-stage{border-radius:6px;border:1px solid #265f4d}
+article[data-style="terminal-log"] .tag{color:#34d399}
+
+/* 20. Botanical Herbarium Specimen (植物标本笺) */
+article[data-style="botanical-herbarium"]{border-radius:8px;background:#f7f4eb;border:1px solid #c7cfc0;outline:1px solid #3b594744;outline-offset:-8px;box-shadow:0 10px 28px rgba(34,54,42,.08);padding:28px 30px 18px;color:#223328}
+article[data-style="botanical-herbarium"]::before{content:"HERBARIUM SPECIMEN · PLATE 20";display:block;text-align:center;font:650 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;color:#4f6b59;margin-bottom:14px}
+article[data-style="botanical-herbarium"] h2{font-family:Georgia,"Songti SC",serif;font-size:22px;color:#1d3326}
+article[data-style="botanical-herbarium"] .gallery,article[data-style="botanical-herbarium"] .model-stage{border-radius:4px;border:1px solid #3b594744}
+article[data-style="botanical-herbarium"] .follow{background:#e3ece4;color:#2e523d;border:1px solid #3b594733}
+article[data-style="botanical-herbarium"] .tag{color:#2f6847;font-style:italic}
+
+@media(max-width:600px){
+  nav div{gap:8px}
+  nav button{font-size:13px;padding:0 3px}
+  .studio-bar{padding:8px 10px;border-radius:0;border-left:0;border-right:0;margin-bottom:10px}
+  .section-head,.family-tabs,.style-meta-row,.divider-banner{padding-left:14px;padding-right:14px}
+  article[data-style="classic-mac-os"]::before{margin:0 -16px 14px}
+  article[data-style="botanical-herbarium"]{padding:24px 20px 14px;outline-offset:-6px}
+}
