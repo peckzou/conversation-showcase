@@ -1,9 +1,10 @@
-const { chromium } = require("playwright");
+const { chromium } = require(process.env.PLAYWRIGHT_CORE || "playwright");
 (async () => {
-  let b = await chromium.launch({
-    executablePath: "/usr/bin/chromium",
-    args: ["--no-sandbox", "--enable-unsafe-swiftshader"],
-  });
+  let b = await chromium.launch(
+    process.env.CHROME_CHANNEL
+      ? { channel: process.env.CHROME_CHANNEL, args: ["--enable-gpu"] }
+      : { executablePath: "/usr/bin/chromium", args: ["--no-sandbox", "--enable-unsafe-swiftshader"] },
+  );
   try {
     let p = await b.newPage({ viewport: { width: 1280, height: 720 } });
     p.on("pageerror", (e) => console.error(e));
@@ -22,6 +23,18 @@ const { chromium } = require("playwright");
         a,
         await p.evaluate((a) => {
           document.body.classList.add("clean");
+          // suite shots: s9, s9-1 (viewpoint), s9-1b (bath bomb), s9n (dusk)
+          const q = /^s(\d+)(?:-(\d))?(b)?(n)?$/.exec(a);
+          if (q) {
+            debug.load(+q[1]);
+            if (!!q[4] !== (document.querySelector("#day").textContent === "日光")) document.querySelector("#day").click();
+            if (q[3]) debug.perform("bomb1");
+            debug.settle(80);
+            debug.look(+(q[2] ?? 0));
+            document.querySelector("#note").hidden = true;
+            debug.render(500);
+            return debug.render(900);
+          }
           let n = ["model","jet","detail"].includes(a) ? a : a.replace(/[nod]/g, "");
           return preview(
             a === "mobile" ? 0 : isNaN(+n) ? n : +n,

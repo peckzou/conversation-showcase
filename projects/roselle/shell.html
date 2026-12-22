@@ -257,7 +257,16 @@
         height: 18px;
       }
     }
-  body.cosmetics #caption{color:#fffaf5;text-shadow:0 1px 8px #40394a}body.display #day{display:none}body.display #caption{font-family:"Noto Serif CJK SC",serif}body.display footer .bar{background:#fffdf8dc} @media(max-width:530px){#extra button{padding:6px 8px;font-size:11px}#swatches button{width:17px;height:17px}} @media(min-width:701px) and (max-width:1030px){body.display #caption{top:12%}}</style>
+  body.display #caption{text-shadow:0 0 10px #fffaf5,0 0 3px #fffaf5}body.display #day{display:none}body.display #caption{font-family:"Noto Serif CJK SC",serif}body.display footer .bar{background:#fffdf8dc} @media(max-width:530px){#extra button{padding:6px 8px;font-size:11px}#swatches button{width:17px;height:17px}} @media(min-width:701px) and (max-width:1030px){body.display #caption{top:12%}}
+#rooms,#extra{max-width:94vw;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}#rooms::-webkit-scrollbar,#extra::-webkit-scrollbar{display:none}#rooms button{padding:7px 13px;font-size:12px}
+#rooms .on,#extra .on{background:#c98f94!important;color:#fff!important}
+#acts{position:fixed;right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-58%);flex-direction:column;gap:6px;padding:7px;border-radius:30px;font-size:12px}
+#acts button{font-size:12px;padding:9px 11px}#acts .on{background:#7fb8c4!important}#acts i{font-style:normal;font-size:11px;opacity:.65;margin-top:3px}
+#acts .bomb{width:30px;height:30px;padding:0;border:2px solid #fff;box-shadow:inset -3px -4px 7px #0002,0 1px 4px #0002}#acts .bomb.picked{outline:2px solid #a07c86;outline-offset:1px}
+body.clean #acts{display:none!important}
+@media(max-width:700px){#acts{right:8px;gap:7px;padding:5px}#acts button{padding:9px 8px}#rooms button{padding:8px 11px}}
+@media(max-height:490px){#rooms{display:none!important}#acts{gap:2px;padding:4px}#acts .bomb{width:22px;height:22px}#acts i{display:none}}
+</style>
   <body>
     <header>
       <div id="brand">Roselle <span>湖畔庄园</span></div>
@@ -268,9 +277,11 @@
     </header>
     <div id="caption" hidden></div>
     <div id="note"></div>
+    <div id="acts" class="bar" hidden></div>
     <footer>
       <div class="bar" id="swatches" hidden></div>
       <div id="extra" class="bar" hidden></div>
+      <div id="rooms" class="bar" hidden></div>
       <div class="bar">
         <button id="play">▷</button><button id="prev">‹</button
         ><button id="title"></button><button id="next">›</button
