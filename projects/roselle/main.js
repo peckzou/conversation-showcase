@@ -15,6 +15,7 @@ import {
   jewelNames,
   gems,
 } from "./atelier";
+import { createStage, freshBath, goodNames, treasureNames, angles, bounds, bombs } from "./suite";
 const $ = (s) => document.querySelector(s),
   V = (...a) => new T.Vector3(...a);
 const web = new T.WebGLRenderer({
@@ -61,7 +62,53 @@ let id = 0,
   dye = "",
   auto = false,
   resetAt = 0;
-const names = (p) => (p === "J" ? jewelNames : beautyNames);
+const names = (p) => ({ J: jewelNames, C: beautyNames, B: goodNames, K: treasureNames })[p];
+const HOME = { J: 15, C: 10, B: 9, K: 17 };
+const inSuite = () => id === 9 || id === 17;
+const smallSuite = () => typeof id === "string" && "BK".includes(id[0]);
+let stage = null, spot = 0, fly = null, backdrop = false;
+const rooms = {}, bath = freshBath();
+// A cream room with tall windows: the reflection map for the private suite.
+function salonLight() {
+  const s = new T.Scene(), lamp = (w, h, x, y, z, c, k) => {
+    const o = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide }));
+    o.position.set(x, y, z); o.lookAt(0, 0, 0); s.add(o);
+  };
+  s.add(new T.Mesh(new T.BoxGeometry(20, 12, 20), new T.MeshBasicMaterial({ color: 0xb8aea9, side: T.BackSide })));
+  lamp(20, 20, 0, 5.9, 0, 0xfff4ea, 0.95); lamp(20, 20, 0, -5.9, 0, 0xc8bab2, 0.62);
+  for (const x of [-6.5, 0, 6.5]) lamp(2.6, 8, x, 1, -9.6, 0xeaf5ff, 5.2);
+  lamp(2.4, 8, -9.6, 1, 3, 0xfff6ec, 4.2); lamp(1.2, 7, 9.6, 1, 4, 0xffe6d2, 3.4);
+  lamp(5, 1.2, 1, 4.5, 9.5, 0xfff2e6, 4.4);
+  for (const x of [-4.4, 4.4]) lamp(1.3, 9, x, 0, 9.6, 0x4a3c42, 1);
+  return env.fromScene(s, 0.02).texture;
+}
+const suiteEnv = salonLight(), roomEnv = scene.environment;
+// Whatever was on screen becomes the far background of a close-up.
+function capture() {
+  finishView();
+  let src = canvas, w = 256;
+  for (; w >= 64; w /= 2) {
+    const c = document.createElement("canvas");
+    c.width = c.height = w;
+    const g = c.getContext("2d");
+    g.imageSmoothingQuality = "high";
+    g.drawImage(src, 0, 0, w, w);
+    src = c;
+  }
+  for (w = 64; w <= 512; w *= 2) {
+    const c = document.createElement("canvas");
+    c.width = c.height = w;
+    const g = c.getContext("2d");
+    g.imageSmoothingQuality = "high";
+    const e = (w / src.width) * 1.25;
+    for (const [a, b, o] of [[0, 0, 1], [-0.5, -0.5, 0.5], [0.5, 0.5, 0.33], [0.5, -0.5, 0.25], [-0.5, 0.5, 0.2]]) {
+      g.globalAlpha = o;
+      g.drawImage(src, a * e, b * e, w, w);
+    }
+    src = c;
+  }
+  backdrop = src;
+}
 const lights = [];
 function lighting() {
   for (let l of lights) scene.remove(l);
@@ -78,7 +125,22 @@ function lighting() {
           : studies.silk;
   atmosphere(ctx, exterior?{...study,sky:dim?["#ae8abb","#d298bc","#ecc0c1","#aa95b2"]:["#b1d2ef","#d3e6f4","#fffaf4","#b7d9ee"]}:study, inspect ? id : false);
   if(shot==="model"){ctx.fillStyle="#fffefd";ctx.fillRect(0,0,1024,1024)}
+  if (inspect && backdrop) {
+    ctx.drawImage(backdrop, 0, 0, 1024, 1024);
+    ctx.save();
+    ctx.globalCompositeOperation = "soft-light";
+    ctx.drawImage(backdrop, 0, 0, 1024, 1024);
+    ctx.globalCompositeOperation = "screen";
+    ctx.globalAlpha = night ? 0.12 : 0.42;
+    ctx.drawImage(backdrop, 0, 0, 1024, 1024);
+    ctx.restore();
+    const q = ctx.createRadialGradient(512, 540, 60, 512, 540, 720);
+    q.addColorStop(0, "#fffaf42a"); q.addColorStop(1, "#6b515a1c");
+    ctx.fillStyle = q;
+    ctx.fillRect(0, 0, 1024, 1024);
+  }
   bg.needsUpdate = true;
+  scene.environment = inSuite() || smallSuite() ? suiteEnv : roomEnv;
   scene.fog = exterior&&shot!=="model"
     ? new T.FogExp2(dim ? 0x967aaa : 0xe8f0fd, 0.0096)
     : null;
@@ -108,6 +170,35 @@ function lighting() {
     scene.add(l);
     lights.push(l);
   };
+  if (inSuite()) {
+    // low sun through the sea window, lamps in the crystal
+    scene.environmentIntensity = dim ? 0.38 : 0.5;
+    fill.intensity = dim ? 0.75 : 1.3;
+    fill.color.set(dim ? 0xc9b4dc : 0xfaf8ff);
+    fill.groundColor.set(dim ? 0x8d6f7c : 0xd8c2b4);
+    sun.color.set(dim ? 0xffa98c : 0xfff4e6);
+    sun.intensity = dim ? 1.5 : 3.1;
+    if (id === 9) sun.position.set(-3.4, 7.6, -11), sun.target.position.set(0.6, 0, 0.2);
+    else sun.position.set(-11.5, 7.2, -3), sun.target.position.set(0.4, 0, 0.3);
+    Object.assign(sun.shadow.camera, { left: -6.5, right: 6.5, top: 6.5, bottom: -6.5, near: 0.5, far: 30 });
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.normalBias = 0.022;
+    light(0.3, 2.6, 0, dim ? 8 : 3.4, dim ? 0xffdcc0 : 0xffecd8);
+    if (id === 9) { light(3.3, 2.15, -0.15, dim ? 3.6 : 1.2, 0xffe2c4); light(-0.9, 2.3, 2.6, dim ? 5 : 2, 0xfff5ec); }
+    else { light(-0.35, 2.2, -2.3, dim ? 3.6 : 1.3, 0xffe6d0); light(2.9, 2.2, 0.2, dim ? 6 : 2, 0xffeedd); }
+    return;
+  }
+  if (smallSuite()) {
+    scene.environmentIntensity = dim ? 0.62 : 0.74;
+    fill.intensity = 0.75;
+    fill.color.set(0xfffaf4);
+    fill.groundColor.set(0xd9b9b0);
+    sun.color.set(0xfffaf2);
+    sun.intensity = 1.6;
+    sun.position.set(-6, 9, 8);
+    sun.target.position.set(0, 0, 0);
+    return;
+  }
   if (id === 15) {
     for (let s of [-1, 1]) {
       light(2.834 * s, 0.85, -0.134, 1.63, 0xff9a42);
@@ -127,7 +218,7 @@ function lighting() {
     for (let x of [-6, 0, 6]) light(x, 5.74, 1.83, 3);
   }
 }
-let mirror,
+let mirror, glasses = [], beat = 0,
   tick = { value: 0 };
 function reflections() {
   if (mirror) {
@@ -135,6 +226,30 @@ function reflections() {
     mirror.geometry.dispose();
     mirror.dispose();
     mirror = null;
+  }
+  for (const o of glasses) { scene.remove(o); o.geometry.dispose(); o.dispose(); }
+  glasses = [];
+  if (inSuite() && stage) {
+    for (const q of stage.mirrors) {
+      const o = new Reflector(new T.ShapeGeometry(q.shapes.map((p) => new T.Shape(p.map((v) => new T.Vector2(...v))))), {
+        textureWidth: innerWidth < 700 ? 640 : 1024, textureHeight: innerWidth < 700 ? 640 : 1024, multisample: 2, clipBias: 0.0004, color: 0x86827f,
+      });
+      o.position.set(...q.at);
+      o.rotation.y = q.ry;
+      o.raycast = () => {};
+      const draw = o.onBeforeRender;
+      let seen = -9;
+      // moving water keeps the frame alive; the glass itself refreshes when the
+      // camera moves and a few times a second otherwise
+      o.onBeforeRender = function (...a) {
+        if (beat - seen < (still ? 10 : 2)) return;
+        seen = beat;
+        draw.apply(this, a);
+      };
+      scene.add(o);
+      glasses.push(o);
+    }
+    return;
   }
   if (shot==="model" || inspect || (id >= 4 && id !== 10)) return;
   const water = id < 4;
@@ -184,11 +299,16 @@ function reflections() {
   }
   scene.add(mirror);
 }
-let dirty = true;
+let dirty = true, still = false, slow = 16, quality = 1, rest = 0;
 control.addEventListener("change", () => (dirty = true));
 function rebuild() {
   dirty = true;
   if (model) {
+    if (stage) {
+      model.remove(stage.group);
+      if (typeof stage.id === "string") stage.dispose();
+      stage = null;
+    }
     model.traverse((m) => {
       if (m.isMesh) {
         m.material.dispose();
@@ -250,7 +370,8 @@ function rebuild() {
       ].includes(shape)
     )
       m.side = T.DoubleSide;
-    let obj = new T.InstancedMesh(geo[shape], m, list.length);
+    // room-scale stones do not need close-up tessellation
+    let obj = new T.InstancedMesh(id === 17 && shape === "cabochon" ? geo.egg : geo[shape], m, list.length);
     if (["sprig", "myrtle", "hortensia"].includes(shape)) {
       m.onBeforeCompile = (shader) => {
         shader.uniforms.wind = tick;
@@ -348,6 +469,15 @@ function rebuild() {
     obj.receiveShadow = true;
     model.add(obj);
   }
+  if (inSuite()) {
+    const key = id + (night ? "n" : "d");
+    stage = rooms[key] ??= createStage(id, night, bath);
+  } else if (smallSuite()) stage = createStage(id, night, bath);
+  if (stage) {
+    stage.onChange = panel;
+    model.add(stage.group);
+    stage.move?.(open, tick.value, model);
+  }
   web.shadowMap.needsUpdate = true;
 }
 let detail = false;
@@ -371,18 +501,33 @@ function view() {
       ]
     : detail
       ? [[0.64, 2.84, 2.85], [0, 2.62, -0.931], 33]
-      : views[id];
+      : inSuite() ? angles[id][spot].slice(1) : views[id];
   if(shot==="model"){eye=[8,28,46];focus=[0,2.6,9];fov=53}
   if(shot==="jet"){eye=[5.55,5.82,19.84];focus=[0,1.829,12.31];fov=49}
   if (inspect) {
-    const box = new T.Box3().setFromObject(model),
-      size = box.getSize(V()),
+    const box = new T.Box3().setFromObject(model);
+    if (stage?.canOpen) {
+      stage.move(1, 0, model);
+      model.updateMatrixWorld(true);
+      box.union(new T.Box3().setFromObject(model));
+      stage.move(open, tick.value, model);
+      box.min.lerp(new T.Box3().setFromObject(model).min, 0.35);
+    }
+    const
+ size = box.getSize(V()),
       center = box.getCenter(V());
     focus = center.toArray();
     if (id[0] === "C" && [3, 4, 5, 7, 11].includes(+id.slice(1)))
       focus[1] += [3, 7, 11].includes(+id.slice(1)) ? 0.79 : 0.502;
     else focus[1] -= 0.038 * size.y;
     let dir = V(...eye).normalize();
+    if (stage) {
+      const s = stage.view, L = Math.max(size.x / Math.min(1, cam.aspect * 0.8), size.y, size.z * 0.8);
+      focus = center.toArray();
+      focus[1] -= L * (cam.aspect > 1 ? 0.085 : 0.03);
+      eye = center.clone().addScaledVector(V(...s.dir).normalize(), L * s.k * (cam.aspect > 1 ? 1.06 : 0.95)).toArray();
+      fov = 36;
+    } else
     eye = V(...focus)
       .addScaledVector(
         dir,
@@ -397,7 +542,11 @@ function view() {
       )
       .toArray();
   }
-  cam.fov = Math.min(
+  if (inSuite()) {
+    // hold the horizontal field on tall screens without a fisheye
+    cam.fov = Math.min(84, Math.max(fov, (360 / Math.PI) * Math.atan(Math.tan((fov * Math.PI) / 360) * Math.max(1, 1.02 / cam.aspect))));
+  } else if (stage) cam.fov = fov;
+  else cam.fov = Math.min(
     99,
     (2 *
       Math.atan(
@@ -429,15 +578,17 @@ function view() {
       .sub(control.target)
       .multiplyScalar(Math.max(1, 0.66 / Math.max(0.32, cam.aspect)))
       .add(control.target);
-  control.maxDistance = inspect ? 16 : 100;
-  control.minDistance = inspect ? 0.41 : 0.38;
+  control.maxDistance = inspect ? 16 : inSuite() ? 6.4 : 100;
+  control.minDistance = inspect ? 0.41 : inSuite() ? 0.3 : 0.38;
   control.maxPolarAngle = inspect ? Math.PI : Math.PI * 0.512;
   control.update();
   cam.updateProjectionMatrix();
   cam.updateMatrixWorld();
 }
+const ratio = () => Math.min(devicePixelRatio, 1.65, 1900 / innerWidth);
 function resize() {
-  web.setPixelRatio(Math.min(devicePixelRatio, 1.65, 1900 / innerWidth));
+  web.setPixelRatio(ratio());
+  quality = 1;
   web.setSize(innerWidth, innerHeight);
   cam.aspect = innerWidth / innerHeight;
   view();
@@ -466,6 +617,14 @@ let tour = false,
     5,
     6,
     8,
+    9,
+    "B4",
+    "B1",
+    17,
+    "K0",
+    "K7",
+    "K12",
+    "K14",
     "C0",
     "C4",
     "C7",
@@ -477,7 +636,6 @@ let tour = false,
     "J19",
     14,
     "J27",
-    9,
     7,
   ];
 function stop() {
@@ -488,11 +646,23 @@ function stop() {
   canvas.style.opacity = 1;
 }
 function load(n, guided = false,angle="") {
-  shot=angle;
   if (!guided) stop();
+  if (typeof n === "string") {
+    if (!inspect && model) capture();
+    else if (!backdrop || id[0] !== n[0]) {
+      const keep = tour;
+      load(HOME[n[0]], true);
+      capture();
+      tour = keep;
+    }
+  }
+  shot=angle;
+  fly = null;
+  if (n !== id && !(inspect && n === parent)) spot = 0;
   elapsed = 0;
 
   if (!inspect) parent = id;
+  if (typeof n === "string" && "BK".includes(n[0]) && ![9, 17].includes(parent)) parent = HOME[n[0]];
   detail = false;
   id = n;
   if (!window.freeze) night = preferredTime ?? false;
@@ -505,7 +675,7 @@ function load(n, guided = false,angle="") {
   lighting();
   resize();
   viewOrigin.copy(cam.position).sub(control.target);
-  $("#title").textContent = inspect ? "返回陈列" : titles[id] + " ⌄";
+  $("#title").textContent = inspect ? (stage ? "返回" + titles[parent] : "返回陈列") : titles[id] + " ⌄";
   $("#caption").hidden = !inspect;
   $("#caption").innerHTML = inspect
     ? "<small>" +
@@ -513,7 +683,7 @@ function load(n, guided = false,angle="") {
         ? +id.slice(1) < 2
           ? "DIADÈME"
           : "JOAILLERIE"
-        : "PARFUM & BEAUTÉ") +
+        : { C: "PARFUM & BEAUTÉ", B: "SALLE DE BAIN", K: "GARDE-ROBE" }[id[0]]) +
       "　" +
       String(+id.slice(1) + 1).padStart(2, "0") +
       "</small>" +
@@ -524,11 +694,25 @@ function load(n, guided = false,angle="") {
   $("#swatches").hidden = !inspect || id[0] !== "J";
   const bar = $("#extra");
   bar.replaceChildren();
-  bar.hidden = !inspect && id>=4&&id<10;
+  bar.hidden = !inspect && id>=4&&id<9;
+  const tabs = $("#rooms");
+  tabs.replaceChildren();
+  tabs.hidden = inspect || !(id >= 4 && id <= 10 || id === 17);
+  if (!tabs.hidden)
+    for (const [t, n] of [["庭院", 1], ["长阶", 4], ["客厅", 5], ["晚宴", 6], ["琴房", 7], ["卧房", 8], ["浴室", 9], ["衣帽间", 17], ["梳妆", 10], ["书阁", 15]]) {
+      const b = button(t, () => load(n), tabs);
+      b.classList.toggle("on", n === id);
+      if (n === id) requestAnimationFrame(() => (tabs.scrollLeft = b.offsetLeft - tabs.clientWidth / 2 + b.offsetWidth / 2));
+    }
+  panel();
   if(!inspect&&id<4){
    for(let [label,n,a] of [["湖畔",0,""],["花庭",1,""],["喷泉",1,"jet"],["鸟瞰",1,"model"],["书阁",15,""]])button(label,()=>load(n,false,a),bar).classList.toggle("on",id===n&&shot===a)
   }
-  if (inspect) {
+  if (inspect && stage) {
+    if (stage.canOpen) button("开合", () => (aim = aim ? 0 : 1), bar);
+    button(id[0] === "B" ? "看首饰" : "看洗护", () => load(id[0] === "B" ? "K0" : "B0"), bar);
+  } else if (inSuite()) {
+  } else if (inspect) {
     button("藏书阁", () => load(15), bar);
     button("梳妆台", () => load(10), bar);
     if (id[0] === "C" && id !== "C9")
@@ -553,20 +737,76 @@ function load(n, guided = false,angle="") {
       button(t, () => load(j + 10), bar).classList.toggle("on", id === j + 10),
     );
   }
-  $("#note").hidden = inspect || id >= 10;
+  $("#note").hidden = (inspect && !stage) || id >= 10;
   $("#note").textContent = "拖动环看 · 双指缩放 · 点目录切换场景";
-  if (!inspect && id >= 10) {
+  if (stage) {
+    $("#note").hidden = false;
+    $("#note").textContent = inspect
+      ? (stage.canOpen ? "轻点打开 · " : "") + "拖动旋转 · 双指缩放"
+      : id === 9 ? "点花洒、龙头、浴球和瓶罐试试" : "点首饰、鞋包近看 · 点拱门去浴室";
+    $("#note").style.bottom = inspect ? "134px" : "176px";
+  } else if (!inspect && id >= 10) {
     $("#note").hidden = false;
     $("#note").textContent = "点选物件，旋转细看";
     $("#note").style.bottom = "134px";
     if (id === 15) $("#note").textContent = "轻触皇冠或蝴蝶吊坠，近看镶嵌细节";
     if (id === 16) $("#note").textContent = "拖动环看 · 双指缩放";
-  } else $("#note").style.bottom = id<4?"136px":"93px";
+  } else $("#note").style.bottom = id<10&&id>=0?"136px":"93px";
   clearTimeout(resetAt);
   resetAt = setTimeout(() => ($("#note").hidden = true), 4300);
   $("dialog").close();
 }
+// Ease between viewpoints of one room.
+function look(n) {
+  if (!inSuite()) return;
+  const a = [cam.position.clone(), control.target.clone(), cam.fov];
+  spot = (n + angles[id].length) % angles[id].length;
+  view();
+  const b = [cam.position.clone(), control.target.clone(), cam.fov];
+  viewOrigin.copy(cam.position).sub(control.target);
+  if (!window.freeze) {
+    fly = { a, b, u: 0 };
+    cam.position.copy(a[0]);
+    control.target.copy(a[1]);
+    cam.fov = a[2];
+    cam.updateProjectionMatrix();
+  }
+  panel();
+}
+function perform(name, at) {
+  if (!stage?.act?.(name, at)) return;
+  dirty = true;
+  web.shadowMap.needsUpdate = true;
+  panel();
+}
+// Viewpoints below, live controls at the right edge.
+function panel() {
+  const acts = $("#acts");
+  acts.replaceChildren();
+  acts.hidden = !(id === 9 && stage);
+  if (!inSuite()) return;
+  const bar = $("#extra");
+  bar.replaceChildren();
+  angles[id].forEach(([t], i) => button(t, () => look(i), bar).classList.toggle("on", i === spot));
+  if (id !== 9 || !stage) return;
+  const s = stage.status();
+  button(s.water ? "放水" : "注水", () => perform("fill"), acts).title = "浴缸";
+  const w = button("花洒", () => perform("shower"), acts);
+  w.classList.toggle("on", s.shower);
+  w.setAttribute("aria-pressed", s.shower);
+  const tag = document.createElement("i");
+  tag.textContent = "浴球";
+  acts.append(tag);
+  bombs.forEach(([t, c], i) => {
+    const b = button("", () => perform("bomb" + i), acts);
+    b.className = "bomb" + (s.colour === i ? " picked" : "");
+    b.style.background = "#" + c.toString(16).padStart(6, "0");
+    b.title = t + "浴球";
+    b.setAttribute("aria-label", t + "浴球");
+  });
+}
 function step(k) {
+  if (inSuite()) return look(spot + k);
   if (inspect) {
     let l = names(id[0]).length;
     load(id[0] + ((+id.slice(1) + k + l) % l));
@@ -599,7 +839,7 @@ $("#day").onclick = () => {
   $("#day").textContent = night ? "日光" : "暮色";
 };
 $("#home").onclick = () => load(0);
-$("#reset").onclick = () => load(id,false,shot);
+$("#reset").onclick = () => (inSuite() ? look(spot) : load(id,false,shot));
 $("#prev").onclick = () => step(-1);
 $("#next").onclick = () => step(1);
 $("#play").title = "自动导览 · 单件模式下旋转";
@@ -614,7 +854,7 @@ $("#play").onclick = () => {
   }
   $("#play").textContent = "Ⅱ";
 };
-control.addEventListener("start", stop);
+control.addEventListener("start", () => { fly = null; stop(); });
 
 const clean = () => document.body.classList.toggle("clean");
 $("#clean").onclick = clean;
@@ -624,6 +864,42 @@ canvas.addEventListener("pointerdown", (e) => (start = [e.clientX, e.clientY]));
 canvas.addEventListener("pointerup", (e) => {
   if (!start || Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 6)
     return;
+  if (stage) {
+    if (inspect) {
+      if (stage.canOpen) aim = aim ? 0 : 1;
+      return;
+    }
+    const ray = new T.Raycaster();
+    ray.setFromCamera({ x: (2 * e.clientX) / innerWidth - 1, y: 1 - (2 * e.clientY) / innerHeight }, cam);
+    const hit = ray.intersectObjects([model], true).find((h) => h.object.visible && !h.object.isSprite);
+    const named = (o) => { for (; o; o = o.parent) { if (o.userData.pick) return o.userData.pick; if (/^K\d+$/.test(o.name)) return o.name; } };
+    let what = hit && named(hit.object);
+    // Small things: accept the nearest piece within a finger's width.
+    if (!what || /^(water|tub|shower|go)/.test(what)) {
+      const slack = innerWidth < 700 ? 14 : 8;
+      let best = Infinity, q = V();
+      const near = (o, name) => {
+        // screen rectangle of the whole piece, cached in world space
+        const b = (o.userData.box ??= new T.Box3().setFromObject(o)), r = [1e9, 1e9, -1e9, -1e9];
+        if (hit && b.distanceToPoint(cam.position) > hit.distance + 0.05) return;
+        for (let i = 0; i < 8; i++) {
+          q.set(b[i & 1 ? "max" : "min"].x, b[i & 2 ? "max" : "min"].y, b[i & 4 ? "max" : "min"].z).project(cam);
+          if (q.z > 1) return;
+          const x = ((q.x + 1) * innerWidth) / 2, y = ((1 - q.y) * innerHeight) / 2;
+          r[0] = Math.min(r[0], x); r[1] = Math.min(r[1], y); r[2] = Math.max(r[2], x); r[3] = Math.max(r[3], y);
+        }
+        if (e.clientX < r[0] - slack || e.clientX > r[2] + slack || e.clientY < r[1] - slack || e.clientY > r[3] + slack) return;
+        const d = Math.hypot((r[0] + r[2]) / 2 - e.clientX, (r[1] + r[3]) / 2 - e.clientY);
+        if (d < best) (best = d), (what = name);
+      };
+      for (const o of Object.values(stage.k.nodes)) if (o.visible && /^([BK]\d|bomb)/.test(o.userData.pick ?? "")) near(o, o.userData.pick);
+    }
+    if (!what) return;
+    if (/^[BK]\d+$/.test(what)) load(what);
+    else if (what.startsWith("go")) load(+what.slice(2));
+    else perform(what, hit?.point);
+    return;
+  }
   if (inspect) {
     if (id[0] === "J") {
       const i = gems.indexOf(dye);
@@ -758,6 +1034,25 @@ function finishView() {
 }
 
 let then = 0;
+// Trade a little resolution for smooth movement, then sharpen at rest.
+function pace(dt) {
+  if (window.freeze || !(inSuite() || inspect)) {
+    if (quality !== 1) web.setPixelRatio(ratio() * (quality = 1));
+    return;
+  }
+  slow += (dt * 1000 - slow) * 0.12;
+  rest = still ? rest + dt : 0;
+  if (!still && slow > 21 && quality > 0.62) {
+    quality = Math.max(0.62, quality - 0.13);
+    slow = 16;
+    web.setPixelRatio(Math.max(0.9, ratio() * quality));
+  } else if (rest > 0.45 && quality < 1) {
+    quality = 1;
+    slow = 16;
+    web.setPixelRatio(ratio());
+    dirty = true;
+  }
+}
 function render(t) {
   tick.value = t / 1000;
   let dt = Math.min(0.084, (t - then) / 1000);
@@ -767,7 +1062,7 @@ function render(t) {
     let duration = inspect ? 4.6 : 6.25,
       u = Math.min(1, elapsed / duration),
       ease = u * u * (3 - 2 * u);
-    if (inspect && id[0] === "C" && u > 0.29) aim = 1;
+    if (inspect && (id[0] === "C" || stage?.canOpen) && u > 0.29) aim = 1;
     const v = viewOrigin.clone().multiplyScalar(1 - 0.15 * ease);
     v.applyAxisAngle(
       V(0, 1, 0),
@@ -785,10 +1080,31 @@ function render(t) {
   }
   if (open !== aim) {
     open = Math.min(1, Math.max(0, open + Math.sign(aim - open) * dt * 1.44));
-    rebuild();
+    if (stage) dirty = web.shadowMap.needsUpdate = true;
+    else rebuild();
+  }
+  if (stage && inspect && (dirty || stage.lively)) stage.move?.(open, tick.value, model);
+  if (fly) {
+    fly.u = Math.min(1, fly.u + dt / 1.25);
+    const e = fly.u < 0.5 ? 4 * fly.u ** 3 : 1 - (2 - 2 * fly.u) ** 3 / 2;
+    cam.position.lerpVectors(fly.a[0], fly.b[0], e);
+    control.target.lerpVectors(fly.a[1], fly.b[1], e);
+    cam.fov = fly.a[2] + (fly.b[2] - fly.a[2]) * e;
+    cam.updateProjectionMatrix();
+    if (fly.u >= 1) fly = null;
+    dirty = true;
   }
   control.update();
-  if (dirty || tour || auto || (id < 4 && shot!=="model") || window.freeze) {
+  if (inSuite()) {
+    const [lo, hi] = bounds[id];
+    cam.position.set(...["x", "y", "z"].map((k, i) => Math.min(hi[i], Math.max(lo[i], cam.position[k]))));
+    cam.lookAt(control.target);
+    stage?.step?.(tick.value, dt);
+  }
+  beat++;
+  still = !(dirty || tour || auto);
+  pace(dt);
+  if (dirty || tour || auto || stage?.lively || (id < 4 && shot!=="model") || window.freeze) {
     finishView();
     dirty = false;
   }
@@ -805,13 +1121,17 @@ load(
 if (!window.freeze) {
   if (route.has("detail") && id === 15) $("#extra button").click();
   const item = route.get("item");
-  if (item && /^[CJ]\d+$/.test(item) && +item.slice(1) < names(item[0]).length)
+  if (inSuite() && route.has("angle")) look(+route.get("angle") || 0);
+  if (item && /^[BCJK]\d+$/.test(item) && +item.slice(1) < names(item[0]).length)
     load(item);
   render(0);
 }
 if (window.freeze)
   window.debug = {
-    info: () => [id, open, aim, auto, tour],
+    info: () => [id, open, aim, auto, tour], tris: () => web.info.render.triangles,
+    look, perform, stage: () => stage, calls: () => web.info.render.calls,
+    settle: (n = 40, dt = 0.1) => { for (let i = 0; i < n; i++) stage?.step?.((tick.value += dt), dt); web.shadowMap.needsUpdate = true; },
+    open: (v) => { open = aim = v; stage?.move?.(v, 1, model); web.shadowMap.needsUpdate = true; },
     render,
     load,
     model: () => model,

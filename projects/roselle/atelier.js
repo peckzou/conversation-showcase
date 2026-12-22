@@ -3591,6 +3591,7 @@ export const titles = [
   "手链",
   "公主藏书阁",
   "海风咖啡角",
+  "衣帽间",
 ];
 export const views = [
   [[-1.27, 9.6, 38], [0, 3.83, 4], 40],
@@ -3609,12 +3610,16 @@ export const views = [
   [[0.317, 3.4, 11.81], [0, 4, -0.762], 40],
   [[1.289, 2.373, 5.591], [0, 0.978, 0], 36],
 ];
+// Shared bench for scenes that live in other files.
+export const bench = { mat, add, put, at, line, curve, radial, gem, halo, jewelFlower, bow, butterfly, heart, wire, roseStone, star };
+export const extra = {};
 export function build(id, open = 0) {
   sets = {};
   seed = 166;
   M = mt();
   group = "Architecture";
-  if (typeof id === "string") {
+  if (extra[id] || extra[id[0]]) (extra[id] ?? extra[id[0]])(typeof id === "string" ? +id.slice(1) : id, open);
+  else if (typeof id === "string") {
     if (id[0] === "J") jewel(+id.slice(1));
     else beauty(+id.slice(1), open);
   } else if(id<=3)estate(id===1);

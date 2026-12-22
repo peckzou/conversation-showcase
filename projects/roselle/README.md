@@ -10,12 +10,21 @@
 ## 画风
 以低饱和象牙白和暖灰褐分隔大面。墙柜为拱形分层结构，靠线脚、立柱、珠饰、鎏金把手和两座壁炉组织细节。花形、叶形与水滴反复用于首饰和柜门。粉色集中在蔷薇主石与瓶身，翡翠弧面用宽反光，白钻用碎反射，金丝保留深色反射边缘。珠宝陈列配轻雾灰背景，香水配暮紫灰背景。
 
+## 浴室与衣帽间
+1.1 版重做浴室，新增衣帽间，两间由拱门相通。底部第一排切换机位，第二排切换房间。
+
+浴室里点花洒开关水，点浴缸龙头注水或放水，点浴球或右侧色点让它落进浴缸化开，泡沫和花瓣随后铺满。马桶盖也能开合。衣帽间有三联镜、首饰岛、冠冕龛、鞋柜和礼服柜。10 件洗护用品和 15 件首饰鞋包可以点开近看，带盖的轻点即开，背景取自进入前的房间画面。
+
+kit.js 是线脚、织物、花卉和材质工具，goods.js 是洗护与鞋包，joaillerie.js 是第二组珠宝，suite.js 是两间房的布局、机位和水、泡沫、花瓣动画。这两间房和新单件只在网页里提供，没有导出 GLB。
+
 ## 项目
 使用 Node 22+，执行 npm install、npm run build。源代码目录生成的 index.html 是 WebGL 入口。运行 node export.mjs 和 node verify.mjs 导出及复查 61 个 GLB。node art.cjs 0 0d 1 1d model jet 15 detail J0 J1 J9 10 C2 C8 C4o 16 mobile 生成截图。npm test 检查陈列交互，需要 Chromium。python ship.py 将图册、交互版、模型和源码放在 ../shots/Villa。
 
 atelier.js 定义造型、坐标和机位，stones.js 是单件反射和切面着色，lumiere.js 负责天空、背景和灯光参数。optics.js 实现刻面反射与瓶身屏幕空间折射。GLB 保留静态几何和透光、折射率、体积材质扩展，网页负责实时反光、交互和开合。比例与背面由画面推断，未使用参考图作为模型贴图。
 
 ## 参考
+https://x.com/monawgd/status/2135318593869160653
+https://x.com/monawgd/status/2135360545180323976
 https://x.com/monawgd/status/2132473582857117855
 https://x.com/monawgd/status/2134702771236741449
 https://x.com/monawgd/status/2134314938206478599
