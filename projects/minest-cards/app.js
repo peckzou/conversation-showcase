@@ -30,6 +30,7 @@ const STYLE_FAMILIES=[
 const STYLE_MAP=Object.fromEntries(CARD_STYLES.map(s=>[s.id,s]))
 
 const PLUGINS=[
+ {id:'balloon',name:'Helium Balloon · 3D Type',tag:'3D Type · WebGL',group:'type3d',model:'balloon',user:'Minest',avatar:3,time:'刚刚',place:'3D Type Studio',title:'FLOAT · 充气箔膜 3D 气球字体',likes:386,replies:[['林夏','切换 Chrome 和 Pearl 材质再打开微风太解压了！',3]]},
  {id:'journal',name:'3D 电子手帐本',tag:'3D Journal',group:'replica',model:'journal',user:'リリ',avatar:3,time:'刚刚',place:'日光书桌',title:'电子手帐堆一堆 · 翻页与贴纸拼贴',likes:342,replies:[['阿远','翻页光影和回形针鼠尾草封皮太真实了',4]]},
  {id:'premotio',name:'Premotio 3D 卡片动效',tag:'7 Modes · 3D',group:'replica',model:'premotio',user:'林夏',avatar:3,time:'1 分钟前',place:'Motion Lab',title:'Carousel / Rings / Trails / Gravity 七合一',likes:298,replies:[]},
  {id:'dotforge',name:'DotForge 抖动融球',tag:'Bayer Dither',group:'replica',model:'dotforge',user:'阿远',avatar:4,time:'2 分钟前',place:'Shader Lab',title:'实时 4×4 Bayer 像素抖动着色器',likes:276,replies:[]},
@@ -92,6 +93,7 @@ function unmountAllModels(){
  mountedModels.clear()
 }
 function mountModelInto(el,kind,fullscreen=false){
+ if(kind==='balloon'&&typeof mountHeliumBalloon==='function')return mountHeliumBalloon(el,{fullscreen})
  if(kind==='journal'&&typeof mountJournal==='function')return mountJournal(el,{fullscreen,images})
  if(kind==='premotio'&&typeof mountPremotio==='function')return mountPremotio(el,{fullscreen,images})
  if(kind==='dotforge'&&typeof mountDotForge==='function')return mountDotForge(el,{fullscreen})
@@ -220,12 +222,22 @@ function render(){
  }
 
  if(tab===1){
-  const groups=[['all','全部 12'],['replica','复刻插件 7'],['benchmark','标杆动态 5']]
+  const groups=[['all','全部 13'],['type3d','3D Type 1'],['replica','复刻插件 7'],['benchmark','标杆动态 5']]
   main.innerHTML=
    '<div class="subbar"><div class="filter-row">'+
    groups.map(([k,l])=>'<button type="button" class="fchip'+(pluginGroup===k?' on':'')+'" data-pgroup="'+k+'">'+l+'</button>').join('')+
    '</div></div>'+
    (filteredPlugins.length?'<div class="plugin-grid">'+filteredPlugins.map(pluginTileHTML).join('')+'</div>':'<div style="text-align:center;padding:80px 0;color:var(--muted)">暂无匹配的动态插件</div>')
+  mountVisibleModels()
+  return
+ }
+
+ if(tab===4){
+  const typePlugins=PLUGINS.filter(p=>p.group==='type3d')
+  main.innerHTML=
+   '<div class="plugin-grid" style="grid-template-columns:1fr">'+
+    typePlugins.map(p=>pluginTileHTML(p).replace('class="plugin-stage"','class="plugin-stage" style="aspect-ratio:16/9"')).join('')+
+   '</div>'
   mountVisibleModels()
   return
  }
