@@ -488,3 +488,90 @@ article[data-style="full-bleed-poster"] .actions,article[data-style="full-bleed-
   .hb-inf-range{width:64px}
   .hb-preset{display:none}
 }
+
+/* =========================================================================
+   SAGRADA FAMÍLIA 3D WALKTHROUGH (sagrada.js — OpenSpires HUD & Floor Plan)
+   ========================================================================= */
+.sg-root{position:relative;width:100%;height:100%;overflow:hidden;background:#1a1510;touch-action:none}
+.sg-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.sg-canvas:active{cursor:grabbing}
+.sg-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;background:linear-gradient(to bottom,rgba(20,13,9,.46) 0%,transparent 24%,transparent 74%,rgba(22,14,9,.54) 100%)}
+.sg-full .sg-hud{padding:18px 22px}
+.sg-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sg-title{color:#fffefb;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.sg-title h3{margin:0;font:500 16px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.02em}
+.sg-title span{font-size:10.5px;opacity:.82;display:block;margin-top:2px}
+.sg-full .sg-title h3{font-size:28px}
+.sg-full .sg-title span{font-size:13px}
+.sg-tools{display:flex;align-items:center;gap:6px;pointer-events:auto;flex-shrink:0}
+.sg-full .sg-tools{margin-right:54px}
+.sg-hd{height:28px;padding:0 9px;border-radius:999px;background:#fffefb;color:#183e34;font-size:11px;font-weight:600;box-shadow:0 3px 12px rgba(16,7,4,.22);gap:6px}
+.sg-hd .sg-spark{color:#a47935;font-size:12px}
+.sg-hd .sg-sw{width:24px;height:14px;border-radius:99px;background:#d6d3cb;position:relative;display:inline-block;transition:background .2s}
+.sg-hd .sg-sw::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:transform .2s}
+.sg-hd.on .sg-sw{background:#254f43}
+.sg-hd.on .sg-sw::after{transform:translateX(10px)}
+.sg-pill-grp{display:inline-flex;align-items:center;height:28px;border-radius:999px;background:rgba(29,32,29,.78);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);color:#fffefb;overflow:hidden}
+.sg-light-btn,.sg-snap-btn{height:28px;padding:0 10px;font-size:11px;font-weight:550;color:#fffefb}
+.sg-light-btn:hover,.sg-snap-btn:hover{background:rgba(255,255,255,.12)}
+.sg-snap-btn{border-left:1px solid rgba(255,255,255,.16);padding:0 9px}
+.sg-full .sg-hd,.sg-full .sg-pill-grp,.sg-full .sg-light-btn,.sg-full .sg-snap-btn{height:34px;font-size:12.5px}
+
+.sg-bot{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sg-hint{font-size:10.5px;color:rgba(255,254,251,.84);text-shadow:0 1px 6px rgba(0,0,0,.6);display:none}
+.sg-full .sg-hint{display:block;font-size:12px}
+.sg-nav{pointer-events:auto;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(29,32,29,.78);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.sg-nav::-webkit-scrollbar{display:none}
+.sg-map-btn,.sg-vp{height:25px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:550;color:rgba(255,254,251,.88);white-space:nowrap}
+.sg-map-btn:hover,.sg-vp:hover{background:rgba(255,255,255,.14);color:#fff}
+.sg-vp.on{background:#fffefb;color:#183e34;font-weight:650}
+.sg-full .sg-map-btn,.sg-full .sg-vp{height:32px;padding:0 13px;font-size:12.5px}
+
+.sg-map-modal{position:absolute;inset:0;z-index:10;background:rgba(16,12,9,.56);backdrop-filter:blur(4px);display:grid;place-items:center;padding:12px;pointer-events:auto}
+.sg-map-card{width:min(360px,92%);background:#fffefb;color:#183e34;border-radius:16px;padding:14px 16px;box-shadow:0 18px 46px rgba(0,0,0,.42)}
+.sg-map-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sg-map-head h4{margin:0;font:600 18px/1.1 Georgia,serif;color:#183e34}
+.sg-map-x{width:26px;height:26px;border-radius:50%;color:#626c64;font-size:14px}
+.sg-map-x:hover{background:#eef4ef;color:#183e34}
+.sg-map-body{display:grid;grid-template-columns:1.1fr 0.9fr;gap:12px;align-items:center}
+.sg-map-svg{width:100%;height:auto;max-height:210px}
+.sg-map-list{display:flex;flex-direction:column;gap:5px}
+.sg-map-item{justify-content:flex-start;gap:8px;padding:4px 8px;border-radius:99px;font-size:12px;font-weight:550;color:#183e34;text-align:left}
+.sg-map-item:hover{background:#eef4ef}
+.sg-map-item i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#254f43;color:#fffefb;font:600 10px/1 system-ui;font-style:normal}
+.sg-map-item.on i{background:#996728}
+@media(max-width:700px){
+  .sg-hd-txt{display:none}
+  .sg-title h3{font-size:13.5px}
+}
+
+/* =========================================================================
+   MINEST 宝石库 · 藍猫屋 (@ainekoya) GEM VAULT (gems.js)
+   ========================================================================= */
+.gem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1180px){.gem-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.gem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gem-grid{grid-template-columns:1fr}}
+.gem-tile{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.gem-tile:hover{border-color:rgba(212,181,137,.42);transform:translateY(-2px)}
+.gem-stage{position:relative;width:100%;aspect-ratio:4/4.35;background:#0a0c12;overflow:hidden;user-select:none;-webkit-user-select:none}
+.gem-host{width:100%;height:100%}
+.gem-root{position:relative;width:100%;height:100%;overflow:hidden;touch-action:none}
+.gem-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.gem-canvas:active{cursor:grabbing}
+.gem-bar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:5px;padding:4px 7px;border-radius:999px;background:rgba(10,12,18,.74);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
+.gem-bar::-webkit-scrollbar{display:none}
+.gem-sw{height:20px;min-width:20px;padding:2px;border-radius:999px;border:1.5px solid transparent;gap:5px}
+.gem-full .gem-sw{height:28px;padding:0 10px 0 6px;font-size:12px;color:#dbe2ee}
+.gem-sw i{width:12px;height:12px;border-radius:50%;display:block;box-shadow:inset 0 1px 2px rgba(255,255,255,.45),0 0 0 1px rgba(255,255,255,.22)}
+.gem-sw.on{border-color:#f0d28b;background:rgba(240,210,139,.16);color:#fff}
+.gem-vlabel{position:absolute;top:66px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(12,14,20,.72);border:1px solid rgba(212,181,137,.28);color:#f3e6cc;font-size:12px;font-weight:600;pointer-events:none;backdrop-filter:blur(8px)}
+
+.gem-vault-wrap{position:relative;width:100%;height:100%}
+.gem-vault-host{width:100%;height:100%}
+.gem-vault-tabs{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;padding:3px 5px;border-radius:999px;background:rgba(10,12,18,.76);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
+.gem-vault-tabs::-webkit-scrollbar{display:none}
+.gem-vtab{height:22px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:600;color:#aeb7c6;white-space:nowrap}
+.gem-vtab:hover{color:#fff}
+.gem-vtab.on{background:#f0d28b;color:#14120e}
+

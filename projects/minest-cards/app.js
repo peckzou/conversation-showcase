@@ -30,6 +30,8 @@ const STYLE_FAMILIES=[
 const STYLE_MAP=Object.fromEntries(CARD_STYLES.map(s=>[s.id,s]))
 
 const PLUGINS=[
+ {id:'sagrada',name:'圣家族大教堂 · Sagrada Família',tag:'3D WebGL · Walkthrough',group:'replica',model:'sagrada',user:'OpenSpires',avatar:4,time:'刚刚',place:'Barcelona, Spain',title:'Basílica de la Sagrada Família · 3D 光影漫游',likes:462,replies:[['林夏','切换 Golden hour 看彩色花窗投影太震撼了！',3]]},
+ {id:'gemvault',name:'藍猫屋 · 异世界宝石库',tag:'宝石库 · 8系 25款',group:'gemvault',model:'gemvault',user:'藍猫屋',avatar:7,time:'刚刚',place:'Laforet 原宿',title:'星月水晶耳挂 / 晶柱项链 / 月相圣剑 / 星云魔导盒',likes:418,replies:[['小满','点进「宝石库」标签可以一次看全部 8 套 25 色宝石模型！',7]]},
  {id:'balloon',name:'Helium Balloon · 3D Type',tag:'3D Type · WebGL',group:'type3d',model:'balloon',user:'Minest',avatar:3,time:'刚刚',place:'3D Type Studio',title:'FLOAT · 充气箔膜 3D 气球字体',likes:386,replies:[['林夏','切换 Chrome 和 Pearl 材质再打开微风太解压了！',3]]},
  {id:'journal',name:'3D 电子手帐本',tag:'3D Journal',group:'replica',model:'journal',user:'リリ',avatar:3,time:'刚刚',place:'日光书桌',title:'电子手帐堆一堆 · 翻页与贴纸拼贴',likes:342,replies:[['阿远','翻页光影和回形针鼠尾草封皮太真实了',4]]},
  {id:'premotio',name:'Premotio 3D 卡片动效',tag:'7 Modes · 3D',group:'replica',model:'premotio',user:'林夏',avatar:3,time:'1 分钟前',place:'Motion Lab',title:'Carousel / Rings / Trails / Gravity 七合一',likes:298,replies:[]},
@@ -93,6 +95,9 @@ function unmountAllModels(){
  mountedModels.clear()
 }
 function mountModelInto(el,kind,fullscreen=false){
+ if(kind==='sagrada'&&typeof mountSagrada==='function')return mountSagrada(el,{fullscreen})
+ if(kind==='gemvault'&&typeof mountGemVaultPreview==='function')return mountGemVaultPreview(el,{fullscreen})
+ if(kind&&kind.startsWith('gem:')&&typeof mountGemPiece==='function')return mountGemPiece(el,kind.slice(4),{fullscreen})
  if(kind==='balloon'&&typeof mountHeliumBalloon==='function')return mountHeliumBalloon(el,{fullscreen})
  if(kind==='journal'&&typeof mountJournal==='function')return mountJournal(el,{fullscreen,images})
  if(kind==='premotio'&&typeof mountPremotio==='function')return mountPremotio(el,{fullscreen,images})
@@ -112,7 +117,7 @@ function mountVisibleModels(){
  unmountAllModels()
  for(const stage of main.querySelectorAll('[data-model]')){
   const id=stage.dataset.key,kind=stage.dataset.model
-  const host=stage.querySelector('.plugin-host,.model-host')
+  const host=stage.querySelector('.plugin-host,.model-host,.gem-host')
   if(!host)continue
   const inst=mountModelInto(host,kind,false)
   if(inst)mountedModels.set(id,inst)
@@ -222,12 +227,22 @@ function render(){
  }
 
  if(tab===1){
-  const groups=[['all','全部 13'],['type3d','3D Type 1'],['replica','复刻插件 7'],['benchmark','标杆动态 5']]
+  const groups=[['all','全部 15'],['replica','复刻插件 8'],['gemvault','宝石库 1'],['type3d','3D Type 1'],['benchmark','标杆动态 5']]
   main.innerHTML=
    '<div class="subbar"><div class="filter-row">'+
    groups.map(([k,l])=>'<button type="button" class="fchip'+(pluginGroup===k?' on':'')+'" data-pgroup="'+k+'">'+l+'</button>').join('')+
    '</div></div>'+
    (filteredPlugins.length?'<div class="plugin-grid">'+filteredPlugins.map(pluginTileHTML).join('')+'</div>':'<div style="text-align:center;padding:80px 0;color:var(--muted)">暂无匹配的动态插件</div>')
+  mountVisibleModels()
+  return
+ }
+
+ if(tab===5){
+  const cols=typeof GEM_COLLECTIONS!=='undefined'?GEM_COLLECTIONS:[]
+  const filteredGems=cols.filter(g=>!savedOnly||savedSet.has('g:'+g.id))
+  main.innerHTML=
+   '<div class="section-label"><b>Minest 宝石库 · 藍猫屋 异世界秘宝</b><span>'+filteredGems.length+' 系列 · 25 款实装</span></div>'+
+   (filteredGems.length?'<div class="gem-grid">'+filteredGems.map(gemTileHTML).join('')+'</div>':'<div style="text-align:center;padding:80px 0;color:var(--muted)">暂无收藏的宝石模型</div>')
   mountVisibleModels()
   return
  }
@@ -262,6 +277,39 @@ function render(){
  mountVisibleModels()
 }
 
+function gemTileHTML(g){
+ const isSaved=savedSet.has('g:'+g.id)
+ return '<div class="gem-tile" id="gem-'+g.id+'">'+
+  '<div class="gem-stage" data-key="gem-'+g.id+'" data-model="gem:'+g.id+'">'+
+   '<div class="gem-host"></div>'+
+  '</div>'+
+  '<div class="plugin-foot">'+
+   '<div class="plugin-title-grp"><span class="plugin-name">'+esc(g.name)+'</span><span class="plugin-tag">'+esc(g.badge)+'</span></div>'+
+   '<div class="plugin-acts">'+
+    '<button type="button" class="tile-btn'+(isSaved?' saved':'')+'" data-bookmark="g:'+g.id+'" title="收藏" aria-label="收藏">'+icons.bookmark+'</button>'+
+    '<button type="button" class="tile-btn" data-open-gem="'+g.id+'" title="全屏鉴赏" aria-label="全屏鉴赏">'+icons.expand+'</button>'+
+   '</div>'+
+  '</div>'+
+ '</div>'
+}
+
+function openGemModal(gemId){
+ const cols=typeof GEM_COLLECTIONS!=='undefined'?GEM_COLLECTIONS:[]
+ const g=cols.find(x=>x.id===gemId)
+ if(!g)return
+ const mkey='gem-'+g.id
+ if(mountedModels.has(mkey)){try{mountedModels.get(mkey).destroy()}catch{};mountedModels.delete(mkey)}
+ activeDlg={type:'gem',gem:g}
+ dialog.setAttribute('aria-label',g.name)
+ dialog.innerHTML=
+  '<div class="dlg-head"><span>'+esc(g.name)+'</span><span class="plugin-tag">'+esc(g.tag)+'</span></div>'+
+  '<div class="plugin-stage" data-key="'+mkey+'" data-model="gem:'+g.id+'"><div class="plugin-host"></div></div>'+
+  button('close','x','关闭全屏')
+ dialog.showModal()
+ const host=dialog.querySelector('.plugin-host')
+ if(host)dialogModel=mountModelInto(host,'gem:'+g.id,true)
+}
+
 function openPluginModal(pluginId){
  const p=PLUGINS.find(x=>x.id===pluginId)
  if(!p)return
@@ -269,7 +317,7 @@ function openPluginModal(pluginId){
  activeDlg={type:'plugin',plugin:p}
  dialog.setAttribute('aria-label',p.name)
  dialog.innerHTML=
-  '<div class="dlg-head"><span>'+esc(p.name)+'</span><span class="plugin-tag">'+esc(p.tag)+'</span></div>'+
+  (p.model==='sagrada'?'':'<div class="dlg-head"><span>'+esc(p.name)+'</span><span class="plugin-tag">'+esc(p.tag)+'</span></div>')+
   '<div class="plugin-stage'+(p.model==='rainglass'?' is-rain':'')+'" data-key="'+p.id+'" data-model="'+p.model+'"><div class="plugin-host"></div></div>'+
   button('close','x','关闭全屏')
  dialog.showModal()
@@ -317,7 +365,7 @@ function updateReply(p){
 }
 
 document.addEventListener('click',e=>{
- if(e.target.closest('.plugin-host,.model-host'))return
+ if(e.target.closest('.plugin-host,.model-host,.gem-host'))return
  const b=e.target.closest('button')
  if(b?.matches('.close')){if(dialog.open)dialog.close();return}
  if(b?.dataset.bookmark){
@@ -327,6 +375,7 @@ document.addEventListener('click',e=>{
   saveBookmarks();render();return
  }
  if(b?.dataset.openPlugin){openPluginModal(b.dataset.openPlugin);return}
+ if(b?.dataset.openGem){openGemModal(b.dataset.openGem);return}
  if(b?.dataset.setStyle){
   setStyle(b.dataset.setStyle)
   if(dialog.open&&activeDlg?.type==='style')openStyleModal(b.dataset.setStyle)
@@ -375,6 +424,12 @@ dialog.onclose=()=>{
   const stage=main.querySelector('[data-key="'+closed.plugin.id+'"][data-model]')
   const host=stage?.querySelector('.plugin-host,.model-host')
   if(host){const inst=mountModelInto(host,closed.plugin.model,false);if(inst)mountedModels.set(closed.plugin.id,inst)}
+ }
+ if(closed?.type==='gem'){
+  const mkey='gem-'+closed.gem.id
+  const stage=main.querySelector('[data-key="'+mkey+'"][data-model]')
+  const host=stage?.querySelector('.gem-host')
+  if(host){const inst=mountModelInto(host,'gem:'+closed.gem.id,false);if(inst)mountedModels.set(mkey,inst)}
  }
 }
 

@@ -3,6 +3,8 @@ const images=fs.readdirSync('images').sort().map(f=>'data:image/jpeg;base64,'+fs
 const rainBg='data:image/jpeg;base64,'+fs.readFileSync('windermere.jpg').toString('base64')
 const icons=Object.fromEntries(fs.readdirSync('icons').filter(n=>n.endsWith('.svg')).map(n=>[n.slice(0,-4),read('icons/'+n).replace('<svg','<svg aria-hidden="true"')]))
 const bundle='const images='+JSON.stringify(images)+', rainBg='+JSON.stringify(rainBg)+', icons='+JSON.stringify(icons)+';\n'+
+  read('sagrada.js')+'\n'+
+  read('gems.js')+'\n'+
   read('balloon.js')+'\n'+
   read('snowfield.js')+'\n'+
   read('rainglass.js')+'\n'+
