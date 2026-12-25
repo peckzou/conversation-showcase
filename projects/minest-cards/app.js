@@ -30,6 +30,12 @@ const STYLE_FAMILIES=[
 const STYLE_MAP=Object.fromEntries(CARD_STYLES.map(s=>[s.id,s]))
 
 const PLUGINS=[
+ {id:'liquidglass',name:'Infinite Liquid Glass · 液态玻璃',tag:'WebGL · RGB Dispersion',group:'replica',model:'liquidglass',user:'Shader Studio',avatar:3,time:'刚刚',place:'Stockholm',title:'液态玻璃无限画廊 · 边缘色散与折射',likes:528,replies:[['林夏','快速拖动时的边缘色散和液态玻璃拉扯感太绝了！',3]]},
+ {id:'jellotype',name:'Jello Caustics · 3D Type',tag:'3D Type · WebGL Caustics',group:'type3d',model:'jellotype',user:'Cora Mat',avatar:7,time:'刚刚',place:'3D Type Studio',title:'PLAY NICE · 果冻焦散、虹彩与弹性软体 3D 字',likes:512,replies:[['阿远','点击果冻字会弹跳晃动，还能直接改字！',4]]},
+ {id:'prismbench',name:'Prism & Caustics · 光学实验台',tag:'Optics · 9 Forms',group:'replica',model:'prismbench',user:'AA',avatar:4,time:'刚刚',place:'Montreal',title:'9 种晶体折射、多光束色散与暗纹纸面焦散',likes:494,replies:[['小满','拖动光源方块看七芒星折射彩虹太治愈了',7]]},
+ {id:'inkfield',name:'Ink Field · 流动水墨',tag:'Fluid · Navier-Stokes',group:'replica',model:'inkfield',user:'Min Zhou',avatar:3,time:'刚刚',place:'宣纸水墨',title:'宣纸淡墨扩散 · 流体漩涡与五色颜料交融',likes:486,replies:[['林夏','朱砂和松绿在宣纸上卷出漩涡的样子太美了',3]]},
+ {id:'shining',name:'Shining · 3D 互动绘本',tag:'8 Scenes · EN/KO',group:'replica',model:'shining',user:'302chanwoo',avatar:7,time:'刚刚',place:'Picture Book',title:'星光与黑猫的八幕 3D 互动绘本',likes:475,replies:[['阿远','点右下角发光星点一幕幕翻过去像在看艺术电影',4]]},
+ {id:'reactivegrid',name:'Reactive Images Grid · 力场图阵',tag:'Force Field · 360 Tiles',group:'replica',model:'reactivegrid',user:'Franco',avatar:4,time:'刚刚',place:'Living Canvas',title:'360 格光标力场图阵 · 3D 景深鼓泡与平移缩放',likes:468,replies:[]},
  {id:'sagrada',name:'圣家族大教堂 · Sagrada Família',tag:'3D WebGL · Walkthrough',group:'replica',model:'sagrada',user:'OpenSpires',avatar:4,time:'刚刚',place:'Barcelona, Spain',title:'Basílica de la Sagrada Família · 3D 光影漫游',likes:462,replies:[['林夏','切换 Golden hour 看彩色花窗投影太震撼了！',3]]},
  {id:'gemvault',name:'藍猫屋 · 异世界宝石库',tag:'宝石库 · 8系 25款',group:'gemvault',model:'gemvault',user:'藍猫屋',avatar:7,time:'刚刚',place:'Laforet 原宿',title:'星月水晶耳挂 / 晶柱项链 / 月相圣剑 / 星云魔导盒',likes:418,replies:[['小满','点进「宝石库」标签可以一次看全部 8 套 25 色宝石模型！',7]]},
  {id:'balloon',name:'Helium Balloon · 3D Type',tag:'3D Type · WebGL',group:'type3d',model:'balloon',user:'Minest',avatar:3,time:'刚刚',place:'3D Type Studio',title:'FLOAT · 充气箔膜 3D 气球字体',likes:386,replies:[['林夏','切换 Chrome 和 Pearl 材质再打开微风太解压了！',3]]},
@@ -90,11 +96,19 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 const avatar=i=>'<img class="avatar" alt="" src="'+images[i]+'">'
 const button=(cls,icon,label,extra='',attr='')=>'<button type="button" class="'+cls+'" aria-label="'+label+'" '+attr+'>'+icons[icon]+extra+'</button>'
 
+let stageObserver=null
 function unmountAllModels(){
+ if(stageObserver){stageObserver.disconnect();stageObserver=null}
  for(const inst of mountedModels.values()){try{inst.destroy()}catch{}}
  mountedModels.clear()
 }
 function mountModelInto(el,kind,fullscreen=false){
+ if(kind==='liquidglass'&&typeof mountLiquidGlass==='function')return mountLiquidGlass(el,{fullscreen,images})
+ if(kind==='jellotype'&&typeof mountJelloType==='function')return mountJelloType(el,{fullscreen})
+ if(kind==='prismbench'&&typeof mountPrismBench==='function')return mountPrismBench(el,{fullscreen})
+ if(kind==='inkfield'&&typeof mountInkField==='function')return mountInkField(el,{fullscreen})
+ if(kind==='shining'&&typeof mountShining==='function')return mountShining(el,{fullscreen})
+ if(kind==='reactivegrid'&&typeof mountReactiveGrid==='function')return mountReactiveGrid(el,{fullscreen,images})
  if(kind==='sagrada'&&typeof mountSagrada==='function')return mountSagrada(el,{fullscreen})
  if(kind==='gemvault'&&typeof mountGemVaultPreview==='function')return mountGemVaultPreview(el,{fullscreen})
  if(kind&&kind.startsWith('gem:')&&typeof mountGemPiece==='function')return mountGemPiece(el,kind.slice(4),{fullscreen})
@@ -113,14 +127,35 @@ function mountModelInto(el,kind,fullscreen=false){
  if(kind==='sundial'&&typeof mountSundial==='function')return mountSundial(el,{fullscreen})
  return null
 }
+function mountOneStage(stage){
+ const id=stage.dataset.key,kind=stage.dataset.model
+ if(!id||mountedModels.has(id))return
+ if(activeDlg&&(activeDlg.plugin?.id===id||('gem-'+activeDlg.gem?.id)===id))return
+ const host=stage.querySelector('.plugin-host,.model-host,.gem-host')
+ if(!host)return
+ const inst=mountModelInto(host,kind,false)
+ if(inst)mountedModels.set(id,inst)
+}
+function unmountOneStage(stage){
+ const id=stage.dataset.key
+ if(!id||!mountedModels.has(id))return
+ try{mountedModels.get(id).destroy()}catch{}
+ mountedModels.delete(id)
+}
 function mountVisibleModels(){
  unmountAllModels()
- for(const stage of main.querySelectorAll('[data-model]')){
-  const id=stage.dataset.key,kind=stage.dataset.model
-  const host=stage.querySelector('.plugin-host,.model-host,.gem-host')
-  if(!host)continue
-  const inst=mountModelInto(host,kind,false)
-  if(inst)mountedModels.set(id,inst)
+ const stages=[...main.querySelectorAll('[data-model]')]
+ if(!stages.length)return
+ if('IntersectionObserver' in window){
+  stageObserver=new IntersectionObserver(entries=>{
+   for(const en of entries){
+    if(en.isIntersecting)mountOneStage(en.target)
+    else unmountOneStage(en.target)
+   }
+  },{rootMargin:'120px 0px',threshold:0.01})
+  for(const stage of stages)stageObserver.observe(stage)
+ } else {
+  for(const stage of stages)mountOneStage(stage)
  }
 }
 
@@ -227,7 +262,7 @@ function render(){
  }
 
  if(tab===1){
-  const groups=[['all','全部 15'],['replica','复刻插件 8'],['gemvault','宝石库 1'],['type3d','3D Type 1'],['benchmark','标杆动态 5']]
+  const groups=[['all','全部 21'],['replica','复刻插件 13'],['type3d','3D Type 2'],['gemvault','宝石库 1'],['benchmark','标杆动态 5']]
   main.innerHTML=
    '<div class="subbar"><div class="filter-row">'+
    groups.map(([k,l])=>'<button type="button" class="fchip'+(pluginGroup===k?' on':'')+'" data-pgroup="'+k+'">'+l+'</button>').join('')+
@@ -248,11 +283,10 @@ function render(){
  }
 
  if(tab===4){
-  const typePlugins=PLUGINS.filter(p=>p.group==='type3d')
+  const typePlugins=PLUGINS.filter(p=>p.group==='type3d'&&(!savedOnly||savedSet.has('p:'+p.id)))
   main.innerHTML=
-   '<div class="plugin-grid" style="grid-template-columns:1fr">'+
-    typePlugins.map(p=>pluginTileHTML(p).replace('class="plugin-stage"','class="plugin-stage" style="aspect-ratio:16/9"')).join('')+
-   '</div>'
+   '<div class="section-label"><b>3D Type Studio</b><span>'+typePlugins.length+' 套实时 3D 字体引擎</span></div>'+
+   (typePlugins.length?'<div class="plugin-grid">'+typePlugins.map(pluginTileHTML).join('')+'</div>':'<div style="text-align:center;padding:80px 0;color:var(--muted)">暂无收藏的 3D Type 模型</div>')
   mountVisibleModels()
   return
  }

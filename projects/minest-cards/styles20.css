@@ -575,3 +575,117 @@ article[data-style="full-bleed-poster"] .actions,article[data-style="full-bleed-
 .gem-vtab:hover{color:#fff}
 .gem-vtab.on{background:#f0d28b;color:#14120e}
 
+/* =========================================================================
+   INK FIELD (@fMinZhou) — Flowing Rice-Paper Fluid Canvas
+   ========================================================================= */
+.if-root{position:relative;width:100%;height:100%;overflow:hidden;background:#efeae0;color:#1a1a1f;touch-action:none}
+.if-canvas{width:100%;height:100%;display:block;cursor:none;touch-action:none}
+.if-cursor{position:absolute;top:-14px;left:-14px;width:28px;height:28px;border-radius:50%;border:1.4px solid rgba(26,26,31,.55);pointer-events:none;opacity:0;transition:opacity .18s;z-index:4;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+.if-head{position:absolute;top:12px;left:14px;pointer-events:none;z-index:4}
+.if-full .if-head{top:68px;left:22px}
+.if-head h4{margin:0;font:600 11px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.26em;color:#1d1e24}
+.if-head span{display:block;font-size:9.5px;color:rgba(29,30,36,.52);margin-top:2px;letter-spacing:.06em}
+.if-dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:999px;background:rgba(245,241,233,.82);border:1px solid rgba(26,26,31,.14);backdrop-filter:blur(12px);box-shadow:0 6px 22px rgba(26,24,20,.12);max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
+.if-dock::-webkit-scrollbar{display:none}
+.if-full .if-dock{bottom:22px;padding:7px 14px;gap:12px}
+.if-swatches{display:flex;align-items:center;gap:5px}
+.if-sw{width:19px;height:19px;border-radius:50%;padding:2px;border:1.5px solid transparent}
+.if-sw i{width:12px;height:12px;border-radius:50%;display:block}
+.if-sw.on{border-color:#1a1a1f}
+.if-sep{width:1px;height:16px;background:rgba(26,26,31,.14);flex-shrink:0}
+.if-sliders{display:flex;align-items:center;gap:7px}
+.if-sl{display:flex;align-items:center;gap:4px;font:650 8.5px/1 ui-monospace,monospace;color:rgba(26,26,31,.62);letter-spacing:.06em}
+.if-sl input{width:42px;height:3px;accent-color:#1a1a1f;cursor:pointer}
+.if-full .if-sl input{width:64px}
+.if-pill{height:22px;padding:0 9px;border-radius:999px;font:650 9px/1 ui-monospace,monospace;letter-spacing:.08em;color:#2c2d33;background:rgba(26,26,31,.08);white-space:nowrap}
+.if-pill.on{background:#1c1d22;color:#f5f1e9}
+
+/* =========================================================================
+   SHINING (@302chanwoo) — 3D Interactive Storybook
+   ========================================================================= */
+.sh-root{position:relative;width:100%;height:100%;overflow:hidden;background:#b8d5da;touch-action:none}
+.sh-canvas{width:100%;height:100%;display:block;cursor:pointer}
+.sh-lang{position:absolute;top:10px;right:12px;z-index:5;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;background:rgba(5,7,13,.38);backdrop-filter:blur(8px);color:rgba(255,255,255,.65);font:600 10px/1 system-ui;letter-spacing:.1em}
+.sh-full .sh-lang{top:22px;right:68px;height:28px;font-size:11px}
+.sh-lang button{color:inherit;font-weight:600}
+.sh-lang button.on{color:#fff}
+.sh-next{position:absolute;right:16px;bottom:16px;z-index:5;width:54px;height:54px;border-radius:50%}
+.sh-full .sh-next{right:28px;bottom:34px;width:68px;height:68px}
+.sh-next i{position:absolute;border-radius:50%;pointer-events:none}
+.sh-dot{width:14px;height:14px;background:#fff6dc;box-shadow:0 0 14px #fff6dc,0 0 28px rgba(255,246,220,.75)}
+.sh-ring{width:34px;height:34px;border:1.6px solid rgba(255,246,220,.78);box-shadow:0 0 12px rgba(255,246,220,.45)}
+.sh-rip{width:54px;height:54px;border:1.4px solid rgba(255,246,220,.65);animation:shRip 2.35s ease-out infinite}
+.sh-rip.r2{animation-delay:1.15s}
+@keyframes shRip{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.25);opacity:0}}
+.sh-dots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:rgba(10,12,18,.32);backdrop-filter:blur(8px)}
+.sh-dots button{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.45);transition:width .2s,background .2s}
+.sh-dots button.on{width:16px;background:#fff6dc}
+
+/* =========================================================================
+   REACTIVE IMAGES GRID (@byfranbeltra) — Cursor Force-Field Canvas
+   ========================================================================= */
+.rg2-root{position:relative;width:100%;height:100%;overflow:hidden;background:#000;touch-action:none}
+.rg2-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.rg2-canvas:active{cursor:grabbing}
+.rg2-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:10px 12px}
+.rg2-top{font:500 11.5px/1 system-ui,-apple-system,sans-serif;color:rgba(255,255,255,.78);letter-spacing:.02em;text-shadow:0 2px 10px #000}
+.rg2-full .rg2-top{padding-top:46px;font-size:14px}
+.rg2-bot{pointer-events:auto;display:flex;align-items:center;gap:6px}
+.rg2-pill{height:24px;padding:0 10px;border-radius:999px;font-size:10.5px;font-weight:550;color:#cfd6e2;background:rgba(18,20,26,.76);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
+.rg2-pill:hover{color:#fff;border-color:rgba(255,255,255,.32)}
+.rg2-pill.on{background:#fff;color:#08090c;border-color:#fff}
+
+/* =========================================================================
+   INFINITE LIQUID GLASS (@shadersweden) — WebGL Refracted Carousel
+   ========================================================================= */
+.lg-root{position:relative;width:100%;height:100%;overflow:hidden;background:#05070e;touch-action:none}
+.lg-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.lg-canvas:active{cursor:grabbing}
+.lg-foot{position:absolute;left:12px;right:12px;bottom:10px;z-index:4;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.lg-credit{font:500 10.5px/1 ui-monospace,monospace;color:rgba(255,255,255,.68);text-shadow:0 2px 8px rgba(0,0,0,.85)}
+.lg-pill{pointer-events:auto;height:25px;padding:0 11px;border-radius:999px;font-size:10.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(16px);box-shadow:-.7px 0 0 rgba(255,80,120,.38),.7px 0 0 rgba(80,230,255,.38)}
+.lg-pill:hover{background:rgba(255,255,255,.18)}
+
+/* =========================================================================
+   JELLO CAUSTICS · 3D TYPE (@Cora_Mat "PLAY NICE")
+   ========================================================================= */
+.jt-root{position:relative;width:100%;height:100%;overflow:hidden;background:#f4b7b0;touch-action:none}
+.jt-canvas{width:100%;height:100%;display:block;cursor:pointer;touch-action:none}
+.jt-bar{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:5px;padding:3px 6px 3px 8px;border-radius:999px;background:rgba(255,248,246,.82);border:1px solid rgba(185,112,110,.22);backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(150,70,74,.14);max-width:calc(100% - 20px)}
+.jt-full .jt-bar{top:20px;padding:5px 10px 5px 12px}
+.jt-badge{font:700 9px/1 ui-monospace,monospace;letter-spacing:.1em;color:#a05a5e;padding-right:5px;border-right:1px solid rgba(160,90,94,.22);white-space:nowrap}
+.jt-input{width:78px;border:0;background:transparent;font:700 11.5px/1.2 -apple-system,sans-serif;letter-spacing:.05em;color:#4a2228;padding:3px 4px;text-transform:uppercase}
+.jt-input:focus{outline:none;background:rgba(200,115,120,.14);border-radius:6px}
+.jt-preset,.jt-bounce{height:22px;padding:0 7px;border-radius:999px;font:650 9.5px/1 system-ui,sans-serif;color:#7a3e46;background:rgba(200,115,120,.13);white-space:nowrap}
+.jt-preset:hover,.jt-bounce:hover{background:rgba(200,115,120,.24);color:#3c181e}
+@media(max-width:700px){.jt-preset{display:none}}
+
+/* =========================================================================
+   GLASS OPTICS & CAUSTICS BENCH (@measure_plan)
+   ========================================================================= */
+.pb-root{position:relative;width:100%;height:100%;overflow:hidden;background:#030404;touch-action:none}
+.pb-canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+.pb-hud{position:absolute;inset:0;pointer-events:none;font:500 9.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#d8dce2}
+.pb-badge{pointer-events:auto;position:absolute;height:22px;padding:0 8px;border-radius:2px;background:rgba(10,10,12,.78);border:1px solid rgba(255,255,255,.18);color:#e5e7eb;font:inherit;letter-spacing:.14em;backdrop-filter:blur(8px)}
+.pb-badge:hover{border-color:rgba(255,255,255,.42);color:#fff}
+.pb-paper{top:10px;left:10px}
+.pb-full .pb-paper{top:68px;left:20px}
+.pb-fps{position:absolute;left:10px;bottom:10px;padding:3px 6px;background:rgba(10,10,12,.68);border:1px solid rgba(255,255,255,.12);color:#9aa2ad;font-size:9px}
+.pb-toggle-panel{top:10px;right:10px}
+.pb-full .pb-toggle-panel{top:20px;right:68px}
+.pb-panel{pointer-events:auto;position:absolute;top:38px;right:10px;width:184px;background:rgba(10,10,12,.86);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);padding:9px;display:flex;flex-direction:column;gap:7px;max-height:calc(100% - 48px);overflow-y:auto}
+.pb-full .pb-panel{top:50px;right:68px;width:206px}
+.pb-phead{display:flex;align-items:center;justify-content:space-between;padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font-weight:700}
+.pb-phead button{width:18px;height:18px;color:#aeb4be}
+.pb-lbl{font-size:8.5px;color:#8a919c;letter-spacing:.14em}
+.pb-forms{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.pb-fbtn{height:21px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:#c4cad4;font:inherit;font-size:8.5px;border-radius:1px}
+.pb-fbtn:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.pb-fbtn.on{background:#fff;color:#050607;border-color:#fff;font-weight:700}
+.pb-row{display:grid;grid-template-columns:62px 1fr 28px;align-items:center;gap:5px;font-size:8.5px;color:#9ea6b2}
+.pb-row input{width:100%;height:3px;accent-color:#fff;cursor:pointer}
+.pb-row b{text-align:right;color:#edf0f5;font-weight:600}
+.pb-auto,.pb-add-light{height:23px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#d8dce2;font:inherit;font-size:8.5px;letter-spacing:.12em;border-radius:1px}
+.pb-auto.on{background:#fff;color:#050607;border-color:#fff;font-weight:700}
+
+
