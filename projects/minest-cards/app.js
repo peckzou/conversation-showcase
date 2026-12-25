@@ -30,6 +30,11 @@ const STYLE_FAMILIES=[
 const STYLE_MAP=Object.fromEntries(CARD_STYLES.map(s=>[s.id,s]))
 
 const PLUGINS=[
+ {id:'bubbleportals',name:'3DGS Bubble Portals · 气泡传送门',tag:'3DGS · 5 Worlds',group:'replica',model:'bubbleportals',user:'William Liu',avatar:4,time:'刚刚',place:'Gaussian Splat Lite',title:'5 重平行场景实时视差气泡传送门 · 无缝穿行',likes:584,replies:[['林夏','穿过发光肥皂泡直接切进障子茶室太丝滑了！',3]]},
+ {id:'flowboat',name:'GPGPU Flow Field · 粒子渔船',tag:'GPGPU · Flow Field',group:'replica',model:'flowboat',user:'Hemant Sable',avatar:3,time:'刚刚',place:'Three.js Lab',title:'Simplex 流场粒子渔船 · 表面发射与拖尾消散',likes:568,replies:[['阿远','360° 拖动看红白渔船化成流场彗尾太迷人了',4]]},
+ {id:'waterstream',name:'Water Stream · MLS-MPM 流体水箱',tag:'MLS-MPM · Fluid',group:'replica',model:'waterstream',user:'Simone Dev',avatar:7,time:'刚刚',place:'Fluid Lab',title:'可瞄准高压水柱冲击悬浮金球与无壁流体波纹水箱',likes:556,replies:[['小满','拖动鼠标瞄准金球看伞状飞溅水花太解压了',7]]},
+ {id:'eiffel',name:'Eiffel Tower · 73,000 构件建造延时',tag:'3D · 1887–1889',group:'replica',model:'eiffel',user:'Paul Honestly',avatar:4,time:'刚刚',place:'Champ de Mars, Paris',title:'埃菲尔铁塔 73,000 铁件逐层落位 3D 建造延时',likes:549,replies:[['林夏','拖时间轴从 1887 晨光一路看到 1889 夕阳塔尖太震撼',3]]},
+ {id:'wizardchess',name:'Wizard’s Chess · 巫师棋石室',tag:'3D Chess · Shatter',group:'replica',model:'wizardchess',user:'Dan Dev',avatar:3,time:'刚刚',place:'The Stone Chamber',title:'哥特石室 3D 可对弈巫师棋 · 吃子碎石爆裂特效',likes:541,replies:[['阿远','点棋子就能和 AI 下棋，吃子时石像直接碎成石块！',4]]},
  {id:'liquidglass',name:'Infinite Liquid Glass · 液态玻璃',tag:'WebGL · RGB Dispersion',group:'replica',model:'liquidglass',user:'Shader Studio',avatar:3,time:'刚刚',place:'Stockholm',title:'液态玻璃无限画廊 · 边缘色散与折射',likes:528,replies:[['林夏','快速拖动时的边缘色散和液态玻璃拉扯感太绝了！',3]]},
  {id:'jellotype',name:'Jello Caustics · 3D Type',tag:'3D Type · WebGL Caustics',group:'type3d',model:'jellotype',user:'Cora Mat',avatar:7,time:'刚刚',place:'3D Type Studio',title:'PLAY NICE · 果冻焦散、虹彩与弹性软体 3D 字',likes:512,replies:[['阿远','点击果冻字会弹跳晃动，还能直接改字！',4]]},
  {id:'prismbench',name:'Prism & Caustics · 光学实验台',tag:'Optics · 9 Forms',group:'replica',model:'prismbench',user:'AA',avatar:4,time:'刚刚',place:'Montreal',title:'9 种晶体折射、多光束色散与暗纹纸面焦散',likes:494,replies:[['小满','拖动光源方块看七芒星折射彩虹太治愈了',7]]},
@@ -103,6 +108,11 @@ function unmountAllModels(){
  mountedModels.clear()
 }
 function mountModelInto(el,kind,fullscreen=false){
+ if(kind==='bubbleportals'&&typeof mountBubblePortals==='function')return mountBubblePortals(el,{fullscreen})
+ if(kind==='flowboat'&&typeof mountFlowBoat==='function')return mountFlowBoat(el,{fullscreen})
+ if(kind==='waterstream'&&typeof mountWaterStream==='function')return mountWaterStream(el,{fullscreen})
+ if(kind==='eiffel'&&typeof mountEiffelTower==='function')return mountEiffelTower(el,{fullscreen})
+ if(kind==='wizardchess'&&typeof mountWizardChess==='function')return mountWizardChess(el,{fullscreen})
  if(kind==='liquidglass'&&typeof mountLiquidGlass==='function')return mountLiquidGlass(el,{fullscreen,images})
  if(kind==='jellotype'&&typeof mountJelloType==='function')return mountJelloType(el,{fullscreen})
  if(kind==='prismbench'&&typeof mountPrismBench==='function')return mountPrismBench(el,{fullscreen})
@@ -262,7 +272,7 @@ function render(){
  }
 
  if(tab===1){
-  const groups=[['all','全部 21'],['replica','复刻插件 13'],['type3d','3D Type 2'],['gemvault','宝石库 1'],['benchmark','标杆动态 5']]
+  const groups=[['all','全部 26'],['replica','复刻插件 18'],['type3d','3D Type 2'],['gemvault','宝石库 1'],['benchmark','标杆动态 5']]
   main.innerHTML=
    '<div class="subbar"><div class="filter-row">'+
    groups.map(([k,l])=>'<button type="button" class="fchip'+(pluginGroup===k?' on':'')+'" data-pgroup="'+k+'">'+l+'</button>').join('')+
