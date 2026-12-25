@@ -689,3 +689,137 @@ article[data-style="full-bleed-poster"] .actions,article[data-style="full-bleed-
 .pb-auto.on{background:#fff;color:#050607;border-color:#fff;font-weight:700}
 
 
+
+/* =========================================================================
+   EIFFEL TOWER · 73,000 PIECES 3D CONSTRUCTION TIMELAPSE (@PaulHonestly)
+   ========================================================================= */
+.ef-root{position:relative;width:100%;height:100%;overflow:hidden;background:#8eb3d4;touch-action:none;user-select:none}
+.ef-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.ef-canvas:active{cursor:grabbing}
+.ef-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:10px}
+.ef-full .ef-hud{padding:18px 20px}
+.ef-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ef-full .ef-top{margin-top:46px;padding-right:52px}
+.ef-badge{display:flex;flex-direction:column;gap:2px;padding:6px 10px;border-radius:10px;background:rgba(14,18,26,.68);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);color:#f4f6f9}
+.ef-year{font:700 10.5px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#f7d27a}
+.ef-count{font:600 10px/1.2 ui-monospace,monospace;color:#d6dce6;font-variant-numeric:tabular-nums}
+.ef-cams{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:rgba(14,18,26,.68);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
+.ef-cbtn{height:22px;padding:0 8px;border-radius:999px;font:600 10px/1 system-ui,sans-serif;color:#cdd5e0;background:transparent}
+.ef-cbtn:hover{color:#fff;background:rgba(255,255,255,.12)}
+.ef-cbtn.on{background:#f5cf72;color:#14171f;font-weight:700}
+.ef-dock{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(14,18,26,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);max-width:440px;width:100%;margin:0 auto}
+.ef-play,.ef-replay{height:24px;padding:0 9px;border-radius:999px;font:650 11px/1 system-ui,sans-serif;color:#f3f5f8;background:rgba(255,255,255,.12);flex-shrink:0}
+.ef-play.on{background:#f5cf72;color:#14171f}
+.ef-replay:hover,.ef-play:hover{filter:brightness(1.1)}
+.ef-scrub{flex:1;height:4px;accent-color:#f5cf72;cursor:pointer}
+@media(max-width:600px){.ef-cams{display:none}}
+
+/* =========================================================================
+   WIZARD'S CHESS · THE STONE CHAMBER (@dandotdev_)
+   ========================================================================= */
+.wc-root{position:relative;width:100%;height:100%;overflow:hidden;background:#090b0f;touch-action:none;user-select:none}
+.wc-canvas{width:100%;height:100%;display:block;cursor:pointer;touch-action:none}
+.wc-title{position:absolute;top:10px;left:12px;pointer-events:none;padding:6px 10px;border-radius:10px;background:rgba(10,12,16,.68);border:1px solid rgba(214,188,136,.24);backdrop-filter:blur(10px)}
+.wc-full .wc-title{top:66px;left:20px}
+.wc-title h4{margin:0;font:700 11px/1.15 Georgia,"Times New Roman",serif;letter-spacing:.12em;color:#edd9a8}
+.wc-title span{display:block;font:500 9.5px/1.2 system-ui,sans-serif;color:#9aa3b2;letter-spacing:.06em;margin-top:2px}
+.wc-dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:rgba(12,14,19,.82);border:1px solid rgba(214,188,136,.24);backdrop-filter:blur(12px);max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
+.wc-dock::-webkit-scrollbar{display:none}
+.wc-full .wc-dock{bottom:18px;padding:6px 12px;gap:6px}
+.wc-status{display:inline-flex;align-items:center;gap:6px;padding:0 6px;font:600 10.5px/1 system-ui,sans-serif;color:#e7e0cf;white-space:nowrap}
+.wc-orb{width:8px;height:8px;border-radius:50%;background:#f2ead8;box-shadow:0 0 8px rgba(242,234,216,.7)}
+.wc-orb.b{background:#4b5563;box-shadow:0 0 6px rgba(148,163,184,.5)}
+.wc-div{width:1px;height:14px;background:rgba(255,255,255,.14);flex-shrink:0}
+.wc-btn{height:24px;padding:0 8px;border-radius:999px;font:600 10.5px/1 system-ui,sans-serif;color:#cbd2de;background:transparent;white-space:nowrap}
+.wc-btn:hover:not(:disabled){background:rgba(255,255,255,.12);color:#fff}
+.wc-btn:disabled{opacity:.38;cursor:default}
+.wc-btn.on{background:#edd9a8;color:#141210;font-weight:700}
+.wc-new{color:#f5cf72;background:rgba(245,207,114,.12)}
+
+/* =========================================================================
+   WATER STREAM · MLS-MPM FLUID TANK (@simone_dev_com)
+   ========================================================================= */
+.ws-root{position:relative;width:100%;height:100%;overflow:hidden;background:#7ca8ce;touch-action:none;user-select:none}
+.ws-canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+.ws-hud{position:absolute;inset:0;pointer-events:none}
+.ws-head{position:absolute;top:10px;left:12px;padding:5px 9px;border-radius:8px;background:rgba(15,24,36,.42);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);color:#f4f8fc}
+.ws-full .ws-head{top:66px;left:20px}
+.ws-head span{display:block;font:600 8.5px/1 ui-monospace,monospace;letter-spacing:.14em;color:#cde4f8}
+.ws-head h4{margin:2px 0 0;font:700 11px/1.15 system-ui,sans-serif;letter-spacing:.08em;color:#fff}
+.ws-fps{position:absolute;top:10px;right:12px;padding:4px 8px;border-radius:999px;background:rgba(15,24,36,.42);border:1px solid rgba(255,255,255,.2);font:650 10px/1 ui-monospace,monospace;color:#eef6ff;backdrop-filter:blur(8px)}
+.ws-full .ws-fps{top:20px;right:68px}
+.ws-bar{pointer-events:auto;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:4px;border-radius:999px;background:rgba(15,24,36,.52);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px)}
+.ws-full .ws-bar{bottom:18px;padding:5px 6px}
+.ws-pill{height:24px;padding:0 11px;border-radius:999px;font:600 11px/1 system-ui,sans-serif;color:#dceaf7;background:transparent;white-space:nowrap}
+.ws-pill:hover{background:rgba(255,255,255,.16);color:#fff}
+.ws-pill.on{background:#ffffff;color:#14283d;font-weight:700}
+
+/* =========================================================================
+   GPGPU FLOW FIELD PARTICLE BOAT (@mihemantsable)
+   ========================================================================= */
+.fb-root{position:relative;width:100%;height:100%;overflow:hidden;background:#000;touch-action:none;user-select:none}
+.fb-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.fb-canvas:active{cursor:grabbing}
+.fb-card-pill{position:absolute;top:10px;right:10px;padding:4px 9px;border-radius:4px;background:rgba(20,22,26,.82);border:1px solid rgba(255,255,255,.16);color:#cfd4dc;font:600 10px/1 ui-monospace,monospace;pointer-events:none}
+.fb-hud-top{position:absolute;top:20px;right:68px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.fb-ctrl-toggle{height:28px;padding:0 11px;border-radius:5px;background:rgba(18,20,24,.88);border:1px solid rgba(255,255,255,.18);color:#e5e9f0;font:600 11px/1 ui-monospace,monospace;backdrop-filter:blur(10px)}
+.fb-ctrl-toggle:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.fb-chev{display:inline-block;transition:transform .18s}
+.fb-panel{width:228px;padding:11px;border-radius:8px;background:rgba(14,16,20,.9);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:8px;color:#d6dce6;font:500 11px/1.2 ui-monospace,monospace}
+.fb-panel[hidden]{display:none}
+.fb-panel-head{font-weight:700;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#f3f5f8;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12)}
+.fb-row{display:grid;grid-template-columns:68px 1fr 32px;align-items:center;gap:6px;font-size:10.5px;color:#a8b1bf}
+.fb-row input{width:100%;height:3px;accent-color:#d45342;cursor:pointer}
+.fb-row em{font-style:normal;text-align:right;color:#eef2f7;font-variant-numeric:tabular-nums}
+.fb-btn-row{display:flex;gap:5px;padding-top:4px}
+.fb-mini-btn{flex:1;height:25px;border-radius:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#d2d8e2;font:600 10.5px/1 system-ui,sans-serif}
+.fb-mini-btn:hover{background:rgba(255,255,255,.16);color:#fff}
+.fb-mini-btn.is-on{background:#d44638;border-color:#d44638;color:#fff}
+.fb-hud-bot{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:rgba(14,16,20,.72);border:1px solid rgba(255,255,255,.12);color:#9aa3b2;font:500 10.5px/1 ui-monospace,monospace;letter-spacing:.06em;pointer-events:none;white-space:nowrap}
+
+/* =========================================================================
+   3DGS BUBBLE PORTALS (@lyzzz97 / Gaussian Splat Lite 2.0)
+   ========================================================================= */
+.bp-root{position:relative;width:100%;height:100%;overflow:hidden;background:#080808;touch-action:none;user-select:none;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+.bp-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.bp-canvas:active{cursor:grabbing}
+.bp-reticle{position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(255,255,255,.72);box-shadow:0 0 8px rgba(0,0,0,.45);pointer-events:none}
+.bp-card-badge{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(20,24,30,.76);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);color:#eef2f7;font:600 10.5px/1 system-ui,sans-serif;pointer-events:none}
+.bp-dot{width:7px;height:7px;border-radius:50%;background:#cfff55;box-shadow:0 0 8px #cfff55}
+.bp-top-bar{position:absolute;top:18px;right:68px;z-index:6;display:flex;align-items:center;gap:6px}
+.bp-perf{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 11px;border-radius:8px;background:rgba(26,30,36,.82);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);color:#b0b7bc;font:600 10.5px/1 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.bp-perf b{color:#f5f7fa}
+.bp-perf i{width:1px;height:12px;background:rgba(255,255,255,.16)}
+.bp-btn{height:30px;padding:0 11px;border-radius:8px;background:rgba(26,30,36,.84);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);color:#d2d8df;font:600 11.5px/1 system-ui,sans-serif}
+.bp-btn:hover{border-color:rgba(207,255,85,.55);color:#fff}
+.bp-btn-ctrl{border-color:rgba(207,255,85,.35);color:#cfff55}
+.bp-popover{position:absolute;top:56px;right:68px;z-index:7;width:276px;padding:14px;border-radius:12px;background:rgba(24,28,34,.92);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);color:#d2d8df;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.bp-popover[hidden]{display:none}
+.bp-pop-head{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.bp-eyebrow{font:700 9.5px/1 ui-monospace,monospace;letter-spacing:.12em;color:#cfff55}
+.bp-pop-title{font:700 14px/1.25 system-ui,sans-serif;color:#f5f7fa;margin-top:3px}
+.bp-pop-close{width:24px;height:24px;border-radius:6px;color:#9097a4;font-size:16px}
+.bp-pop-close:hover{background:rgba(255,255,255,.1);color:#fff}
+.bp-sec{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.bp-sec-lbl{font:700 9.5px/1 ui-monospace,monospace;letter-spacing:.1em;color:#9097a4;margin-bottom:7px}
+.bp-slider-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#f5f7fa;margin-bottom:6px}
+.bp-slider-head em{font-style:normal;color:#cfff55;font-weight:700;font-variant-numeric:tabular-nums}
+.bp-range{width:100%;height:4px;accent-color:#cfff55;cursor:pointer}
+.bp-desc{font-size:10.5px;line-height:1.35;color:#9097a4;margin-top:5px}
+.bp-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bp-toggle-lbl{font-size:12px;font-weight:600;color:#f5f7fa}
+.bp-switch{width:38px;height:22px;border-radius:999px;background:#3a414c;position:relative;flex-shrink:0}
+.bp-switch::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .18s}
+.bp-switch.is-on{background:#cfff55}
+.bp-switch.is-on::after{transform:translateX(16px);background:#1c230f}
+.bp-pop-foot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;font-size:10.5px;color:#9097a4}
+.bp-link-btn{color:#cfff55;font-size:11px;font-weight:600}
+.bp-bottom{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center}
+.bp-worlds{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(20,24,30,.78);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px)}
+.bp-wbtn{height:26px;padding:0 10px;border-radius:999px;font:600 11px/1 system-ui,sans-serif;color:#b0b7bc}
+.bp-wbtn:hover{color:#fff;background:rgba(255,255,255,.1)}
+.bp-wbtn.is-on{background:#cfff55;color:#1c230f;font-weight:700}
+.bp-enter-btn{height:34px;padding:0 14px;border-radius:999px;background:#cfff55;color:#1c230f;font:700 12px/1 system-ui,sans-serif;box-shadow:0 6px 20px rgba(207,255,85,.28)}
+.bp-enter-btn:hover{filter:brightness(1.06)}
+.bp-meta{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:500 10.5px/1 ui-monospace,monospace;color:rgba(245,247,250,.76);text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none;white-space:nowrap}
+@media(max-width:640px){.bp-perf{display:none}.bp-top-bar{right:60px}}
