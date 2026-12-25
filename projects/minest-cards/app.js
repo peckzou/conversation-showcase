@@ -30,6 +30,10 @@ const STYLE_FAMILIES=[
 const STYLE_MAP=Object.fromEntries(CARD_STYLES.map(s=>[s.id,s]))
 
 const PLUGINS=[
+ {id:'octapavilion',name:'縮む八面体の格子 · 48面伸缩展馆',tag:'Auxetic · ν = -1',group:'replica',model:'octapavilion',user:'KOBATAKA',avatar:4,time:'刚刚',place:'Vibe Modeling',title:'48 正八面体同步 60° 旋转 · 3倍体积负泊松比动态建筑',likes:624,replies:[['林夏','切换 8+1 图解和夜晚篝火光影，EVA 既视感拉满！',3]]},
+ {id:'particles4all',name:'Particles4All · 流体刚体统一仿真',tag:'PBF · SSFR Fluid',group:'replica',model:'particles4all',user:'matsuoka-601',avatar:3,time:'刚刚',place:'WebGPU Port',title:'流体与浮力刚体统一粒子求解器 · 移动水箱壁与注水',likes:612,replies:[['阿远','拖动 box size 推墙挤出浪花和浮起球体太解压了！',4]]},
+ {id:'myworld',name:'Minest My World · 3D 绘本造景箱',tag:'My World · Builder',group:'replica',model:'myworld',user:'tane@AI',avatar:7,time:'刚刚',place:'My World Studio',title:'羊皮纸 3D 微缩家园造景 · 7种屋顶材质与室内剖面切换',likes:605,replies:[['小满','点顶部「My World」标签可以直接进入整屏造景工作台！',7]]},
+ {id:'stationery',name:'Stationery Shop · 7步文具手帐店',tag:'7 Steps · Wax Seal',group:'replica',model:'stationery',user:'Alex Weichart',avatar:3,time:'刚刚',place:'Stationery Shop',title:'从选封面/纸张/装订环到火漆牛皮纸盒打包拆箱的 7 步定制',likes:596,replies:[['林夏','调页数看手帐 3D 旋转变厚再封火漆拆箱太治愈了',3]]},
  {id:'bubbleportals',name:'3DGS Bubble Portals · 气泡传送门',tag:'3DGS · 5 Worlds',group:'replica',model:'bubbleportals',user:'William Liu',avatar:4,time:'刚刚',place:'Gaussian Splat Lite',title:'5 重平行场景实时视差气泡传送门 · 无缝穿行',likes:584,replies:[['林夏','穿过发光肥皂泡直接切进障子茶室太丝滑了！',3]]},
  {id:'flowboat',name:'GPGPU Flow Field · 粒子渔船',tag:'GPGPU · Flow Field',group:'replica',model:'flowboat',user:'Hemant Sable',avatar:3,time:'刚刚',place:'Three.js Lab',title:'Simplex 流场粒子渔船 · 表面发射与拖尾消散',likes:568,replies:[['阿远','360° 拖动看红白渔船化成流场彗尾太迷人了',4]]},
  {id:'waterstream',name:'Water Stream · MLS-MPM 流体水箱',tag:'MLS-MPM · Fluid',group:'replica',model:'waterstream',user:'Simone Dev',avatar:7,time:'刚刚',place:'Fluid Lab',title:'可瞄准高压水柱冲击悬浮金球与无壁流体波纹水箱',likes:556,replies:[['小满','拖动鼠标瞄准金球看伞状飞溅水花太解压了',7]]},
@@ -42,7 +46,7 @@ const PLUGINS=[
  {id:'shining',name:'Shining · 3D 互动绘本',tag:'8 Scenes · EN/KO',group:'replica',model:'shining',user:'302chanwoo',avatar:7,time:'刚刚',place:'Picture Book',title:'星光与黑猫的八幕 3D 互动绘本',likes:475,replies:[['阿远','点右下角发光星点一幕幕翻过去像在看艺术电影',4]]},
  {id:'reactivegrid',name:'Reactive Images Grid · 力场图阵',tag:'Force Field · 360 Tiles',group:'replica',model:'reactivegrid',user:'Franco',avatar:4,time:'刚刚',place:'Living Canvas',title:'360 格光标力场图阵 · 3D 景深鼓泡与平移缩放',likes:468,replies:[]},
  {id:'sagrada',name:'圣家族大教堂 · Sagrada Família',tag:'3D WebGL · Walkthrough',group:'replica',model:'sagrada',user:'OpenSpires',avatar:4,time:'刚刚',place:'Barcelona, Spain',title:'Basílica de la Sagrada Família · 3D 光影漫游',likes:462,replies:[['林夏','切换 Golden hour 看彩色花窗投影太震撼了！',3]]},
- {id:'gemvault',name:'藍猫屋 · 异世界宝石库',tag:'宝石库 · 8系 25款',group:'gemvault',model:'gemvault',user:'藍猫屋',avatar:7,time:'刚刚',place:'Laforet 原宿',title:'星月水晶耳挂 / 晶柱项链 / 月相圣剑 / 星云魔导盒',likes:418,replies:[['小满','点进「宝石库」标签可以一次看全部 8 套 25 色宝石模型！',7]]},
+ {id:'gemvault',name:'Minest 宝石库 · 异世界秘宝',tag:'宝石库 · 9系 27款',group:'gemvault',model:'gemvault',user:'藍猫屋 · Honey Sugar',avatar:7,time:'刚刚',place:'Gem Vault',title:'十二星宫钥匙星镜 / 星月水晶耳挂 / 晶柱项链 / 月相圣剑 / 星云魔导盒',likes:448,replies:[['小满','点进「宝石库」标签可以一次看全部 9 套 27 色宝石模型！',7]]},
  {id:'balloon',name:'Helium Balloon · 3D Type',tag:'3D Type · WebGL',group:'type3d',model:'balloon',user:'Minest',avatar:3,time:'刚刚',place:'3D Type Studio',title:'FLOAT · 充气箔膜 3D 气球字体',likes:386,replies:[['林夏','切换 Chrome 和 Pearl 材质再打开微风太解压了！',3]]},
  {id:'journal',name:'3D 电子手帐本',tag:'3D Journal',group:'replica',model:'journal',user:'リリ',avatar:3,time:'刚刚',place:'日光书桌',title:'电子手帐堆一堆 · 翻页与贴纸拼贴',likes:342,replies:[['阿远','翻页光影和回形针鼠尾草封皮太真实了',4]]},
  {id:'premotio',name:'Premotio 3D 卡片动效',tag:'7 Modes · 3D',group:'replica',model:'premotio',user:'林夏',avatar:3,time:'1 分钟前',place:'Motion Lab',title:'Carousel / Rings / Trails / Gravity 七合一',likes:298,replies:[]},
@@ -108,6 +112,10 @@ function unmountAllModels(){
  mountedModels.clear()
 }
 function mountModelInto(el,kind,fullscreen=false){
+ if(kind==='octapavilion'&&typeof mountOctaPavilion==='function')return mountOctaPavilion(el,{fullscreen})
+ if(kind==='particles4all'&&typeof mountParticles4All==='function')return mountParticles4All(el,{fullscreen})
+ if(kind==='myworld'&&typeof mountMyWorld==='function')return mountMyWorld(el,{fullscreen})
+ if(kind==='stationery'&&typeof mountStationeryShop==='function')return mountStationeryShop(el,{fullscreen})
  if(kind==='bubbleportals'&&typeof mountBubblePortals==='function')return mountBubblePortals(el,{fullscreen})
  if(kind==='flowboat'&&typeof mountFlowBoat==='function')return mountFlowBoat(el,{fullscreen})
  if(kind==='waterstream'&&typeof mountWaterStream==='function')return mountWaterStream(el,{fullscreen})
@@ -272,7 +280,7 @@ function render(){
  }
 
  if(tab===1){
-  const groups=[['all','全部 26'],['replica','复刻插件 18'],['type3d','3D Type 2'],['gemvault','宝石库 1'],['benchmark','标杆动态 5']]
+  const groups=[['all','全部 30'],['replica','复刻插件 22'],['type3d','3D Type 2'],['gemvault','宝石库 1'],['benchmark','标杆动态 5']]
   main.innerHTML=
    '<div class="subbar"><div class="filter-row">'+
    groups.map(([k,l])=>'<button type="button" class="fchip'+(pluginGroup===k?' on':'')+'" data-pgroup="'+k+'">'+l+'</button>').join('')+
@@ -282,11 +290,23 @@ function render(){
   return
  }
 
+ if(tab===6){
+  main.innerHTML=
+   '<div class="section-label"><b>Minest · My World 3D 绘本造景工作台</b><span>羊皮纸造景工具 · 7种屋顶 · 室内剖面 · 昼夜光影</span></div>'+
+   '<div class="myworld-studio" id="myworldStudio"></div>'
+  const hostEl=$('#myworldStudio')
+  if(hostEl&&typeof mountMyWorld==='function'){
+   const inst=mountMyWorld(hostEl,{fullscreen:true,studio:true})
+   if(inst)mountedModels.set('myworld-studio',inst)
+  }
+  return
+ }
+
  if(tab===5){
   const cols=typeof GEM_COLLECTIONS!=='undefined'?GEM_COLLECTIONS:[]
   const filteredGems=cols.filter(g=>!savedOnly||savedSet.has('g:'+g.id))
   main.innerHTML=
-   '<div class="section-label"><b>Minest 宝石库 · 藍猫屋 异世界秘宝</b><span>'+filteredGems.length+' 系列 · 25 款实装</span></div>'+
+   '<div class="section-label"><b>Minest 宝石库 · 藍猫屋 &amp; Honey Sugar</b><span>'+filteredGems.length+' 系列 · 27 款实装</span></div>'+
    (filteredGems.length?'<div class="gem-grid">'+filteredGems.map(gemTileHTML).join('')+'</div>':'<div style="text-align:center;padding:80px 0;color:var(--muted)">暂无收藏的宝石模型</div>')
   mountVisibleModels()
   return

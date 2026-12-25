@@ -17,6 +17,17 @@
 
 const GEM_COLLECTIONS = [
   {
+    id: 'zodiaccompact',
+    name: '十二星宫钥匙星镜',
+    tag: 'Honey Sugar · 2色 镜+秘钥',
+    badge: '2 款',
+    metal: 'gold',
+    variants: [
+      { id: 'gold-starlight', name: '鎏金星海秘镜·金钥', swatch: '#d4af37', metal: 'gold', gem: ['#081e78', '#0b38b4', '#1298b8', '#9beeff'], keyGem: ['#0a3f68', '#1f88c9', '#7be2ff', '#eefcff'], fire: '#7ef3ff', accent: '#f7de8c', glow: 'rgba(26,158,214,.38)' },
+      { id: 'silver-starlight', name: '月银星海秘镜·银钥', swatch: '#cbd5e1', metal: 'silver', gem: ['#081a6e', '#1144be', '#129cb8', '#b8f4ff'], keyGem: ['#131868', '#293cd6', '#726bff', '#e2dcff'], fire: '#a5b4fc', accent: '#f1f5f9', glow: 'rgba(99,138,248,.38)' }
+    ]
+  },
+  {
     id: 'earhook',
     name: '星月水晶耳挂',
     tag: '4色 · 水晶耳挂',
@@ -1136,6 +1147,448 @@ function mountGemPiece(container, collectionId, options = {}) {
     ctx.restore();
   }
 
+  /* ========================================================================
+     9. HONEY SUGAR · 十二星宫钥匙星镜 & 秘钥坠 (@honeysugar_3232)
+     ======================================================================== */
+  const ZODIAC_SIGNS = [
+    { name: 'Capricorn',   pts: [[-0.45,-0.25],[0,0.28],[0.45,-0.18],[0.15,-0.32],[-0.45,-0.25]] },
+    { name: 'Sagittarius', pts: [[-0.4,0.35],[0.05,0.05],[0.42,-0.32],[0.08,-0.38],[0.05,0.05],[-0.35,-0.12]] },
+    { name: 'Scorpio',     pts: [[-0.45,-0.3],[ -0.25,-0.12],[-0.05,-0.02],[0.12,0.18],[0.32,0.32],[0.46,0.12],[0.36,-0.06]] },
+    { name: 'Libra',       pts: [[-0.42,0.12],[0,-0.35],[0.42,0.12],[-0.15,0.34],[0.26,0.34]] },
+    { name: 'Virgo',       pts: [[-0.45,-0.28],[-0.12,-0.08],[0.25,-0.22],[0.44,0.12],[0.08,0.32],[-0.28,0.26]] },
+    { name: 'Leo',         pts: [[-0.42,0.26],[-0.06,0.12],[0.16,-0.28],[0.38,-0.34],[0.42,-0.1],[0.18,0.02],[0.38,0.28]] },
+    { name: 'Cancer',      pts: [[-0.32,-0.34],[0,-0.02],[0.34,-0.22],[0,-0.02],[-0.04,0.36]] },
+    { name: 'Gemini',      pts: [[-0.36,-0.36],[-0.28,0.34],[0.18,0.36],[0.26,-0.34],[-0.36,-0.36]] },
+    { name: 'Taurus',      pts: [[-0.42,-0.34],[-0.05,-0.02],[0.42,-0.28],[-0.05,-0.02],[0.18,0.34]] },
+    { name: 'Aries',       pts: [[-0.44,-0.14],[-0.05,-0.18],[0.28,0.02],[0.42,0.28]] },
+    { name: 'Pisces',      pts: [[-0.42,0.22],[-0.14,0.05],[0.16,0.16],[0.42,-0.22],[0.12,-0.34]] },
+    { name: 'Aquarius',    pts: [[-0.44,-0.18],[-0.16,-0.3],[0.08,-0.05],[0.36,-0.22],[0.28,0.26],[-0.18,0.24]] }
+  ];
+
+  function renderZodiacCompact(v, t, light, S) {
+    const isGold = v.metal === 'gold';
+    const cx = 16 * S, cy = 2 * S, R = 74 * S;
+    const mg = makeMetalGrad(cx - R, cy - R, cx + R, cy + R, v.metal, light);
+    const brightStroke = isGold ? '#fff2bc' : '#f8fbff';
+    const darkShadow = isGold ? '#422c09' : '#232936';
+
+    ctx.save();
+
+    // ---- A. Soft contact shadow behind compact mirror ----
+    ctx.fillStyle = 'rgba(0,0,0,.44)';
+    ctx.beginPath();
+    ctx.arc(cx + 3 * S, cy + 7 * S, R * 1.03, 0, Math.PI * 2);
+    ctx.fill();
+
+    // ---- B. Top double-lug barrel hinge + bottom thumb push-clasp ----
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.08);
+    // Top hinge bar
+    ctx.fillStyle = mg;
+    ctx.beginPath();
+    ctx.roundRect(-22 * S, -R - 7.5 * S, 44 * S, 9.5 * S, 3 * S);
+    ctx.fill();
+    ctx.strokeStyle = darkShadow;
+    ctx.lineWidth = 0.9 * S;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-10 * S, -R - 7.5 * S); ctx.lineTo(-10 * S, -R + 2 * S);
+    ctx.moveTo(10 * S, -R - 7.5 * S); ctx.lineTo(10 * S, -R + 2 * S);
+    ctx.stroke();
+    // Bottom thumb push-clasp
+    ctx.fillStyle = mg;
+    ctx.beginPath();
+    ctx.roundRect(-14 * S, R - 2 * S, 28 * S, 8 * S, 3.2 * S);
+    ctx.fill();
+    ctx.strokeStyle = brightStroke;
+    ctx.lineWidth = 0.7 * S;
+    ctx.stroke();
+    ctx.restore();
+
+    // ---- C. Outer polished metal bezel ----
+    ctx.fillStyle = mg;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = brightStroke;
+    ctx.lineWidth = 1.2 * S;
+    ctx.stroke();
+
+    // ---- D. Midnight-navy translucent outer rim + ocean-to-sapphire domed resin base ----
+    const rimR = R * 0.94;
+    ctx.fillStyle = '#06112e';
+    ctx.beginPath();
+    ctx.arc(cx, cy, rimR, 0, Math.PI * 2);
+    ctx.fill();
+
+    const dialR = R * 0.895;
+    const skyG = ctx.createLinearGradient(cx, cy - dialR, cx, cy + dialR);
+    skyG.addColorStop(0, '#071c7c');
+    skyG.addColorStop(0.38, '#1046c4');
+    skyG.addColorStop(0.72, '#0d7fb4');
+    skyG.addColorStop(1, '#12a3b8');
+    ctx.fillStyle = skyG;
+    ctx.beginPath();
+    ctx.arc(cx, cy, dialR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // ---- E. Holographic rainbow prism foil halo (dynamic with tilt & time!) ----
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 0.89, 0, Math.PI * 2);
+    ctx.arc(cx, cy, R * 0.74, 0, Math.PI * 2, true);
+    ctx.clip('evenodd');
+    for (let k = 0; k < 18; k++) {
+      const a0 = (k / 18) * Math.PI * 2 + light * 0.9 + t * 0.18;
+      const hue = (k * 38 + t * 28 + light * 90) % 360;
+      ctx.fillStyle = `hsla(${hue}, 92%, 74%, 0.24)`;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R * 0.9, a0, a0 + 0.36);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // ---- F. Fine glitter & aurora flakes suspended inside resin dial ----
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, dialR, 0, Math.PI * 2);
+    ctx.clip();
+    for (let i = 0; i < 95; i++) {
+      const a = (i * 2.39996) % (Math.PI * 2);
+      const rr = Math.sqrt((i + 0.5) / 95) * dialR * 0.96;
+      const gx = cx + Math.cos(a) * rr + light * 2.2 * S;
+      const gy = cy + Math.sin(a) * rr;
+      const tw = 0.22 + 0.78 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.6 + i * 1.7 + light * 4), 2);
+      ctx.globalAlpha = tw * 0.75;
+      ctx.fillStyle = i % 5 === 0 ? '#a8f9ff' : (i % 7 === 0 ? '#ffd8f4' : '#ffffff');
+      const sz = (0.55 + (i % 3) * 0.45) * S;
+      ctx.fillRect(gx - sz * 0.5, gy - sz * 0.5, sz, sz);
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+
+    // ---- G. Outer Baroque arabesque filigree ring + beaded milgrain ----
+    ctx.strokeStyle = mg;
+    ctx.lineWidth = 1.4 * S;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.915, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 0.95 * S;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.785, 0, Math.PI * 2); ctx.stroke();
+
+    // Beaded milgrain dots
+    ctx.fillStyle = brightStroke;
+    for (let b = 0; b < 56; b++) {
+      const a = (b / 56) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * R * 0.902, cy + Math.sin(a) * R * 0.902, 0.75 * S, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // 24 Baroque scrollwork loops along outer filigree band
+    ctx.strokeStyle = mg;
+    ctx.lineWidth = 1.15 * S;
+    for (let f = 0; f < 24; f++) {
+      const a = (f / 24) * Math.PI * 2;
+      const fx = cx + Math.cos(a) * R * 0.842;
+      const fy = cy + Math.sin(a) * R * 0.842;
+      ctx.save();
+      ctx.translate(fx, fy);
+      ctx.rotate(a + Math.PI / 2);
+      ctx.beginPath();
+      ctx.ellipse(-2.1 * S, 0, 2.5 * S, 3.6 * S, 0.35, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, -3.5 * S, 1.1 * S, 0, Math.PI * 2);
+      ctx.fillStyle = brightStroke;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // ---- H. 12 Circular Zodiac Constellation Medallions ----
+    const ringR = R * 0.615;
+    const medR = R * 0.145;
+    for (let i = 0; i < 12; i++) {
+      const ang = -Math.PI / 2 + (i + 0.5) * (Math.PI * 2 / 12);
+      const mx = cx + Math.cos(ang) * ringR;
+      const my = cy + Math.sin(ang) * ringR;
+
+      // Medallion deep translucent resin pool
+      const mgPool = ctx.createRadialGradient(mx - medR * 0.25, my - medR * 0.25, medR * 0.1, mx, my, medR);
+      const yFrac = (my - (cy - R)) / (2 * R);
+      mgPool.addColorStop(0, yFrac < 0.45 ? '#1b5be0' : '#1eb4d0');
+      mgPool.addColorStop(0.75, yFrac < 0.45 ? '#0a2b9a' : '#0b6ea4');
+      mgPool.addColorStop(1, '#04144a');
+      ctx.fillStyle = mgPool;
+      ctx.beginPath();
+      ctx.arc(mx, my, medR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ornate metallic medallion frame
+      ctx.strokeStyle = mg;
+      ctx.lineWidth = 1.45 * S;
+      ctx.stroke();
+      ctx.strokeStyle = brightStroke;
+      ctx.lineWidth = 0.5 * S;
+      ctx.beginPath();
+      ctx.arc(mx, my, medR * 0.87, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Constellation star lines & luminous nodes inside each medallion
+      const pts = ZODIAC_SIGNS[i].pts;
+      ctx.strokeStyle = isGold ? 'rgba(255,238,176,.9)' : 'rgba(240,248,255,.92)';
+      ctx.lineWidth = 0.9 * S;
+      ctx.beginPath();
+      pts.forEach((p, pi) => {
+        const px = mx + p[0] * medR * 1.15;
+        const py = my + p[1] * medR * 1.15;
+        if (pi === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      pts.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(mx + p[0] * medR * 1.15, my + p[1] * medR * 1.15, 1.15 * S, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    // ---- I. Inner Zodiac Name Ring ----
+    const nameR = R * 0.43;
+    ctx.strokeStyle = mg;
+    ctx.lineWidth = 1.1 * S;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.465, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.39, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.save();
+    ctx.font = `600 ${Math.max(4.5, 4.7 * S)}px Georgia, serif`;
+    ctx.fillStyle = isGold ? '#fce8a8' : '#edf4ff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < 12; i++) {
+      const ang = -Math.PI / 2 + (i + 0.5) * (Math.PI * 2 / 12);
+      ctx.save();
+      ctx.translate(cx + Math.cos(ang) * nameR, cy + Math.sin(ang) * nameR);
+      ctx.rotate(ang + Math.PI / 2);
+      ctx.fillText(ZODIAC_SIGNS[i].name.slice(0, 6), 0, 0);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // ---- J. Domed Resin Glass Specular Crescent Highlight ----
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, dialR, 0, Math.PI * 2);
+    ctx.clip();
+    const domeG = ctx.createRadialGradient(
+      cx - R * 0.34 + light * 12 * S, cy - R * 0.34, R * 0.05,
+      cx - R * 0.12, cy - R * 0.12, R * 0.92
+    );
+    domeG.addColorStop(0, 'rgba(255,255,255,.36)');
+    domeG.addColorStop(0.28, 'rgba(215,244,255,.10)');
+    domeG.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = domeG;
+    ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    ctx.restore();
+
+    // ---- K. High-Relief 3D Sculpted Dragon-Scroll Keyhole Centerpiece (above resin dome!) ----
+    const kx = cx + light * 2.4 * S, ky = cy - 1 * S, kR = R * 0.365;
+    // Cast parallax shadow onto resin surface
+    ctx.fillStyle = 'rgba(2,8,28,.55)';
+    ctx.beginPath();
+    ctx.arc(kx + 2.5 * S, ky + 4.5 * S, kR * 1.02, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Coiled Baroque dragon-wing scrollwork crest wrapping around central keyhole
+    ctx.save();
+    ctx.translate(kx, ky);
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side, 1);
+      ctx.fillStyle = mg;
+      ctx.strokeStyle = darkShadow;
+      ctx.lineWidth = 1.1 * S;
+      ctx.beginPath();
+      ctx.moveTo(0, -kR * 0.98);
+      ctx.bezierCurveTo(kR * 0.78, -kR * 0.95, kR * 1.12, -kR * 0.25, kR * 0.94, kR * 0.48);
+      ctx.bezierCurveTo(kR * 0.84, kR * 0.88, kR * 0.42, kR * 1.06, 0, kR * 0.96);
+      ctx.bezierCurveTo(kR * 0.44, kR * 0.62, kR * 0.56, -kR * 0.42, 0, -kR * 0.98);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Engraved scale/scroll ridges along dragon wings
+      ctx.strokeStyle = brightStroke;
+      ctx.lineWidth = 0.8 * S;
+      ctx.beginPath();
+      ctx.arc(kR * 0.64, -kR * 0.18, kR * 0.24, -1.2, 2.1);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(kR * 0.58, kR * 0.38, kR * 0.22, -0.8, 2.5);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Central beaded oval escutcheon frame
+    ctx.fillStyle = mg;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, kR * 0.54, kR * 0.68, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = darkShadow;
+    ctx.lineWidth = 1.1 * S;
+    ctx.stroke();
+    ctx.strokeStyle = brightStroke;
+    ctx.lineWidth = 0.7 * S;
+    ctx.setLineDash([1.6 * S, 1.6 * S]);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, kR * 0.44, kR * 0.56, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Recessed dark keyhole cutout
+    ctx.fillStyle = '#120f14';
+    ctx.beginPath();
+    ctx.arc(0, -kR * 0.14, kR * 0.17, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-kR * 0.08, -kR * 0.06);
+    ctx.lineTo(kR * 0.08, -kR * 0.06);
+    ctx.lineTo(kR * 0.14, kR * 0.34);
+    ctx.lineTo(-kR * 0.14, kR * 0.34);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = brightStroke;
+    ctx.lineWidth = 0.65 * S;
+    ctx.stroke();
+    ctx.restore();
+
+    // ---- L. Paired Ornate Fantasy Key Pendant (Swinging on Spring Pendulum at Left!) ----
+    ctx.save();
+    ctx.translate(-68 * S, -48 * S);
+    ctx.rotate(sway * 0.55 + 0.12);
+
+    // Top fine chain / quatrefoil connector (Gold has quatrefoil link + chain; Silver has jump ring)
+    if (isGold) {
+      drawChain(0, -48 * S, 0, -14 * S, 0, 'gold', light);
+      // Openwork quatrefoil filigree connector
+      ctx.strokeStyle = mg;
+      ctx.lineWidth = 2.0 * S;
+      ctx.beginPath();
+      ctx.moveTo(0, -14 * S);
+      ctx.quadraticCurveTo(9 * S, -9 * S, 0, 0);
+      ctx.quadraticCurveTo(-9 * S, -9 * S, 0, -14 * S);
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = mg;
+      ctx.lineWidth = 2.2 * S;
+      ctx.beginPath();
+      ctx.arc(0, -6 * S, 5.2 * S, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Key shadow
+    ctx.fillStyle = 'rgba(0,0,0,.38)';
+    ctx.beginPath();
+    ctx.ellipse(2 * S, 24 * S, 16 * S, 18 * S, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Wide ornate Baroque scrollwork key bow
+    const bowY = 22 * S;
+    ctx.fillStyle = mg;
+    ctx.strokeStyle = darkShadow;
+    ctx.lineWidth = 1.0 * S;
+    for (const sgn of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(0, bowY - 19 * S);
+      ctx.bezierCurveTo(sgn * 20 * S, bowY - 18 * S, sgn * 24 * S, bowY + 4 * S, sgn * 14 * S, bowY + 14 * S);
+      ctx.bezierCurveTo(sgn * 9 * S, bowY + 19 * S, sgn * 4 * S, bowY + 19 * S, 0, bowY + 18 * S);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Cutout scroll hollow
+      ctx.fillStyle = '#0d1018';
+      ctx.beginPath();
+      ctx.ellipse(sgn * 11 * S, bowY + 1 * S, 3.4 * S, 5.2 * S, sgn * 0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = mg;
+    }
+
+    // Center faceted gemstone inside key bow!
+    // Gold key = clear sky-blue oval aquamarine; Silver key = diamond royal sapphire-violet with 4-pt star!
+    const kg = v.keyGem;
+    ctx.save();
+    ctx.translate(0, bowY);
+    if (isGold) {
+      const gg = ctx.createRadialGradient(-2 * S, -3 * S, 1 * S, 0, 0, 10 * S);
+      gg.addColorStop(0, kg[3]); gg.addColorStop(0.38, kg[2]); gg.addColorStop(0.76, kg[1]); gg.addColorStop(1, kg[0]);
+      ctx.fillStyle = gg;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 6.8 * S, 9.4 * S, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fff5cc';
+      ctx.lineWidth = 1.0 * S;
+      ctx.stroke();
+      // Facet glint
+      drawStar(-2.2 * S, -3.4 * S, 4.5 * S, 1.1 * S, 4, 'rgba(255,255,255,.92)');
+    } else {
+      const gg = ctx.createRadialGradient(-1.5 * S, -2 * S, 1 * S, 0, 0, 11 * S);
+      gg.addColorStop(0, kg[3]); gg.addColorStop(0.32, kg[2]); gg.addColorStop(0.7, kg[1]); gg.addColorStop(1, kg[0]);
+      ctx.fillStyle = gg;
+      ctx.beginPath();
+      ctx.moveTo(0, -10.5 * S); ctx.lineTo(9.2 * S, 0); ctx.lineTo(0, 10.5 * S); ctx.lineTo(-9.2 * S, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#eef4ff';
+      ctx.lineWidth = 1.0 * S;
+      ctx.stroke();
+      // Signature crisp 4-point star flare inside silver key sapphire
+      drawStar(0, 0, 7.5 * S, 1.5 * S, 4, 'rgba(255,255,255,.95)');
+    }
+    ctx.restore();
+
+    // Turned collar rings & tapered fluted shaft
+    ctx.fillStyle = mg;
+    ctx.strokeStyle = darkShadow;
+    ctx.lineWidth = 0.8 * S;
+    ctx.beginPath(); ctx.roundRect(-5.5 * S, bowY + 17 * S, 11 * S, 4.2 * S, 2 * S); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-2.6 * S, bowY + 21 * S, 5.2 * S, 54 * S, 2 * S); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-4.6 * S, bowY + 56 * S, 9.2 * S, 3.5 * S, 1.5 * S); ctx.fill(); ctx.stroke();
+    // Pointed finial tip
+    ctx.beginPath();
+    ctx.moveTo(-2.6 * S, bowY + 75 * S); ctx.lineTo(0, bowY + 83 * S); ctx.lineTo(2.6 * S, bowY + 75 * S);
+    ctx.closePath(); ctx.fill();
+
+    // Key bit (Gold = intricate Victorian scrollwork; Silver = crisp geometric T-cutout fretwork!)
+    if (isGold) {
+      ctx.fillStyle = mg;
+      ctx.beginPath();
+      ctx.roundRect(2.2 * S, bowY + 56 * S, 13 * S, 16 * S, 3 * S);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0d1018';
+      ctx.beginPath();
+      ctx.arc(7.5 * S, bowY + 61 * S, 2.2 * S, 0, Math.PI * 2);
+      ctx.arc(10.5 * S, bowY + 67 * S, 2.0 * S, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = mg;
+      ctx.beginPath();
+      ctx.rect(2.4 * S, bowY + 57 * S, 14 * S, 15 * S);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0d1018';
+      ctx.fillRect(6 * S, bowY + 60 * S, 3.2 * S, 9 * S);
+      ctx.fillRect(11.5 * S, bowY + 60 * S, 2.8 * S, 6 * S);
+    }
+
+    ctx.restore();
+
+    // Ambient twinkling prism glints on bezel & key
+    const spPulse = 0.55 + 0.45 * Math.sin(t * 3.1 + light * 3);
+    drawStar(cx - R * 0.62, cy - R * 0.56, 7.5 * S * spPulse, 1.4 * S, 4, '#ffffff');
+    drawStar(cx + R * 0.68, cy + R * 0.44, 5.5 * S * (1.2 - spPulse * 0.4), 1.1 * S, 4, v.fire);
+
+    ctx.restore();
+  }
+
   // ---- Animation loop ----
   function frame(now) {
     if (!alive) return;
@@ -1166,7 +1619,8 @@ function mountGemPiece(container, collectionId, options = {}) {
     const cosY = Math.cos(rotY * 0.72);
     ctx.transform(cosY, rotX * 0.14, -rotY * 0.08, Math.cos(rotX * 0.55), 0, Math.sin(t * 1.3) * 2.5);
 
-    if (col.id === 'earhook') renderEarhook(v, t, light, S);
+    if (col.id === 'zodiaccompact') renderZodiacCompact(v, t, light, S);
+    else if (col.id === 'earhook') renderEarhook(v, t, light, S);
     else if (col.id === 'necklace') renderNecklace(v, t, light, S);
     else if (col.id === 'brocade') renderBrocade(v, t, light, S);
     else if (col.id === 'grimoire') renderGrimoire(v, t, light, S);
@@ -1191,7 +1645,7 @@ function mountGemPiece(container, collectionId, options = {}) {
 }
 
 /* Featured interactive showcase card for the main "全部" / "动态插件" grid:
-   cycles or lets user jump straight into any of the 8 Ainekoya Gem Vault collections */
+   cycles or lets user jump straight into any of the 9 Gem Vault collections */
 function mountGemVaultPreview(container, options = {}) {
   const isFull = !!options.fullscreen;
   let activeIdx = 0;
@@ -1206,7 +1660,7 @@ function mountGemVaultPreview(container, options = {}) {
 
   const tabs = document.createElement('div');
   tabs.className = 'gem-vault-tabs';
-  const shortNames = ['耳挂', '晶柱', '绒结', '魔导', '剑簪', '圣剑', '波洛', '缎结'];
+  const shortNames = ['星镜', '耳挂', '晶柱', '绒结', '魔导', '剑簪', '圣剑', '波洛', '缎结'];
   const btns = GEM_COLLECTIONS.map((c, i) => {
     const b = document.createElement('button');
     b.type = 'button';
